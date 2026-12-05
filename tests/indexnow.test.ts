@@ -20,6 +20,15 @@ test("content hash ignores scripts and build file names, not the text", () => {
   assert.notEqual(contentHash(page("€ 2.906 netto", "abc123")), contentHash(page("€ 2.910 netto", "abc123")));
 });
 
+test("content hash ignores ad boxes", () => {
+  const page = (ads: string) => `<main><h1>€ 2.906 netto</h1>${ads}<p>Uitleg</p></main>`;
+  const adsense = `<aside class="ad-box shell" aria-label="Advertentie" data-ad-kind="adsense"><span>Advertentie</span><ins class="adsbygoogle"></ins></aside>`;
+  const house = `<aside class="ad-box shell" aria-label="Advertentie" data-ad-kind="house"><a href="https://virtrust.nl">Virtrust</a></aside>`;
+  assert.equal(contentHash(page(house + adsense)), contentHash(page(house)));
+  assert.equal(contentHash(page(house)), contentHash(page("")));
+  assert.notEqual(contentHash(page("")), contentHash(`<main><h1>€ 2.906 netto</h1><p>Andere uitleg</p></main>`));
+});
+
 test("only changed pages are submitted, all of them the first time", () => {
   const hashes = { "https://x.nl": "a", "https://x.nl/over": "b", "https://x.nl/nieuw": "c" };
   assert.deepEqual(changedUrls(hashes, {}), Object.keys(hashes));

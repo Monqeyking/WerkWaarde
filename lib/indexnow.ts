@@ -25,6 +25,8 @@ export function contentHash(html: string): string {
   const text = main
     .replace(/<script[\s\S]*?<\/script>/g, "")
     .replace(/<style[\s\S]*?<\/style>/g, "")
+    // Ad boxes are not page text: switching an ad on or off must not move every lastmod.
+    .replace(/<aside[^>]*class="ad-box[\s\S]*?<\/aside>/g, "")
     .replace(/<footer[\s\S]*?<\/footer>/g, "")
     .replace(/<nav[\s\S]*?<\/nav>/g, "")
     .replace(/\/_next\/[^"'\s)]+/g, "")
