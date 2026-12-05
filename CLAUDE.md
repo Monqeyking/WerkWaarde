@@ -64,6 +64,7 @@ npm run build:extension  # Chrome extension -> extension/dist + zip
 - **`lib/articles.ts`:** articles with an `updated` date. Bump it when the content changes.
 - **Sources and dates:** every figure needs a source. Look figures up at the source, never from memory.
 - **`content-dates.json`:** the date each page's text last changed, used for `<lastmod>` on every sitemap URL. The postbuild (`scripts/content-dates.mjs`) updates it whenever page text changes, so commit it together with that change, also when it changes during `npm run deploy`. Never edit dates by hand, and never reset it: that would make every page look changed today.
+- **AdSense boxes are off until approval (since 5 Dec 2026):** `NEXT_PUBLIC_ADSENSE_SLOT_CONTENT` is empty in `.env.local`, so no Google ad boxes render. The verification tag, the `adsbygoogle.js` head script and `ads.txt` stay, because they only need the publisher ID. As soon as AdSense approves the site, put slot `2768796735` back, deploy, and remove this note. The Virtrust house ads stay on throughout.
 - **New calculation year:** bump the extension version (`extension/static/manifest.json`) and rebuild the zip.
 
 ## Conventions
