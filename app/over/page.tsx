@@ -16,13 +16,18 @@ export const metadata: Metadata = pageMetadata({
 
 /** Recent changes, newest first. Add a line when something users notice changes. */
 const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
+  ["25 november 2026", "Elke cao-pagina legt uit wat die cao bijzonder maakt: vakantiegeld en 13e maand, het eigen en het werkgeversdeel van de pensioenpremie en de voltijdweek, vergeleken met de andere cao's en met de cao's in dezelfde sector."],
+  ["25 november 2026", "De Engelse salarisvoorbeelden zijn er nu vier, één voor elke zone van de 30%-regeling, elk met uitleg over wat die zone betekent."],
+  ["24 november 2026", "De pagina's per brutobedrag beginnen bij het minimumloon. Elke pagina vergelijkt het bedrag met het minimumloon en legt uit wat er in die inkomensgroep gebeurt met belasting, heffingskortingen en toeslagen."],
+  ["22 november 2026", "Een info-knop bij de uitkomsten laat zien hoeveel je netto overhoudt van een euro bruto erbij."],
+  ["22 november 2026", "Bedragen mag je in Nederlandse notatie invullen, zoals 3.500,50, en bovenaan wissel je tussen Nederlands en Engels."],
   ["20 november 2026", "Nettoplaatje in het Engels voor expats: een bruto-nettocalculator, een calculator voor de 30%-regeling, salarisvoorbeelden en uitleg, op /en."],
   ["20 november 2026", "De expatregeling (30%-regeling) rekent mee in de bruto-nettocalculator en het totaaloverzicht, met de salarisnorm en het maximum van de Belastingdienst."],
   ["19 november 2026", "Een pagina per cao, met pensioenpremie, 13e maand en rekenvoorbeelden voor 22 cao's."],
   ["19 november 2026", "De inkomensafhankelijke combinatiekorting telt mee in de deeltijdcalculator en het totaaloverzicht."],
   ["18 november 2026", "Nieuwe calculator: wat levert een dag extra werken op, na toeslagen en kinderopvang?"],
   ["16 november 2026", "Kies je cao, dan vullen we vakantiegeld, 13e maand en pensioenpremie voor je in."],
-  ["16 november 2026", "Pagina's per brutobedrag, van € 2.000 tot € 10.000 per maand."],
+  ["16 november 2026", "Pagina's met een rekenvoorbeeld per brutobedrag."],
 ];
 
 const SOURCES: ReadonlyArray<readonly [label: string, href: string]> = [
