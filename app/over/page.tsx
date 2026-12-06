@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Recent changes, newest first. Add a line when something users notice changes. */
 const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
+  ["7 december 2026", "De pagina's van de cao Rijk en de cao Gemeenten tonen nu ook wat die cao verder regelt, zoals het IKB, de eenmalige uitkering, reis- en thuiswerkvergoeding en verlof, elk met een link naar de cao-tekst."],
   ["25 november 2026", "Elke cao-pagina legt uit wat die cao bijzonder maakt: vakantiegeld en 13e maand, het eigen en het werkgeversdeel van de pensioenpremie en de voltijdweek, vergeleken met de andere cao's en met de cao's in dezelfde sector."],
   ["25 november 2026", "De Engelse salarisvoorbeelden zijn er nu vier, één voor elke zone van de 30%-regeling, elk met uitleg over wat die zone betekent."],
   ["24 november 2026", "De pagina's per brutobedrag beginnen bij het minimumloon. Elke pagina vergelijkt het bedrag met het minimumloon en legt uit wat er in die inkomensgroep gebeurt met belasting, heffingskortingen en toeslagen."],
