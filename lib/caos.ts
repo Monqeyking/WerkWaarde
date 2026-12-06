@@ -41,7 +41,12 @@ export type Cao = {
   note?: string;
   /** ISO date the figures were last checked against the sources. */
   checkedOn: string;
+  /** Hand-written arrangements of this cao that the calculator does not cover, each with its own source. */
+  facts?: readonly CaoFact[];
 };
+
+/** One sentence about a cao's own arrangement, read at `sourceUrl` on `checkedOn`. */
+export type CaoFact = { text: string; sourceUrl: string; checkedOn: string };
 
 const CHECKED = "2026-11-16";
 const MAX_SHARE_NOTE = "Het werknemersdeel van de pensioenpremie is het maximum dat je werkgever mag inhouden.";
@@ -65,6 +70,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-9/individueel-keuzebudget",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 16,5%.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je IKB is 16,5% van je salaris, met een minimum van € 452 per maand. Je kiest zelf in welke maand je het laat uitbetalen; kies je niets, dan krijg je het in december. Daarnaast krijg je elk jaar 64 IKB-uren, waarvan je er maximaal 32 kunt laten uitbetalen.",
+        sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-9/individueel-keuzebudget", checkedOn: "2026-12-07" },
+      { text: "In augustus 2026 kreeg je een eenmalige cao-uitkering: € 1.400 tot en met schaal 5, € 1.200 in schaal 6 tot en met 10 en € 1.000 vanaf schaal 11, bij een volledige werkweek van 36 uur op 1 augustus 2026.",
+        sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-6/eenmalige-cao-uitkeringen", checkedOn: "2026-12-07" },
+      { text: "Voor woon-werkverkeer krijg je sinds 1 juli 2026 tot € 0,23 per kilometer, met een maximum van € 459,95 per maand.",
+        sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-10/woon-werkverkeer", checkedOn: "2026-12-07" },
+      { text: "Thuiswerken levert € 2,45 netto per thuisgewerkte dag op, los van hoeveel uur je werkt. Voor je thuiswerkplek kun je eens per vijf kalenderjaren maximaal € 750 vergoed krijgen.",
+        sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-11/thuiswerkvergoeding-en-voorzieningen-thuiswerkplek", checkedOn: "2026-12-07" },
+    ],
   },
   {
     id: "gemeenten", name: "Cao Gemeenten", sector: "Overheid", period: "1 april 2025 – 31 maart 2027",
@@ -72,6 +87,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/individueel-keuzebudget",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 17,05%.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je IKB bestaat uit drie delen: 8% van je salaris met toelagen en overwerk, 7,55% van je salaris en 1,5% van je salaris met een minimum van € 33,33. Je kiest elke maand zelf of je het laat uitbetalen; wat je niet besteedt, krijg je bij het salaris van december. Je kunt er ook tot 187 extra vakantie-uren per jaar mee kopen.",
+        sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/individueel-keuzebudget", checkedOn: "2026-12-07" },
+      { text: "Werk je op afgesproken dagen thuis, dan krijg je sinds 1 oktober 2025 € 2,40 thuiswerkvergoeding en € 0,85 internetvergoeding, allebei netto per dag. Een vast bedrag per kilometer voor woon-werkverkeer staat niet in de cao: dat bepaalt je gemeente zelf.",
+        sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/salaris-salaristoeslagen-en-vergoedingen", checkedOn: "2026-12-07" },
+      { text: "Voor de collectieve zorgverzekering krijg je in december € 296 als je salaris niet hoger is dan het maximum van schaal 6, en € 168 als het hoger is.",
+        sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/salaris-salaristoeslagen-en-vergoedingen", checkedOn: "2026-12-07" },
+      { text: "Naast je wettelijke vakantie-uren krijg je 57,6 bovenwettelijke vakantie-uren per jaar. Betaald ouderschapsverlof is maximaal 13 keer je wekelijkse arbeidsduur, doorbetaald tegen 80% tot en met het maximum van schaal 2, 70% tot en met schaal 4 en 50% daarboven.",
+        sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/vakantie-en-verlof", checkedOn: "2026-12-07" },
+    ],
   },
   {
     id: "politie", name: "Cao Politie", sector: "Overheid", period: "1 december 2025 – 15 december 2027",
@@ -285,7 +310,17 @@ export function caoFilledText(cao: Cao): string {
 }
 
 /** "16 november 2026" for an ISO date. */
-export function checkedOnText(cao: Cao): string {
-  const [year, month, day] = cao.checkedOn.split("-").map(Number);
+const isoDateText = (iso: string) => {
+  const [year, month, day] = iso.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+};
+
+export function checkedOnText(cao: Cao): string {
+  return isoDateText(cao.checkedOn);
+}
+
+/** The latest date on which one of the cao's own facts was checked, written out; "" without facts. */
+export function factsCheckedText(cao: Cao): string {
+  const latest = cao.facts?.map((fact) => fact.checkedOn).sort().at(-1);
+  return latest ? isoDateText(latest) : "";
 }

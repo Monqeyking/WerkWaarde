@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { calculatePensionBreakdown } from "../lib/calculator.ts";
-import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, findCao } from "../lib/caos.ts";
+import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, factsCheckedText, findCao } from "../lib/caos.ts";
 import { createDefaultState, sanitizeState, toCalculatorInputs } from "../lib/job-model.ts";
 
 describe("cao data", () => {
@@ -23,6 +23,21 @@ describe("cao data", () => {
         assert.match(cao.pension.sourceUrl, /^https:\/\//, `${cao.id}: pension source`);
       }
     }
+  });
+
+  test("every cao fact is a sentence from the cao's own site, with a date", () => {
+    const withFacts = CAOS.filter((cao) => cao.facts?.length);
+    assert.ok(withFacts.some((cao) => cao.id === "rijk") && withFacts.some((cao) => cao.id === "gemeenten"));
+    for (const cao of withFacts) {
+      const host = new URL(cao.sourceUrl).host;
+      for (const fact of cao.facts ?? []) {
+        assert.equal(new URL(fact.sourceUrl).host, host, `${cao.id}: fact source on the cao's site`);
+        assert.match(fact.checkedOn, /^\d{4}-\d{2}-\d{2}$/, `${cao.id}: fact checked on`);
+        assert.match(fact.text, /^[A-Z].*\.$/, `${cao.id}: fact is a sentence`);
+      }
+    }
+    assert.equal(factsCheckedText(findCao("rijk")!), "7 december 2026");
+    assert.equal(factsCheckedText(findCao("ziekenhuizen")!), "");
   });
 });
 

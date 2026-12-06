@@ -6,7 +6,7 @@ import EmbedCta from "../../components/EmbedCta";
 import JsonLd from "../../components/JsonLd";
 import { SiteFooter, SiteNav } from "../../components/SiteChrome";
 import { Highlight, SpokeTable, type TableRow } from "../../components/Spoke";
-import { CAOS, checkedOnText, type Cao } from "../../../lib/caos";
+import { CAOS, checkedOnText, factsCheckedText, type Cao } from "../../../lib/caos";
 import {
   caoDescription, caoFigures, caoHours, caoInText, caoPath, caoPrefillPath, caoSummary, caoTitle, employeeRatePct,
   getCao, pct, sectorSiblings, yearEndText, type CaoFigures,
@@ -148,6 +148,11 @@ export default async function CaoPage({ params }: Props) {
       <div className="method-copy amount-context">
         {context.paragraphs.map((text) => <p key={text}>{text}</p>)}
         <p className="amount-context-source">Vergeleken met de {CAOS.length} cao&apos;s op Nettoplaatje, bij {euro(h.grossMonthly)} bruto per maand in {year}. Bronnen staan hieronder per cao.</p>
+        {cao.facts && cao.facts.length > 0 && <>
+          <h3>Wat de {name} verder regelt</h3>
+          <ul className="about-list">{cao.facts.map((fact) => <li key={fact.text}>{fact.text}{" "}<a href={fact.sourceUrl} target="_blank" rel="noreferrer">Bron</a>.</li>)}</ul>
+          <p className="amount-context-source">Deze afspraken staan niet in de berekening. Gecontroleerd op {factsCheckedText(cao)} in de cao-tekst.</p>
+        </>}
       </div>
 
       <div className="disclaimer"><span className="disclaimer-icon">!</span><div><strong>Uitgangspunten en bronnen</strong><p>
