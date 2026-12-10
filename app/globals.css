@@ -74,8 +74,6 @@ button,input { font:inherit; } a { color:inherit; }
 .tool-card:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(23,45,66,.08); }
 .tool-card.teal { background:linear-gradient(145deg,#f4fbfa,#fff); }
 .tool-card.blue { background:linear-gradient(145deg,#f5f8ff,#fff); }
-.tool-number { display:grid; place-items:center; width:35px; height:35px; margin-bottom:34px; border-radius:10px; color:var(--teal-ink); background:var(--teal-soft); font-size:11px; font-weight:800; }
-.tool-card.blue .tool-number { color:var(--blue-ink); background:var(--blue-soft); }
 .tool-card h2 { margin-top:6px; font-size:23px; letter-spacing:-.04em; }
 .tool-card p { max-width:410px; margin-top:10px; color:var(--muted); font-size:12px; line-height:1.55; }
 .tool-link { display:block; margin-top:25px; color:var(--teal-ink); font-size:10px; font-weight:800; }
@@ -149,7 +147,7 @@ button,input { font:inherit; } a { color:inherit; }
 .work-note { display:flex; gap:9px; margin-top:12px; padding:11px 12px; border-radius:9px; background:#f3f7f8; color:var(--muted); font-size:9px; line-height:1.5; }
 .work-note>span { display:grid; place-items:center; width:16px; height:16px; flex:0 0 auto; border-radius:50%; color:#fff; background:var(--teal); font-size:10px; font-weight:800; }
 @media (max-width:760px) { .site-nav { order:3; width:100%; margin:8px 0 0; overflow:auto; }.lang-switch { margin-left:auto; margin-right:10px; }.site-nav a { white-space:nowrap; }.topbar { flex-wrap:wrap; }.nav-note { margin-left:0; }.tool-grid,.work-calculator { grid-template-columns:1fr; }.landing-hero { padding-top:45px; }.sub-hero { padding-top:35px; }.work-inputs,.work-results { padding:18px 14px; } }
-@media (max-width:420px) { .tool-card { min-height:245px; padding:20px 18px; }.tool-number { margin-bottom:25px; }.work-metrics { grid-template-columns:1fr 1fr; }.pattern-grid { gap:6px; }.pattern-card { padding-left:8px; padding-right:8px; } }
+@media (max-width:420px) { .tool-card { min-height:245px; padding:20px 18px; }.work-metrics { grid-template-columns:1fr 1fr; }.pattern-grid { gap:6px; }.pattern-card { padding-left:8px; padding-right:8px; } }
 .mobility-mode-picker { margin-top:16px; padding:13px; border:1px solid #dce8e8; border-radius:11px; background:#f8fbfb; }
 .mobility-mode-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
 .mobility-mode-heading strong,.mobility-mode-heading small { display:block; }

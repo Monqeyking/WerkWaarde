@@ -183,7 +183,7 @@ function Landing({ extra }: { extra?: React.ReactNode }) {
       <h1>Wat houd je écht over van je werk?</h1><p>Vul je brutoloon in en zie direct je netto salaris. Of vergelijk twee banen, inclusief auto, reiskosten en reistijd.</p><div className="hero-actions"><Link className="primary-button" href="/totaal">Vergelijk twee banen →</Link></div>
       <div className="hero-trust"><span className="trust-check">✓</span> Direct resultaat <span className="trust-divider"></span> Geen account nodig <span className="trust-divider"></span> Indicatief</div>
     </div><QuickNet /></section>
-    <section className="tool-grid tool-grid-all shell" aria-label="Alle calculators">{CALCULATORS.filter((tool) => tool.href !== "/totaal").map((tool, index) => <Link key={tool.href} className={`tool-card ${index % 2 === 0 ? "teal" : "blue"}`} href={tool.href}><span className="tool-number">{String(index + 1).padStart(2, "0")}</span><span className="section-kicker">{tool.kicker}</span><h2>{tool.title}</h2><p>{tool.text}</p><span className="tool-link">Bereken →</span></Link>)}</section>
+    <section className="tool-grid tool-grid-all shell" aria-label="Alle calculators">{CALCULATORS.filter((tool) => tool.href !== "/totaal").map((tool, index) => <Link key={tool.href} className={`tool-card ${index % 2 === 0 ? "teal" : "blue"}`} href={tool.href}><span className="section-kicker">{tool.kicker}</span><h2>{tool.title}</h2><p>{tool.text}</p><span className="tool-link">Bereken →</span></Link>)}</section>
     <AdSlot placement="home" />
     <section className="landing-content landing-why shell" aria-label="Waarom Nettoplaatje">
       <span className="section-kicker">Waarom Nettoplaatje</span><h2>Meer dan alleen je brutoloon</h2>
