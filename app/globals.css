@@ -445,3 +445,8 @@ body:has(.embed) { background:transparent; }
 footer .brand>span:last-child>span { color:var(--teal-ink); }
 /* With the larger toggle text, the job toggle moves under its label when the column is narrow. */
 .job-toggle-box { flex-wrap:wrap; }
+/* Phones: 16px inputs, so iOS Safari does not zoom in on every field, and a larger tap area round the info buttons. */
+@media (max-width:760px) {
+  input:not([type=checkbox]):not([type=radio]),select:not([multiple]),textarea { font-size:16px; }
+  button.info-dot::after { inset:-10px; }
+}
