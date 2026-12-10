@@ -34,7 +34,9 @@ const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
 ];
 
 const SOURCES: ReadonlyArray<readonly [label: string, href: string]> = [
-  ["Tarieven en heffingskortingen (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"],
+  ["Tarieven box 1 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1"],
+  ["Algemene heffingskorting 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"],
+  ["Arbeidskorting 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026"],
   ["Bijtelling 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/bijtelling-privegebruik-auto-2026"],
   ["Onbelaste kilometervergoeding (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/verhoging-onbelaste-kilometervergoeding-hoe-verwerkt-u-dit-in-de-loonaangifte"],
   ["Inkomensafhankelijke combinatiekorting (Belastingdienst)", "https://www.belastingdienst.nl/iack"],

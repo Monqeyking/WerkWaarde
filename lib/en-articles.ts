@@ -14,7 +14,7 @@ export const EN_SOURCES = {
   rulingConditions: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/etraterritorial_costs_and_the_30percent-facility/conditions_attached_to_the_30percent-facility/",
   rulingBusiness: "https://business.gov.nl/regulation/30-percent-ruling/",
   holidayAllowance: "https://business.gov.nl/regulation/holiday-allowance/",
-  taxRates: "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+  taxRates: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1",
 } as const;
 
 const year = DEFAULT_TAX_YEAR;
