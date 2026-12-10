@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AmountLinks from "./bruto-netto/AmountLinks";
+import HomeExample from "./HomeExample";
 import JsonLd from "./components/JsonLd";
 import { HOLIDAY_PCT, amountFigures, euro, getAmountPage } from "../lib/amounts";
 import { CAOS } from "../lib/caos";
@@ -52,6 +53,8 @@ export default function HomeExtra() {
         </div>
       </div>
     </section>
+
+    <HomeExample />
 
     <section className="how-section shell total-content">
       <div className="section-heading"><div><span className="section-kicker">Bruto naar netto</span><h2>Zo kom je van bruto naar netto</h2></div></div>
