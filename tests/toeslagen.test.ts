@@ -115,3 +115,18 @@ test("calculateAllowances adds everything up per month", () => {
   near(result.totalAllowancesMonthly, result.zorgtoeslagMonthly + result.kindgebondenBudgetMonthly + result.kinderopvangtoeslagMonthly);
   assert.equal(calculateAllowances(45_000, { ...household, children: [] }).kinderopvangtoeslagMonthly, 0);
 });
+
+test("toeslagen 2027 follow the official figures", () => {
+  // Standaardpremie € 2.286 (Staatscourant 2026, 41699) and the 2027 norm rates: the maximum for a
+  // single person rises by € 139 a year, as the Belastingdienst announced.
+  near(zorgtoeslagAnnual(20_000, false, false, 2027) - zorgtoeslagAnnual(20_000, false, false, 2026), 139, 0.5);
+  near(zorgtoeslagAnnual(20_000, false, false, 2027) / 12, 140.79);
+  near(zorgtoeslagAnnual(20_000, true, false, 2027) / 12, 270.06);
+  // Kinderopvangtoeslagtabel 2027 (Staatsblad 2026, 391).
+  assert.equal(kinderopvangPercentage(71_903, true, 2027), 0.96);
+  assert.equal(kinderopvangPercentage(71_904, true, 2027), 0.956);
+  assert.equal(kinderopvangPercentage(179_459, true, 2027), 0.391);
+  near(kinderopvangPercentage(500_000, false, 2027), 0.697, 1e-9);
+  // Kindgebonden budget: 8.05% above the drempelinkomen plus € 9.405 for partners.
+  near(kindgebondenBudgetAnnual(30_910 + 9_405 + 10_000, [4], true, false, 2027), 2_580 - 805);
+});

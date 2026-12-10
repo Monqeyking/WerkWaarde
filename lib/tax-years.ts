@@ -115,6 +115,48 @@ const ALLOWANCES_2026: AllowanceParams = {
   },
 };
 
+/**
+ * Staatsblad 2026, 391 (Besluit kinderopvangtoeslag, Bijlage I, loonpeil 2027). Below € 71.904
+ * everyone gets 96%; the vaste voet for the first child rises to 39.1%.
+ */
+const KOT_TABLE_2027: AllowanceParams["kinderopvangtoeslag"]["table"] = [
+  [0, 96, 96], [71_904, 95.6, 96.0], [75_836, 93.3, 95.7], [79_770, 91.0, 95.4], [83_699, 88.8, 94.7],
+  [87_633, 86.3, 94.2], [91_563, 84.0, 93.7], [95_494, 81.8, 93.0], [99_426, 79.4, 92.4], [103_356, 77.2, 92.0],
+  [107_293, 74.7, 91.7], [111_223, 72.4, 91.0], [115_153, 70.2, 90.6], [119_085, 67.8, 90.1], [123_092, 65.7, 89.4],
+  [127_121, 63.6, 88.9], [131_146, 61.5, 88.5], [135_172, 59.3, 88.2], [139_196, 57.4, 87.5], [143_224, 55.5, 86.9],
+  [147_251, 53.6, 86.5], [151_279, 51.6, 85.9], [155_301, 49.6, 85.5], [159_326, 47.6, 84.8], [163_356, 45.6, 84.2],
+  [167_380, 43.6, 83.2], [171_406, 41.6, 82.9], [175_431, 39.6, 82.1], [179_459, 39.1, 81.2], [183_490, 39.1, 80.6],
+  [187_512, 39.1, 79.7], [191_538, 39.1, 79.2], [195_561, 39.1, 78.4], [199_590, 39.1, 77.7], [203_619, 39.1, 77.0],
+  [207_646, 39.1, 76.0], [211_671, 39.1, 75.5], [215_692, 39.1, 74.8], [219_723, 39.1, 74.0], [223_747, 39.1, 73.3],
+  [227_774, 39.1, 72.7], [231_801, 39.1, 71.9], [235_825, 39.1, 71.1], [239_852, 39.1, 70.6], [243_877, 39.1, 69.7],
+];
+
+/** Drempelinkomen 2027, derived from the minimum wage; it gives the € 140 maximum zorgtoeslag the cabinet names. */
+const THRESHOLD_INCOME_2027 = 30_910;
+
+/** Checked 10 December 2026. Everything is final except the kindgebonden budget amounts. */
+const ALLOWANCES_2027: AllowanceParams = {
+  // Belastingdienst, "Lagere vermogensgrenzen zorgtoeslag en kindgebonden budget vanaf 1 januari 2027".
+  assetLimit: { single: 119_122, partner: 158_748 },
+  // Standard premium: Staatscourant 2026, 41699. Norm and phase-out rates: Wet op de zorgtoeslag,
+  // art. 2 (version 1 January 2027). The drempelinkomen is not yet on an official page.
+  zorgtoeslag: { standardPremium: 2_286, thresholdIncome: THRESHOLD_INCOME_2027, normRateSingle: 0.0193, normRatePartner: 0.04307, phaseOutRate: 0.1376 },
+  kindgebondenBudget: {
+    // ESTIMATED: 2026 amounts. They are indexed by ministerial regulation in December, and bill
+    // 36923 (in the Eerste Kamer) would change them and add a steeper phase-out from about € 57.950.
+    perChild: 2_580, age12: 724, age16: 964, singleParent: 3_416,
+    // Wet op het kindgebonden budget, art. 2 (version 1 January 2027): phase-out 8.05%, partners
+    // from the drempelinkomen plus € 9.405.
+    thresholdSingle: THRESHOLD_INCOME_2027, thresholdPartner: THRESHOLD_INCOME_2027 + 9_405, phaseOutRate: 0.0805,
+  },
+  kinderopvangtoeslag: {
+    // Belastingdienst (Forum Fiscaal Dienstverleners, November 2026).
+    maxHourlyPrice: { dagopvang: 11.60, bso: 10.31, gastouder: 8.77 },
+    maxHoursPerMonth: 230,
+    table: KOT_TABLE_2027,
+  },
+};
+
 const TOP_RATE = 0.495;
 
 const TAX_2026: TaxYearParams = {
@@ -209,10 +251,7 @@ const TAX_2027: TaxYearParams = {
   // ESTIMATED: the salary norms are the 2026 values; 2027 brings a higher norm that is not
   // published yet. Replace before 2027 is published.
   expatRuling: { rate: 0.27, salaryNorm: 48_013, salaryNormYoungMaster: 36_497, wntNorm: 273_000, sourceUrl: EXPAT_SOURCE },
-  // ESTIMATED: 2026 values. Still open for 2027: the kinderopvangtoeslag table of the
-  // Prinsjesdag wijzigingsbesluit (vaste voet first child 39.1%), the proposed second
-  // kindgebonden budget phase-out from € 60.000, and the final zorgtoeslag figures.
-  allowances: ALLOWANCES_2026,
+  allowances: ALLOWANCES_2027,
   // Rijksoverheid, checked 24 November 2026 (final, not estimated).
   minimumWage: {
     periods: [{ from: "2027-01-01", hourly: 15.29 }],
