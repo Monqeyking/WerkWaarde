@@ -451,3 +451,10 @@ footer .brand>span:last-child>span { color:var(--teal-ink); }
 /* Shown on /totaal after a shared link or example replaced the user's own inputs. */
 .shared-notice { margin:0 0 16px; font-size:14px; }
 .shared-notice p+p { margin-top:6px; }
+/* Phones: the menu scrolls sideways; the fading right edge shows there is more. */
+@media (max-width:760px) {
+  .site-nav { padding-right:28px; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent); }
+  .site-nav::-webkit-scrollbar { display:none; }
+}
+/* Keyboard focus on the scenario and mobility choices, whose real checkboxes are hidden. */
+.scenario-option:has(input:focus-visible),.mobility-mode-option:has(input:focus-visible) { outline:2px solid var(--teal-ink); outline-offset:2px; }
