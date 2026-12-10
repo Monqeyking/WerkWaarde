@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CaoSelect } from "../components/CaoSelect";
 import { ExpatSelect } from "../components/ExpatSelect";
 import { grossToNet } from "../../lib/spokes";
@@ -28,6 +28,7 @@ import {
 import { compareJobs, type JobTotal } from "../../lib/job-total";
 import { decimal, money, moneyCents, signedDecimal, signedMoney, signedMoneyCents } from "../../lib/format";
 import { applySharedStateFromLocation, shareUrl, useJobModel } from "../../lib/use-job-model";
+import MobileResultBar from "../components/MobileResultBar";
 
 
 const jobLabels: Record<JobKey, string> = { current: "Huidige baan", next: "Nieuwe baan" };
@@ -324,25 +325,6 @@ function Results({ state, setState }: { state: NettoplaatjeState; setState: SetS
   </div>;
 }
 
-/** Fixed bar on small screens so the outcome stays visible while filling in. */
-function MobileResultBar({ difference }: { difference: number }) {
-  const [hidden, setHidden] = useState(false);
-  const observed = useRef(false);
-  useEffect(() => {
-    const target = document.getElementById("uitkomst");
-    if (!target || observed.current || typeof IntersectionObserver === "undefined") return;
-    observed.current = true;
-    const observer = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting), { threshold: 0.05 });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
-  return <a href="#uitkomst" className={`mobile-result-bar ${hidden ? "is-hidden" : ""}`} aria-hidden={hidden}>
-    <span>Nieuwe baan per maand</span>
-    <strong className={difference >= 0 ? "positive" : "negative"}>{signedMoney(difference)}</strong>
-    <span className="mobile-result-link">Bekijk uitkomst ↓</span>
-  </a>;
-}
-
 export default function TotalCalculator() {
   const [state, setJobModel] = useJobModel();
   const setState: SetState = (update) => setJobModel(update);
@@ -365,6 +347,6 @@ export default function TotalCalculator() {
       </aside>
       <Results state={state} setState={setState} />
     </section>
-    <MobileResultBar difference={difference} />
+    <MobileResultBar label="Nieuwe baan per maand" value={signedMoney(difference)} tone={difference >= 0 ? "positive" : "negative"} />
   </>;
 }

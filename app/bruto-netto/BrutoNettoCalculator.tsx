@@ -39,6 +39,7 @@ export default function BrutoNettoCalculator() {
   ];
 
   return <SpokeCalculator job={job} onJobChange={setJob} inputsTitle="Je salaris"
+    summary={{ label: "Netto per maand", value: money(result.regularNetMonthly) }}
     results={<>
       <Highlight label="Netto per maand" value={money(result.regularNetMonthly)}>
         In een gewone maand, zonder vakantiegeld of bonus. Gemiddeld over het jaar, alles meegeteld: {money(result.netMonthlyAverage)} per maand.

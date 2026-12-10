@@ -5,6 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 import type { JobKey, NettoplaatjeState } from "../../lib/job-model";
 import { useJobModel } from "../../lib/use-job-model";
 import { InfoToggle } from "./Field";
+import MobileResultBar from "./MobileResultBar";
 import { JobToggle } from "./JobToggle";
 import { TaxYearSelect } from "./TaxYearSelect";
 
@@ -16,8 +17,10 @@ export function useSpokeModel() {
 }
 
 /** Two-column calculator: inputs left, live results right (stacked on mobile). */
-export function SpokeCalculator({ job, onJobChange, inputsTitle, children, results }: {
+export function SpokeCalculator({ job, onJobChange, inputsTitle, children, results, summary }: {
   job: JobKey; onJobChange: (job: JobKey) => void; inputsTitle: string; children: ReactNode; results: ReactNode;
+  /** Main outcome for the fixed bar on phones, where the results sit below the inputs. */
+  summary?: { label: string; value: string };
 }) {
   return <section className="calculator-wrap shell spoke-calculator" id="calculator">
     <div className="calculator-shell">
@@ -28,11 +31,12 @@ export function SpokeCalculator({ job, onJobChange, inputsTitle, children, resul
         <TaxYearSelect />
         <div className="input-section last-section">{children}</div>
       </aside>
-      <div className="results-panel">
+      <div className="results-panel" id="uitkomst">
         <div className="results-heading"><div><span className="section-kicker">Jouw uitkomst</span><h2>Indicatie</h2></div><span className="live-badge"><span></span> Live berekend</span></div>
         {results}
       </div>
     </div>
+    {summary && <MobileResultBar label={summary.label} value={summary.value} />}
   </section>;
 }
 
