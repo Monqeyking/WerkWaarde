@@ -450,3 +450,6 @@ footer .brand>span:last-child>span { color:var(--teal-ink); }
   input:not([type=checkbox]):not([type=radio]),select:not([multiple]),textarea { font-size:16px; }
   button.info-dot::after { inset:-10px; }
 }
+/* Shown on /totaal after a shared link or example replaced the user's own inputs. */
+.shared-notice { margin:0 0 16px; font-size:12px; }
+.shared-notice p+p { margin-top:6px; }

@@ -4,7 +4,9 @@ import { useSyncExternalStore } from "react";
 import {
   createDefaultState,
   decodeState,
+  keepOwnInputs,
   loadState,
+  OWN_INPUTS_KEY,
   readPrefillGross,
   readPrefillSalaryTerms,
   readSharedParam,
@@ -13,6 +15,7 @@ import {
   updateJobSection,
   withoutSharedParam,
   STORAGE_KEY,
+  takeOwnInputs,
   type KeyValueStorage,
   type NettoplaatjeState,
 } from "./job-model.ts";
@@ -114,6 +117,40 @@ export function applySharedStateFromLocation() {
   const shared = decodeState(encoded);
   window.history.replaceState(window.history.state, "", withoutSharedParam(url).toString());
   if (!shared) return false;
+  keepOwnInputs(browserStorage(), shared);
   setJobModel(shared);
+  emitOwnInputs();
   return true;
+}
+
+const ownInputsListeners = new Set<() => void>();
+const emitOwnInputs = () => { for (const listener of ownInputsListeners) listener(); };
+
+function hasOwnInputsBackup() {
+  try {
+    return Boolean(browserStorage()?.getItem(OWN_INPUTS_KEY));
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the user's own inputs are kept while a shared link or example is open. */
+export function useOwnInputsKept(): boolean {
+  return useSyncExternalStore((listener) => {
+    ownInputsListeners.add(listener);
+    return () => { ownInputsListeners.delete(listener); };
+  }, hasOwnInputsBackup, () => false);
+}
+
+/** Put the kept own inputs back. */
+export function restoreOwnInputs() {
+  const own = takeOwnInputs(browserStorage());
+  if (own) setJobModel(own);
+  emitOwnInputs();
+}
+
+/** Keep the shared state and forget the kept own inputs. */
+export function dropOwnInputsBackup() {
+  takeOwnInputs(browserStorage());
+  emitOwnInputs();
 }

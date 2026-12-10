@@ -380,6 +380,41 @@ export function saveState(storage: KeyValueStorage | undefined, state: Nettoplaa
   }
 }
 
+/** Where the user's own inputs are kept while a shared link or example is open. */
+export const OWN_INPUTS_KEY = `${STORAGE_KEY}:eigen-invoer`;
+
+/**
+ * Before a shared link or example replaces the inputs, keep the user's own saved inputs
+ * so they can come back. Nothing is kept when there are no own inputs (only defaults),
+ * when they equal the shared state, or when an earlier copy is still waiting.
+ * Returns whether a copy is waiting now.
+ */
+export function keepOwnInputs(storage: KeyValueStorage | undefined, shared: NettoplaatjeState): boolean {
+  try {
+    if (!storage) return false;
+    if (storage.getItem(OWN_INPUTS_KEY)) return true;
+    const raw = storage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const own = JSON.stringify(sanitizeState(JSON.parse(raw)));
+    if (own === JSON.stringify(createDefaultState()) || own === JSON.stringify(shared)) return false;
+    storage.setItem(OWN_INPUTS_KEY, own);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The kept own inputs, removed from storage; null when there are none. */
+export function takeOwnInputs(storage: KeyValueStorage | undefined): NettoplaatjeState | null {
+  try {
+    const raw = storage?.getItem(OWN_INPUTS_KEY);
+    storage?.removeItem(OWN_INPUTS_KEY);
+    return raw ? sanitizeState(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
 type OfferShares = Pick<JobProfile["salary"], "holidayAllowancePct" | "yearEndBonusPct">;
 
 /** Months of pay in a yearly offer that includes holiday allowance and a 13th month: 12 × (1 + 8% + 8,33%). */

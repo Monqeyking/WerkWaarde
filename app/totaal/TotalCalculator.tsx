@@ -27,7 +27,7 @@ import {
 } from "../../lib/job-model";
 import { compareJobs, type JobTotal } from "../../lib/job-total";
 import { decimal, money, moneyCents, signedDecimal, signedMoney, signedMoneyCents } from "../../lib/format";
-import { applySharedStateFromLocation, shareUrl, useJobModel } from "../../lib/use-job-model";
+import { applySharedStateFromLocation, dropOwnInputsBackup, restoreOwnInputs, shareUrl, useJobModel, useOwnInputsKept } from "../../lib/use-job-model";
 import MobileResultBar from "../components/MobileResultBar";
 
 
@@ -325,9 +325,21 @@ function Results({ state, setState }: { state: NettoplaatjeState; setState: SetS
   </div>;
 }
 
+/** After a shared link or example replaced the inputs: the user's own inputs are kept and can come back. */
+function SharedNotice({ onRestore, onKeep }: { onRestore: () => void; onKeep: () => void }) {
+  return <div className="panel-footnote shared-notice" role="status">
+    <span>i</span>
+    <div>
+      <p>Je bekijkt een gedeelde vergelijking of een voorbeeld. Je eigen invoer is apart bewaard.</p>
+      <p><button type="button" className="link-button" onClick={onRestore}>Zet mijn eigen invoer terug</button>{" · "}<button type="button" className="link-button" onClick={onKeep}>Houd deze vergelijking</button></p>
+    </div>
+  </div>;
+}
+
 export default function TotalCalculator() {
   const [state, setJobModel] = useJobModel();
   const setState: SetState = (update) => setJobModel(update);
+  const ownInputsKept = useOwnInputsKept();
   useEffect(() => {
     applySharedStateFromLocation();
     // A shared link opened while this page is already open only changes the fragment.
@@ -342,6 +354,7 @@ export default function TotalCalculator() {
       <aside className="work-inputs">
         <div className="panel-heading"><div><span className="section-kicker">Jouw gegevens</span><h2>Huidige en nieuwe baan</h2></div></div>
         <p className="panel-intro">Vul per onderdeel beide banen in. Alles wordt alleen op dit apparaat bewaard, ook als je de pagina later opnieuw opent.</p>
+        {ownInputsKept && <SharedNotice onRestore={restoreOwnInputs} onKeep={dropOwnInputsBackup} />}
         <TaxYearSelect />
         <Inputs state={state} setState={setState} />
       </aside>
