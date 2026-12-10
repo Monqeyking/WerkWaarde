@@ -7,6 +7,7 @@ import { ARTICLES, getArticle } from "../../../lib/articles";
 import { OG_IMAGE, ORGANIZATION_ID, WEBSITE_ID, breadcrumbList, pageMetadata } from "../../../lib/seo";
 import { SITE_NAME, SITE_URL } from "../../../lib/site";
 import { RichText, stripLinks } from "../RichText";
+import tableStyles from "../../components/DataTable.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -69,6 +70,13 @@ export default async function ArticlePage({ params }: Props) {
         {article.sections.map((section) => <section key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
+          {section.table && <div className={tableStyles.wrap}>
+            <table className={tableStyles.table}>
+              <caption className={tableStyles.caption}>{section.table.caption}</caption>
+              <thead><tr>{section.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+              <tbody>{section.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={index}><RichText text={cell} /></td>)}</tr>)}</tbody>
+            </table>
+          </div>}
         </section>)}
         <div className="article-cta">
           <strong>Reken het uit voor jouw situatie</strong>

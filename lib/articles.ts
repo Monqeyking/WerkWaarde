@@ -1,4 +1,8 @@
-export type ArticleSection = { heading: string; paragraphs: string[] };
+import { pensionArticle } from "./pension-article.ts";
+
+/** A table after the section's paragraphs; cells may contain `[text](/path)` links. */
+export type ArticleTable = { caption: string; head: string[]; rows: string[][] };
+export type ArticleSection = { heading: string; paragraphs: string[]; table?: ArticleTable };
 export type Article = {
   slug: string; // kebab-case, Dutch, e.g. "wat-is-bijtelling"
   title: string; // the H1, a question or clear statement, ≤ 70 chars
@@ -573,6 +577,8 @@ export const ARTICLES: Article[] = [
       "bruto-voor-100-euro-netto-meer",
     ],
   },
+  // Computed from the cao data, so it is built in its own module.
+  pensionArticle(),
 ];
 
 export function getArticle(slug: string): Article | undefined {

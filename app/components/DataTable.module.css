@@ -1,12 +1,15 @@
 .table { width:100%; margin:18px 0 6px; border-collapse:collapse; color:var(--muted); font-size:12px; }
 .table th, .table td { padding:9px 8px; border-top:1px solid var(--line); text-align:right; white-space:nowrap; }
 .table th:first-child, .table td:first-child { padding-left:0; text-align:left; white-space:normal; }
+.table thead th { white-space:normal; vertical-align:bottom; }
+.table td:nth-child(2) { white-space:normal; }
 .table thead th { border-top:0; color:var(--muted-light); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
 .table td { color:var(--ink); font-weight:700; }
 .table td:first-child { color:var(--muted); font-weight:400; }
 .total td { border-top:1px solid #cddde5; color:var(--teal-ink); font-weight:800; }
 .total td:first-child { color:var(--teal-ink); font-weight:800; }
 .wrap { overflow-x:auto; }
+.caption { caption-side:top; padding-bottom:6px; color:var(--muted); font-size:11px; text-align:left; }
 .cta { display:inline-block; margin-top:6px; color:var(--teal-ink); font-weight:800; }
 @media (max-width: 520px) {
   .table { font-size:11px; }

@@ -1,6 +1,6 @@
 {
   "https://nettoplaatje.nl/": {
-    "hash": "d4f6828e2d9fd71b",
+    "hash": "2271eb950ffb8a99",
     "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/totaal": {
@@ -168,8 +168,8 @@
     "changed": "2026-11-25"
   },
   "https://nettoplaatje.nl/vragen": {
-    "hash": "97ea091fcfb53cf6",
-    "changed": "2026-11-18"
+    "hash": "a48326aab11d2285",
+    "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/vragen/banen-eerlijk-vergelijken": {
     "hash": "0dd2ac817b4586e8",
@@ -218,6 +218,10 @@
   "https://nettoplaatje.nl/vragen/kindgebonden-budget-2026": {
     "hash": "829a9fac90bbae1b",
     "changed": "2026-11-18"
+  },
+  "https://nettoplaatje.nl/vragen/pensioenpremie-per-cao": {
+    "hash": "390fe0c06a2b9096",
+    "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/insluiten": {
     "hash": "3eacc603e0f3a706",

@@ -3,12 +3,14 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { ARTICLES } from "../lib/articles.ts";
 import { CALCULATORS } from "../lib/calculators.ts";
+import { CAOS } from "../lib/caos.ts";
 
 const pageExists = (path: string) => existsSync(`app${path === "/" ? "" : path}/page.tsx`);
 const slugs = new Set(ARTICLES.map((article) => article.slug));
 
 function validPath(path: string) {
   if (path.startsWith("/vragen/")) return slugs.has(path.slice("/vragen/".length));
+  if (path.startsWith("/cao/")) return CAOS.some((cao) => cao.id === path.slice("/cao/".length));
   return pageExists(path);
 }
 
@@ -28,7 +30,7 @@ test("articles have unique slugs, valid related slugs and calculator links", () 
 
 test("inline links in articles point to existing pages", () => {
   for (const article of ARTICLES) {
-    const texts = [article.intro, ...article.sections.flatMap((section) => section.paragraphs)];
+    const texts = [article.intro, ...article.sections.flatMap((section) => [...section.paragraphs, ...(section.table?.rows.flat() ?? [])])];
     for (const text of texts) {
       for (const match of text.matchAll(/\[([^\]]+)\]\(([^)]*)\)/g)) assert.ok(validPath(match[2]), `${article.slug}: ${match[2]}`);
       assert.doesNotMatch(text.replace(/\[([^\]]+)\]\(([^)]*)\)/g, ""), /[[\]]/, `${article.slug}: stray brackets`);

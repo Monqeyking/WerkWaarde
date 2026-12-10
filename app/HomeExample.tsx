@@ -2,7 +2,7 @@ import Link from "next/link";
 import { euro } from "../lib/amounts";
 import { decimal, moneyCents, signedMoney, signedMoneyCents, signedDecimal } from "../lib/format";
 import { HOME_EXAMPLE_JOBS, homeExample } from "../lib/home-example";
-import styles from "./HomeExample.module.css";
+import styles from "./components/DataTable.module.css";
 
 const km = (value: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }).format(Math.round(value));
 
