@@ -14,18 +14,45 @@ Vereist Node.js 22.18 of nieuwer (voor het direct draaien van TypeScript-tests).
 
 ```bash
 npm install
-npm run dev        # lokale ontwikkelserver op http://localhost:3000
+npm run dev        # lokale ontwikkelserver op http://127.0.0.1:3000
 npm test           # unit tests van de rekenlogica (node:test)
 npm run lint
 npm run typecheck
 npm run build      # statische export naar out/
 npm start          # serveert out/ lokaal met wrangler
-npm run deploy     # build + upload naar Cloudflare (wrangler login nodig)
+npm run deploy     # build, Cloudflare-upload en IndexNow (na toestemming)
 ```
 
 Na de build kopieert `scripts/flatten-segments.mjs` de prefetch-bestanden van Next naar
 de platte namen die de client opvraagt. Configuratie staat in `wrangler.jsonc`,
 beveiligingsheaders in `public/_headers`.
+
+## Werkwijze
+
+### SEO en inhoud
+
+- Begin bij de vraag van de bezoeker. Vergelijk in Search Console zoektermen, pagina’s, klikken, vertoningen en positie over gelijke perioden. Noteer de meetperiode. Gebruik bij weinig gegevens de cijfers als aanwijzing.
+- Controleer bij indexeringsmeldingen de voorbeeld-URL’s. Een omleiding van HTTP of www naar de juiste HTTPS-pagina is gewenst. Bij ‘Gevonden, momenteel niet geïndexeerd’ controleer je de bereikbaarheid, canonical, robots, sitemap, interne links en inhoud voordat je een oorzaak noemt.
+- Verbeter eerst de bestaande pagina die de vraag beantwoordt. Geef een concreet antwoord in de introductie, gebruik een passende titel en link vanuit relevante uitleg. Voeg alleen een nieuwe pagina toe als deze een eigen vraag of berekening uitwerkt.
+- Bereken voorbeelden met het bestaande model in `lib/`. Benoem aannames, belastingjaar en afronding. Test grensgevallen en controleer of een voorbeeldlink de calculator goed invult en andere instellingen behoudt.
+- Controleer cijfers bij de oorspronkelijke bron. Koppel elk artikel via de slug aan `lib/article-sources.ts`. Houd de zichtbare auteur en datums gelijk aan de gestructureerde gegevens. Bewaar de oorspronkelijke publicatiedatum in `published` voordat je `updated` wijzigt. Verander `checkedOn` alleen na controle van de betreffende bron.
+- Bekijk voor AdSense de sitestatus en het Beleidscentrum afzonderlijk. Noteer alleen bevestigde afwijsredenen. Laat een lopende aanvraag intact. Controleer de verificatietag, `ads.txt`, toestemmingsmelding en advertentieplaatsing. Houd embeds vrij van advertenties.
+
+### Van wijziging naar productie
+
+1. Controleer `git status -sb` en behoud lokaal werk. Voer `git fetch origin` uit en start nieuw werk vanaf `origin/main`. Ga bij een bestaande PR verder op de bijbehorende branch.
+2. Draai voor code en inhoud `npm test`, `npm run lint`, `npm run typecheck` en `npm run build`. Bekijk de gewijzigde pagina’s in de statische export en test interacties ook op mobiel. Controleer de diff van `content-dates.json` en commit de gegenereerde wijzigingen samen met de inhoud. Onderzoek onverwachte datumwijzigingen. Voor uitsluitend documentatie volstaan een diff- en linkcontrole.
+3. Beschrijf in de PR het probleem, de wijzigingen, de tests en wat nog onzeker is. Controleer de GitHub-checks en de exacte commit vóór de merge. Gebruik een fast-forward als dat mogelijk is zonder geschiedenis te herschrijven. Controleer daarna de PR-status en de commit op `origin/main`.
+4. Volg de toestemming voor de huidige opdracht. Een PR openen omvat op zichzelf geen merge of publicatie. Voor uitsluitend documentatie is geen productie-uitrol nodig.
+5. Controleer voor een geautoriseerde uitrol de schone checkout van de gemergede commit, het Cloudflare-account Monqifyx, Worker `nettoplaatje` en de huidige productieversie. Controleer alle vereiste buildvariabelen uit `.env.example`. Een verse clone bevat geen `.env.local`. Voorkom verlies van contactgegevens, analytics en AdSense-verificatie. Houd previewjaren uitgeschakeld. Commit geen lokale configuratie of inloggegevens.
+6. Gebruik `npm run deploy` voor de volledige uitrol. Dit voert ook IndexNow uit. Bekijk bij een verse checkout eerst `npm run indexnow -- --dry-run` na de build. Zonder lokale verzendhistorie kunnen alle URL’s geselecteerd worden. Controleer bij een fout welke stap al is geslaagd voordat je opnieuw publiceert.
+
+### Livecontrole
+
+- Controleer de actieve Cloudflare-versie en vergelijk de gewijzigde inhoud op [Nettoplaatje](https://nettoplaatje.nl) met de export in `out/`. Een groene Vercel-check bevestigt alleen de preview.
+- Vergelijk [de live sitemap](https://nettoplaatje.nl/sitemap.xml) met de build. Controleer alle opgenomen URL’s op HTTP 200 zonder omleiding, een eigen canonical, unieke titel, één H1 en ongewenste `noindex`. Controleer interne links en of scripts en stylesheets laden.
+- Test HTTP en www op doorverwijzing met behoud van pad. Controleer `/robots.txt`, `/ads.txt` en `/embed/bruto-netto`. Test gewijzigde interacties met voorbeeldgegevens in een apart browserprofiel.
+- Rapporteer PR, commit, productieversie, uitgevoerde controles en eventuele afwijkingen. Een succesvolle IndexNow-melding bevestigt ontvangst. Volg Google-indexering via Search Console en goedkeuring via AdSense.
 
 ## Structuur
 

@@ -7,9 +7,7 @@ Free Dutch calculator site: what a job really yields net. It covers:
 - travel costs and travel time;
 - toeslagen, part-time work and a total job comparison.
 
-This is the reference implementation for the website-builder skills in
-`D:\Skills\website-builder` (`tool-site-launch`, `site-hosting`). When you learn
-something here that would help the next site, add it to those skills' references too.
+Read [the shared workflow](README.md#werkwijze) before editing content, preparing a PR or deploying. Use the sections relevant to the task. This repository is also a reference for the website-builder skills when those are available.
 
 ## Context
 
@@ -22,7 +20,7 @@ something here that would help the next site, add it to those skills' references
 
   Results stay neutral, with no Virtrust branding in the tool.
 - **The site must earn money, not cost it:** propose free solutions only.
-- **Language:** communicate with the user in Dutch. Site copy is Dutch.
+- **Language:** communicate with the user in Dutch. Use English for /en and Dutch elsewhere.
 - **Advice style:** pragmatic; lead with the common practical option.
 
 ## Stack and commands
@@ -34,7 +32,7 @@ npm run dev            # dev server
 npm test               # node --test, tests/**/*.test.ts (lib/ imports use .ts)
 npm run typecheck
 npm run lint
-npm run build          # out/ + scripts/flatten-segments.mjs (postbuild)
+npm run build          # static export, language tags and sitemap dates
 npm start              # wrangler dev on http://127.0.0.1:3000
 npm run deploy         # build + wrangler deploy + IndexNow ping of changed pages
 npm run indexnow -- --dry-run   # show which pages IndexNow would submit
@@ -50,9 +48,9 @@ npm run build:extension  # Chrome extension -> extension/dist + zip
 - **Security headers:** in `public/_headers`. Framing is allowed only on `/embed/*`.
 - **AI crawler policy (Cloudflare):** Search allow, Training disallow, Agents allow. robots.txt contains no AI rules of its own.
 - **Contact:** info@nettoplaatje.nl, an alias on the user's Microsoft 365 account.
-- **Repo:** github.com/Monqeyking/WerkWaarde. Work happens on `rebuild/nettoplaatje-basis`. `main` was brought level on 20 Nov 2026 (PR #1, fast-forward). Keep it level with a fast-forward, not GitHub's rebase merge, which rewrites the commit IDs. An old Vercel project still deploys `main` to werk-waarde-khaki.vercel.app; the live site is Cloudflare.
+- Use the latest remote `main` of `Monqeyking/WerkWaarde` for new branches. The old Vercel deployment is a preview. Cloudflare serves production.
 - **Indexing:** the site is verified in Search Console as a domain property, with the sitemap submitted. Bing was imported from Search Console.
-- **Live check:** run `bash D:/Skills/website-builder/tool-site-launch/scripts/verify-live.sh https://nettoplaatje.nl /embed/bruto-netto`.
+- Follow [the production checks](README.md#livecontrole) on macOS and Windows.
 
 ## Data and update moments
 
@@ -64,7 +62,7 @@ npm run build:extension  # Chrome extension -> extension/dist + zip
 - **`lib/articles.ts`:** articles with an `updated` date. Bump it when the content changes.
 - **Sources and dates:** every figure needs a source. Look figures up at the source, never from memory.
 - **`content-dates.json`:** the date each page's text last changed, used for `<lastmod>` on every sitemap URL. The postbuild (`scripts/content-dates.mjs`) updates it whenever page text changes, so commit it together with that change, also when it changes during `npm run deploy`. Never edit dates by hand, and never reset it: that would make every page look changed today.
-- **AdSense boxes are off until approval (since 5 Dec 2026):** `NEXT_PUBLIC_ADSENSE_SLOT_CONTENT` is empty in `.env.local`, so no Google ad boxes render. The verification tag, the `adsbygoogle.js` head script and `ads.txt` stay, because they only need the publisher ID. As soon as AdSense approves the site, put slot `2768796735` back, deploy, and remove this note. The Virtrust house ads stay on throughout.
+- Preserve the production ad configuration. While review is pending, leave `NEXT_PUBLIC_ADSENSE_SLOT_CONTENT` empty and retain verification, ads.txt and labelled house ads. After approval, verify the intended slot (previously `2768796735`) and obtain authorization before activating it.
 - **New calculation year:** bump the extension version (`extension/static/manifest.json`) and rebuild the zip.
 
 ## Conventions
@@ -79,4 +77,4 @@ npm run build:extension  # Chrome extension -> extension/dist + zip
 
 ## Permissions
 
-Ask before push, deploy and any Cloudflare or DNS change. The user approves those per occasion ("Commit en deploy").
+Push, merge, deploy or change Cloudflare or DNS only within the user’s authorization for this task. An explicit request already covers the named steps. Ask only for missing authorization.
