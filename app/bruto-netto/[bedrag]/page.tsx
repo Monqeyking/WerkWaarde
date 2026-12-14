@@ -58,6 +58,7 @@ export default async function AmountPage({ params }: Props) {
     return { page: other, net: monthly ? figures.regularNetMonthly : figures.netAnnual };
   });
 
+  const higher = neighbours.find((row) => row.page.amount > page.amount);
   const faqs: Array<[string, string]> = [
     [`Hoeveel netto is ${euro(page.amount)} bruto ${per}?`, monthly
       ? `Ongeveer ${euro(f.regularNetMonthly)} netto in een gewone maand in ${f.year}, bij een fulltime baan zonder pensioeninhouding. Met ${HOLIDAY_PCT}% vakantiegeld erbij houd je ongeveer ${euro(f.netAnnual)} netto per jaar over.`
@@ -128,6 +129,7 @@ export default async function AmountPage({ params }: Props) {
           { label: `Arbeidskorting (max. ${euro(context.employmentCreditMax)})`, value: money(context.employmentCredit) },
         ]} />
         <h3>Wat betekent dat voor jou?</h3>
+        {higher && <p>Stel dat je {euro(higher.page.amount - page.amount)} bruto {per} meer krijgt. Bij dezelfde uren en zonder pensioeninhouding stijgt je nettoloon dan met ongeveer <strong>{euro(higher.net - (monthly ? f.regularNetMonthly : f.netAnnual))}</strong> {monthly ? "in een gewone maand, exclusief vakantiegeld" : "per jaar, inclusief vakantiegeld"}. <Link href="/vragen/bruto-voor-100-euro-netto-meer">Hoeveel bruto heb je nodig voor € 100 netto extra?</Link></p>}
         <ul>{context.tips.map((tip) => <li key={tip.text}>{tip.text}{tip.href && <> {tip.external ? <a href={tip.href} target="_blank" rel="noopener noreferrer">{tip.link} ↗</a> : <Link href={tip.href}>{tip.link} →</Link>}</>}</li>)}</ul>
         <p className="amount-context-source">Bron: de tarieven en heffingskortingen {f.year} van de Belastingdienst en de toeslagbedragen {f.year}, dezelfde cijfers als in de calculator. Zie <Link href="/uitleg">uitleg en bronnen</Link>.</p>
       </div>

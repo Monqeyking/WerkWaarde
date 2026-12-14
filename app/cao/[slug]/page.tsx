@@ -87,6 +87,7 @@ export default async function CaoPage({ params }: Props) {
   const name = caoInText(cao);
   const questions = faqs(figures);
   const siblings = sectorSiblings(cao);
+  const annualExtras = h.netAnnual - 12 * h.regularNetMonthly;
   const context = caoContext(cao, year);
 
   const jsonLd = {
@@ -146,6 +147,9 @@ export default async function CaoPage({ params }: Props) {
     <section className="how-section shell total-content amount-content">
       <div className="section-heading"><div><span className="section-kicker">Vergeleken met andere cao&apos;s</span><h2>Wat is bijzonder aan de {name}?</h2></div></div>
       <div className="method-copy amount-context">
+        <p>Als je voor je jaarbudget twaalf gewone nettolonen optelt, kom je op {euro(12 * h.regularNetMonthly)}. {annualExtras > 1
+          ? <>Inclusief {h.yearEndGrossAnnual > 0 ? "vakantiegeld en eindejaarsuitkering" : "vakantiegeld"} komt daar in dit voorbeeld ongeveer {euro(annualExtras)} netto bij.</>
+          : <>In dit voorbeeld rekenen we geen extra netto uitbetaling boven op die twaalf maanden.</>} Vergelijk ook de <Link href="/arbeidsvoorwaarden">totale beloning per contractuur</Link>{cao.pension && <> en de <Link href="/vragen/pensioenpremie-per-cao">pensioenpremie van werknemer en werkgever</Link></>}.</p>
         {context.paragraphs.map((text) => <p key={text}>{text}</p>)}
         <p className="amount-context-source">Vergeleken met de {CAOS.length} cao&apos;s op Nettoplaatje, bij {euro(h.grossMonthly)} bruto per maand in {year}. Bronnen staan hieronder per cao.</p>
         {cao.facts && cao.facts.length > 0 && <>

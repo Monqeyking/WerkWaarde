@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "../../lib/seo";
@@ -28,5 +29,13 @@ export default function ArbeidsvoorwaardenPage() {
   return <><JsonLd data={breadcrumbJsonLd([["Arbeidsvoorwaarden", "/arbeidsvoorwaarden"]])} /><SpokePage kicker="Arbeidsvoorwaarden" title="Wat zijn je arbeidsvoorwaarden waard?"
     intro="Een baan is meer dan het maandsalaris. Tel vakantiegeld, bonus, pensioen van je werkgever, opleidingsbudget en extra vakantiedagen op tot je totale beloning."
     calculator={<ArbeidsvoorwaardenCalculator />} how={how} faqs={faqs} adPlacement="arbeidsvoorwaarden"
+    extra={<div className="related-block">
+      <h2>Welke afspraken neem je over uit je cao?</h2>
+      <div className="method-copy">
+        <p>Begin met de voltijdweek. Bij 32 contracturen werk je 80% van een 40-urige week, maar bijna 89% van een 36-urige week. Controleer of het salaris in je aanbod al naar deeltijd is omgerekend.</p>
+        <p>Bekijk de rekenvoorbeelden voor <Link href="/cao/schoonmaak">schoonmaak</Link>, <Link href="/cao/beroepsgoederenvervoer">beroepsgoederenvervoer</Link> of <Link href="/cao/uitzendkrachten-abu">uitzendkrachten (ABU)</Link>. Werk je via een uitzendbureau? Vraag welke voorwaarden van de opdrachtgever al in je uurloon zitten om dubbeltelling te voorkomen.</p>
+        <p>Op je loonstrook zie je meestal je eigen pensioeninhouding. Voor je totale beloning heb je juist de bijdrage van je werkgever nodig. <Link href="/vragen/pensioenpremie-per-cao">Vergelijk beide premies per cao</Link>.</p>
+      </div>
+    </div>}
     articles={["waarde-pensioen-en-arbeidsvoorwaarden", "banen-eerlijk-vergelijken", "minder-over-van-vakantiegeld-en-bonus"]} /></>;
 }

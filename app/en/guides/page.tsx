@@ -25,6 +25,11 @@ export default function GuidesPage() {
     </header>
     <section className="how-section shell total-content">
       <div className="related-block">
+        <h2>How to check a job offer</h2>
+        <div className="method-copy">
+          <p>Check whether the annual figure includes holiday pay. For example, €5,000 a month plus 8% holiday pay adds up to €64,800 a year. An offer of <Link href="/en/salary/60000-gross-per-year">€60,000 including holiday pay</Link> works out to about €4,630 a month before tax, with holiday pay paid separately.</p>
+          <p>Enter the monthly base salary in the <Link href="/en">gross-to-net calculator</Link>. If your offer mentions a tax-free allowance, compare the same salary <Link href="/en/30-percent-ruling">with and without the 30% ruling</Link>.</p>
+        </div>
         <h2>Guides</h2>
         <div className="related-list">{EN_ARTICLES.map((article) => <Link key={article.slug} href={enArticlePath(article)} className="related-card"><strong>{article.title}</strong><span>{article.description}</span></Link>)}</div>
       </div>

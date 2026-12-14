@@ -72,7 +72,8 @@ export const ARTICLES: Article[] = [
     title: "Bruto naar netto: hoe werkt dat?",
     description:
       "Van bruto naar netto in stappen: belastingschijven, heffingskortingen en pensioenpremie. Met een rekenvoorbeeld op basis van de regels van 2026.",
-    updated: "2026-11-16",
+    updated: "2026-12-14",
+    published: "2026-11-16",
     intro:
       "Je nettoloon is je brutoloon min je eigen pensioenpremie en min de loonheffing. De loonheffing bereken je met belastingschijven, en daarna gaan de heffingskortingen eraf. Hoe hoger je inkomen, hoe kleiner die kortingen worden.",
     sections: [
@@ -102,6 +103,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           "Neem een jaarinkomen van € 48.000 bruto, zonder pensioenpremie. Over de eerste € 38.883 betaal je 35,75%, dat is ongeveer € 13.901. Over de overige € 9.117 betaal je 37,56%, dat is ongeveer € 3.424. Samen is dat ongeveer € 17.325.",
           "De algemene heffingskorting is bij dit inkomen nog ongeveer € 1.946. De arbeidskorting is nog ongeveer € 5.528. Je betaalt dan ongeveer € 9.851 belasting en houdt ongeveer € 38.149 per jaar over. In de praktijk houdt je werkgever elke maand loonheffing in via tabellen, en wordt het verschil verrekend via je aangifte.",
+          "Let op het vakantiegeld als je een maandloon met dit jaarbedrag vergelijkt. Bij [€ 4.000 bruto per maand](/bruto-netto/4000-per-maand) plus 8% vakantiegeld kom je uit op € 51.840 per jaar. Dat is € 3.840 meer dan in dit voorbeeld.",
         ],
       },
       {
@@ -354,7 +356,8 @@ export const ARTICLES: Article[] = [
     seoTitle: "Telt reistijd mee bij een nieuwe baan?",
     description:
       "Reistijd kost je tijd die je meestal niet betaald krijgt. Zo bereken je je netto uurloon inclusief reistijd en vergelijk je banen op afstand eerlijk.",
-    updated: "2026-11-16",
+    updated: "2026-12-14",
+    published: "2026-11-16",
     intro:
       "Ja, reistijd telt mee. Het is tijd die je kwijt bent voor je werk, maar die je meestal niet betaald krijgt. Door je netto inkomen te delen door je werkuren plus je reistijd, zie je wat je echt per uur verdient.",
     sections: [
@@ -384,6 +387,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           "Niet elke reis voelt hetzelfde. In de trein kun je lezen of werken. In de file kan dat niet. Sommige mensen gebruiken hun reistijd juist om tot rust te komen. Het netto uurloon inclusief reistijd geeft je een getal, maar hoe je die tijd ervaart, bepaal je zelf.",
           "Met de vergelijker van Nettoplaatje zet je twee banen naast elkaar, inclusief salaris, reiskosten en reistijd. Je ziet dan per baan je netto uurloon inclusief reistijd. De uitkomst is een indicatie, gebaseerd op de gegevens die je invult en de belastingregels van 2026.",
+          "Vergelijk ook de spreiding van je uren. Bij vier dagen van negen uur in plaats van vijf dagen van zeven uur en twaalf minuten kun je met dezelfde 36 contracturen een retourrit besparen. Bij 45 minuten enkele reis scheelt dat anderhalf uur per week.",
         ],
       },
     ],
@@ -400,7 +404,8 @@ export const ARTICLES: Article[] = [
     seoTitle: "Wat zijn pensioen en extra's echt waard?",
     description:
       "Pensioen, vakantiedagen, 13e maand en bonus horen bij je beloning, ook als je ze niet netto terugziet. Zo bereken je wat je totale beloning echt waard is.",
-    updated: "2026-11-16",
+    updated: "2026-12-14",
+    published: "2026-11-16",
     intro:
       "Je pensioen en andere arbeidsvoorwaarden zijn vaak duizenden euro's per jaar waard, ook al zie je ze niet terug in je maandelijkse nettoloon. Denk aan de pensioenpremie van je werkgever, extra vakantiedagen, een 13e maand en een bonus. Wie banen vergelijkt, moet die onderdelen dus meetellen.",
     sections: [
@@ -409,6 +414,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           "Bij de meeste pensioenregelingen betalen jij en je werkgever allebei premie. Jouw deel gaat van je brutoloon af, vóór de belasting. Het deel van je werkgever zie je niet op je loonstrook als inkomen. Het hoort niet bij je nettoloon, maar wel bij je totale beloning.",
           "Pensioenregelingen verschillen sterk per werkgever. De ene werkgever betaalt een groot deel van de premie, de andere veel minder. Betaalt werkgever A € 400 per maand aan pensioenpremie en werkgever B € 200, dan krijg je bij A in feite € 200 per maand meer beloning. Je ziet dat geld pas later terug, als pensioen. Vraag bij een nieuwe baan daarom altijd naar de pensioenregeling.",
+          "Vraag bij beide aanbiedingen om de premie in euro’s bij hetzelfde aantal uren. In het [overzicht van pensioenpremies per cao](/vragen/pensioenpremie-per-cao) kun je eerst bij hetzelfde brutoloon vergelijken wat jij betaalt en wat je werkgever bijdraagt.",
         ],
       },
       {

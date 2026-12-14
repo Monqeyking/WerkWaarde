@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
+import { getAmountPage } from "../lib/amounts.ts";
 import { ARTICLES } from "../lib/articles.ts";
 import { CALCULATORS } from "../lib/calculators.ts";
 import { CAOS } from "../lib/caos.ts";
@@ -11,6 +12,7 @@ const slugs = new Set(ARTICLES.map((article) => article.slug));
 function validPath(path: string) {
   if (path.startsWith("/vragen/")) return slugs.has(path.slice("/vragen/".length));
   if (path.startsWith("/cao/")) return CAOS.some((cao) => cao.id === path.slice("/cao/".length));
+  if (path.startsWith("/bruto-netto/")) return !!getAmountPage(path.slice("/bruto-netto/".length));
   return pageExists(path);
 }
 

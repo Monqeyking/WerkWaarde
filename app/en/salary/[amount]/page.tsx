@@ -128,6 +128,7 @@ export default async function SalaryPage({ params }: Props) {
         {context.rulingParagraphs.map((text) => <p key={text}>{text}</p>)}
         <h3>How tax works at this salary</h3>
         {context.taxParagraphs.map((text) => <p key={text}>{text}</p>)}
+        <p>Budgeting for rent? Without the ruling, your regular monthly pay is about <strong>{euroEn(without.regularNetMonthly)}</strong>. Dividing annual net pay by twelve gives {euroEn(without.netMonthlyAverage)}, but that spreads the holiday payment across the year. If you receive it separately, use the regular amount for recurring bills. <Link href="/en/guides/dutch-payslip-explained">Find these amounts on a Dutch payslip</Link>.</p>
         <p className="amount-context-source">Source: the {f.year} tax rates, tax credits and 30% ruling rules of the Belastingdienst, the same figures as the calculator. See <Link href="/en/30-percent-ruling">the 30% ruling calculator</Link> for your own situation.</p>
       </div>
 
