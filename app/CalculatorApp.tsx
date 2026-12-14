@@ -364,7 +364,7 @@ export default function CalculatorApp({ initialView, homeExtra }: { initialView:
           <p>Van je bruto budget van {money(budget.grossBudget)} rekenen we {money(budget.taxFreeTravelReimbursement)} als onbelaste kilometervergoeding. Die vergoeding zit al in het budget. {budget.taxableBudget > 0
             ? <>We tellen {money(budget.taxableBudget)} bij je belastbare loon op. De geschatte extra belasting is <strong>{money(budget.taxCost)}</strong> per maand, oftewel {percent(budget.taxCost / budget.taxableBudget)} van het belaste deel.</>
             : <>In dit voorbeeld valt het hele budget binnen de vergoeding en blijft er geen belast deel over.</>}</p>
-          <p>Na belasting blijft <strong>{money(budget.netBudget)}</strong> over. {budget.netAmount < 0
+          <p>De bedragen zijn afgerond op hele euro’s. Na belasting blijft <strong>{money(budget.netBudget)}</strong> over. {budget.netAmount < 0
             ? <>Je vervoerskosten van {money(budget.transportCosts)} zijn hoger. Je betaalt zelf nog ongeveer <strong>{money(-budget.netAmount)}</strong> per maand bij.</>
             : <>Na aftrek van {money(budget.transportCosts)} aan vervoerskosten houd je <strong>{money(budget.netAmount)}</strong> per maand over.</>}</p>
         </> : <p>Vul bij ‘Mobiliteitsbudget per maand’ het bruto bedrag in dat je werkgever kan uitbetalen. Dan zie je hier welk deel naar belasting en vervoer gaat.</p>}
