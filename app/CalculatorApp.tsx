@@ -11,7 +11,7 @@ import { JobToggle } from "./components/JobToggle";
 import { TaxYearSelect } from "./components/TaxYearSelect";
 import { electricBijtellingText, kmLimitText } from "../lib/tax-years";
 import { ALL_SCENARIOS, calculateSalaryBreakdown, calculateScenarios, type CalculatorInputs, type ScenarioKey, type ScenarioResult } from "../lib/calculator";
-import { money } from "../lib/format";
+import { money, percent } from "../lib/format";
 import { grossToNet } from "../lib/spokes";
 import { applyCalculatorInput, applyWorkPatternInput, commuteKmPerYear, SCENARIO_TO_CHOICE, toCalculatorInputs, toWorkPatternInputs, updateJobSection, type JobKey, type JobProfile } from "../lib/job-model";
 import { useJobModel } from "../lib/use-job-model";
@@ -237,6 +237,7 @@ export default function CalculatorApp({ initialView, homeExtra }: { initialView:
   const inputs = useMemo(() => toCalculatorInputs(model, job), [model, job]);
   const [selectedScenarios, setSelectedScenarios] = useState<ScenarioKey[]>(ALL_SCENARIOS);
   const result = useMemo(() => calculateScenarios(inputs, selectedScenarios), [inputs, selectedScenarios]);
+  const budget = result.mobility;
   const setInput = <K extends keyof CalculatorInputs>(key: K, value: CalculatorInputs[K]) => setModel((current) => applyCalculatorInput(current, job, key, value));
   const update = (key: keyof CalculatorInputs) => (value: number) => setInput(key, (Number.isFinite(value) ? value : 0) as never);
   const toggleInput = (key: keyof CalculatorInputs) => (checked: boolean) => setInput(key, checked as never);
@@ -256,7 +257,7 @@ export default function CalculatorApp({ initialView, homeExtra }: { initialView:
   return <main>
     <SiteNav active="mobility" />
     <header className="hero shell"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line"></span> Slim kiezen begint met vergelijken</div>
-      <h1>Leaseauto, mobiliteitsbudget of <em>kilometervergoeding?</em></h1><p>Vergelijk wat jij netto overhoudt en ontdek welke mobiliteitskeuze het beste past bij jouw situatie.</p>
+      <h1>Wat houd je <em>netto</em> over van je mobiliteitsbudget?</h1><p>Vul je bruto salaris en maandbudget in. Vergelijk wat je na belasting en reiskosten overhoudt met een leaseauto of een eigen auto met kilometervergoeding.</p>
       <div className="hero-trust"><span className="trust-check">✓</span> Direct resultaat <span className="trust-divider"></span> Geen account nodig <span className="trust-divider"></span> Indicatief</div>
     </div></header>
 
@@ -353,6 +354,24 @@ export default function CalculatorApp({ initialView, homeExtra }: { initialView:
     </section>
 
     <AdSlot placement="mobiliteit-midden" show="adsense" />
+    {selectedScenarios.includes("mobility") && <section className="how-section shell">
+      <div className="section-heading"><div>
+        <span className="section-kicker">Jouw berekening per maand</span>
+        <h2>Hoeveel belasting betaal je over je mobiliteitsbudget?</h2>
+      </div></div>
+      <div className="method-copy">
+        {budget.grossBudget > 0 ? <>
+          <p>Van je bruto budget van {money(budget.grossBudget)} rekenen we {money(budget.taxFreeTravelReimbursement)} als onbelaste kilometervergoeding. Die vergoeding zit al in het budget. {budget.taxableBudget > 0
+            ? <>We tellen {money(budget.taxableBudget)} bij je belastbare loon op. De geschatte extra belasting is <strong>{money(budget.taxCost)}</strong> per maand, oftewel {percent(budget.taxCost / budget.taxableBudget)} van het belaste deel.</>
+            : <>In dit voorbeeld valt het hele budget binnen de vergoeding en blijft er geen belast deel over.</>}</p>
+          <p>Na belasting blijft <strong>{money(budget.netBudget)}</strong> over. {budget.netAmount < 0
+            ? <>Je vervoerskosten van {money(budget.transportCosts)} zijn hoger. Je betaalt zelf nog ongeveer <strong>{money(-budget.netAmount)}</strong> per maand bij.</>
+            : <>Na aftrek van {money(budget.transportCosts)} aan vervoerskosten houd je <strong>{money(budget.netAmount)}</strong> per maand over.</>}</p>
+        </> : <p>Vul bij ‘Mobiliteitsbudget per maand’ het bruto bedrag in dat je werkgever kan uitbetalen. Dan zie je hier welk deel naar belasting en vervoer gaat.</p>}
+        <p>Vraag je werkgever of de <Link href="/kilometervergoeding">kilometervergoeding</Link> uit het budget komt of erbovenop. Deze berekening gebruikt het kilometertarief alleen als je bij het budget je eigen auto of fiets kiest. Een vergoeding boven op het budget valt buiten deze berekening.</p>
+        <p>Vergelijk je met een leaseauto? Bekijk <Link href="/bijtelling">wat de bijtelling je netto kost</Link> en <Link href="/vragen/leaseauto-of-mobiliteitsbudget">welke autokosten je zelf betaalt bij een mobiliteitsbudget</Link>.</p>
+      </div>
+    </section>}
     <section className="how-section shell"><div className="section-heading"><div><span className="section-kicker">Transparant rekenen</span><h2>Hoe wordt dit berekend?</h2></div><span className="formula-mark">∑</span></div>
         <div className="how-grid"><div className="how-card"><span className="how-icon teal">01</span><h3>Bruto naar netto</h3><p>De werknemersbijdrage voor pensioen wordt vóór de loonheffing verwerkt. In de uitgebreide modus berekenen we eerst de pensioengrondslag: pensioengevend loon minus AOW-franchise. Het werkgeversdeel wordt apart getoond als waarde van je arbeidsvoorwaarden.</p></div>
         <div className="how-card"><span className="how-icon teal">02</span><h3>Leaseauto</h3><p>De fiscale bijtelling wordt over de cataloguswaarde berekend. Voor een volledig elektrische auto uit 2026 gebruiken we 18% tot €30.000 en 22% over het meerdere. Werkelijke laadkosten van een auto van de zaak worden hier als werkgeverskosten gezien, niet als extra loon.</p></div>
