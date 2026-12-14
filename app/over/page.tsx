@@ -1,3 +1,4 @@
+import { sources } from "../../lib/article-sources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Recent changes, newest first. Add a line when something users notice changes. */
 const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
+  ["14 december 2026", "Bekijk hoe je mobiliteitsbudget verandert door belasting en vervoer, welk brutoloon bij je nettodoel past en wat een loonsverhoging doet met je pensioenpremie."],
   ["10 december 2026", "Nieuw overzicht: hoeveel pensioenpremie je bij elke cao betaalt, wat dat netto kost en wat je werkgever inlegt."],
   ["10 december 2026", "Op de homepage staat een volledig doorgerekend voorbeeld van een baan met meer salaris maar meer reistijd, dat je in de vergelijker zelf kunt aanpassen."],
   ["7 december 2026", "De pagina's van de cao Rijk en de cao Gemeenten tonen nu ook wat die cao verder regelt, zoals het IKB, de eenmalige uitkering, reis- en thuiswerkvergoeding en verlof, elk met een link naar de cao-tekst."],
@@ -33,17 +35,7 @@ const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
   ["16 november 2026", "Pagina's met een rekenvoorbeeld per brutobedrag."],
 ];
 
-const SOURCES: ReadonlyArray<readonly [label: string, href: string]> = [
-  ["Tarieven box 1 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1"],
-  ["Algemene heffingskorting 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"],
-  ["Arbeidskorting 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026"],
-  ["Bijtelling 2026 (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/bijtelling-privegebruik-auto-2026"],
-  ["Onbelaste kilometervergoeding (Belastingdienst)", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/verhoging-onbelaste-kilometervergoeding-hoe-verwerkt-u-dit-in-de-loonaangifte"],
-  ["Inkomensafhankelijke combinatiekorting (Belastingdienst)", "https://www.belastingdienst.nl/iack"],
-  ["Bedragen kinderopvangtoeslag 2026 (Rijksoverheid)", "https://www.rijksoverheid.nl/onderwerpen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2026"],
-  ["Zorgtoeslag (Dienst Toeslagen)", "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"],
-  ["Kindgebonden budget (Dienst Toeslagen)", "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/hoeveel-kindgebonden-budget"],
-];
+
 
 /** "16 november 2026" for an ISO date. */
 const dateText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -65,7 +57,7 @@ export default function AboutPage() {
     <p>{SITE_NAME} is een gratis verzameling calculators voor werknemers in loondienst. Je vergelijkt twee banen, rekent bruto naar netto, ziet wat een leaseauto of mobiliteitsbudget kost en wat een dag meer of minder werken je huishouden oplevert. Je hebt geen account nodig. Wat je invult blijft in je eigen browser en komt niet op onze server.</p>
     <p>Er zijn nu {CALCULATORS.length} calculators, uitleg bij veelgestelde vragen en een pagina per cao voor {CAOS.length} grote cao&apos;s.</p>
 
-    <h2>Wie het maakt</h2>
+    <h2 id="makers">Wie het maakt</h2>
     <p>{SITE_NAME} wordt gemaakt en beheerd door {operator}{OPERATOR.kvk && <> (KvK {OPERATOR.kvk})</>}. We bouwen de calculators zelf, houden de cijfers bij en lossen fouten op die bezoekers ons melden.</p>
 
     <h2>Hoe we rekenen</h2>
@@ -74,7 +66,7 @@ export default function AboutPage() {
 
     <h2>Bronnen</h2>
     <p>We gebruiken alleen officiële bronnen:</p>
-    <ul className="about-list">{SOURCES.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
+    <ul className="about-list">{Object.values(sources).map(({ label, href }) => <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
     <p>Voor elke cao staan de cao-tekst en de premiegegevens van het pensioenfonds op de <Link href="/cao">cao-pagina&apos;s</Link>.</p>
 
     <h2>Hoe actueel de cijfers zijn</h2>

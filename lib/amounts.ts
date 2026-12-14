@@ -107,3 +107,17 @@ export function amountDescription(figures: AmountFigures) {
 
 /** Short label for link lists: "€ 3.500 per maand" or "€ 60.000 per jaar". */
 export const amountLabel = (page: AmountPage) => `${euro(page.amount)} ${page.kind === "maand" ? "per maand" : "per jaar"}`;
+
+/** Standard full-time example only. Find the first whole euro reaching the target. */
+export function grossForRegularNet(target: number, year = DEFAULT_TAX_YEAR) {
+  const net = (gross: number) => grossToNet(amountState(gross, year), "current").regularNetMonthly;
+  let low = 0;
+  let high = 20_000;
+  if (!Number.isFinite(target) || target <= 0 || net(high) < target) return null;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (net(mid) >= target) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}

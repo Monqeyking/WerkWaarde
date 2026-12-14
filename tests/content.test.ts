@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { getAmountPage } from "../lib/amounts.ts";
+import { articleSources } from "../lib/article-sources.ts";
+import { EN_ARTICLES } from "../lib/en-articles.ts";
+import { grossToNet } from "../lib/spokes.ts";
+import { amountState, grossForRegularNet, getAmountPage } from "../lib/amounts.ts";
 import { ARTICLES } from "../lib/articles.ts";
 import { CALCULATORS } from "../lib/calculators.ts";
 import { CAOS } from "../lib/caos.ts";
@@ -45,4 +48,22 @@ test("article page titles fit in search results (60 chars with the site suffix)"
     const title = `${article.seoTitle ?? article.title} | Nettoplaatje`;
     assert.ok(title.length <= 60, `${article.slug}: "${title}" is ${title.length} chars`);
   }
+});
+
+test("every guide links to its sources", () => {
+  for (const article of [...ARTICLES, ...EN_ARTICLES]) {
+    const refs = articleSources[article.slug];
+    assert.ok(refs?.length, article.slug);
+    for (const ref of refs) assert.equal(new URL(ref.href).protocol, "https:");
+  }
+});
+
+test("gross examples reach the requested regular net pay to the nearest whole euro above the threshold", () => {
+  for (const target of [2500, 3000, 3500]) {
+    const gross = grossForRegularNet(target);
+    assert.ok(gross);
+    assert.ok(grossToNet(amountState(gross), "current").regularNetMonthly >= target);
+    assert.ok(grossToNet(amountState(gross - 1), "current").regularNetMonthly < target);
+  }
+  for (const target of [0, -1, NaN, Infinity, 30000]) assert.equal(grossForRegularNet(target), null);
 });

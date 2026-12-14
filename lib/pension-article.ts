@@ -52,11 +52,16 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
   const gross = CAO_HIGHLIGHT_SALARY;
   const rows = caoPensionRows(gross, year);
   const low = rows[0];
+  const raisedGross = gross + 500;
+  const raised = caoPensionRows(raisedGross, year).find((row) => row.cao.id === low.cao.id)!;
   const high = rows.at(-1)!;
   const sameAsHigh = rows.filter((row) => Math.round(row.ownMonthly) === Math.round(high.ownMonthly));
   const byEmployer = [...rows].sort((a, b) => b.employerAnnual - a.employerAnnual);
   const employerHigh = byEmployer[0];
   const employerLow = byEmployer.at(-1)!;
+  const checks = [...new Set(rows.map(({ cao }) => cao.checkedOn))].sort();
+  const checked = new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeZone: "UTC" });
+  const checkDates = checks.map((iso) => checked.format(new Date(iso)));
   const pensions = rows.map((row) => row.cao.pension!);
   const [totalLow, totalHigh] = range(pensions.map((p) => p.totalRatePct));
   const [shareLow, shareHigh] = range(pensions.map((p) => p.employeeSharePct));
@@ -65,21 +70,22 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
   const lowestCap = [...capped].sort((a, b) => a.cao.pension!.maxSalary! - b.cao.pension!.maxSalary!)[0];
   const highShare = rows.filter((row) => row.cao.pension!.employeeSharePct === shareHigh);
   const netShare = (row: CaoPensionRow) => Math.round(row.netCostMonthly / row.ownMonthly * 100);
-  const yearlyGap = Math.round(high.ownMonthly - low.ownMonthly) * 12;
+  const yearlyGap = Math.round((high.ownMonthly - low.ownMonthly) * 12);
 
   return {
     slug: PENSION_ARTICLE_SLUG,
     title: "Hoeveel pensioenpremie betaal je bij jouw cao?",
     seoTitle: `Pensioenpremie per cao in ${year}`,
     description: `Bij ${euro(gross)} bruto betaal je per cao ${euro(low.ownMonthly)} tot ${euro(high.ownMonthly)} pensioenpremie per maand. Zie per cao wat dat netto kost en wat je werkgever betaalt.`,
-    updated: "2026-12-10",
+    published: "2026-12-10",
+    updated: "2026-12-14",
     intro: `Bij ${euro(gross)} bruto per maand betaal je in ${year} ${euro(low.ownMonthly)} tot ${euro(high.ownMonthly)} per maand aan pensioenpremie, afhankelijk van je cao. Omdat de premie van je loon afgaat voordat er belasting wordt berekend, kost hij je netto ongeveer de helft. Je werkgever legt daarnaast ${euro(employerLow.employerAnnual)} tot ${euro(employerHigh.employerAnnual)} per jaar in.`,
     sections: [
       {
         heading: `Pensioenpremie bij ${euro(gross)} bruto, per cao`,
         paragraphs: [
           `De laagste eigen premie betaal je bij de cao ${link(low.cao)}: ${euro(low.ownMonthly)} per maand bij ${low.fund}. De hoogste, ${euro(high.ownMonthly)} per maand, betaal je bij ${sameAsHigh.length > 1 ? `de cao's ${names(sameAsHigh)}` : `de cao ${link(high.cao)}`}, bij ${high.fund}. Bij hetzelfde brutoloon scheelt dat ${euro(yearlyGap)} per jaar aan premie.`,
-          `De tabel rekent met een voltijdbaan volgens elke cao, met het vakantiegeld en de eindejaarsuitkering van die cao. De premie per maand is het jaarbedrag gedeeld door twaalf. Klik op een cao voor de volledige berekening en de bronnen.`,
+          `De tabel rekent met een voltijdbaan volgens elke cao, met het vakantiegeld en de eindejaarsuitkering van die cao. De premie per maand is het jaarbedrag gedeeld door twaalf. Klik op een cao voor de volledige berekening en de bronnen. ${checkDates.length === 1 ? `De premiegegevens zijn gecontroleerd op ${checkDates[0]}.` : `De controledatums van de regelingen liggen tussen ${checkDates[0]} en ${checkDates.at(-1)}.`}`,
         ],
         table: {
           caption: `Per maand en per jaar bij ${euro(gross)} bruto per maand, ${year}`,
@@ -91,6 +97,7 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
         heading: "Waarom de premie je netto maar ongeveer de helft kost",
         paragraphs: [
           `Je pensioenpremie gaat van je brutoloon af voordat de loonheffing wordt berekend. Je betaalt dus geen belasting over het deel dat naar je pensioen gaat. Bij de cao ${link(high.cao)} betaal je gemiddeld ${euro(high.ownMonthly)} premie per maand, maar daalt je netto loon daardoor maar ${euro(high.netCostMonthly)} per maand: ${netShare(high)}% van de premie. Bij de cao ${link(low.cao)} is dat ${euro(low.netCostMonthly)} van ${euro(low.ownMonthly)}.`,
+          `Wat gebeurt er bij een loonsverhoging? Bij de cao ${link(low.cao)} stijgt je eigen maandpremie van ${euro(low.ownMonthly)} naar ${euro(raised.ownMonthly)} als je van ${euro(gross)} naar ${euro(raisedGross)} bruto gaat. De nettokosten van de premie stijgen dan gemiddeld met ${euro(raised.netCostMonthly - low.netCostMonthly)} per maand. Voor beide salarissen vergelijken we het netto jaarloon met en zonder eigen premie en delen het verschil door twaalf.`,
           `Over je pensioenuitkering betaal je later wel belasting. Na je AOW-leeftijd is het tarief in de eerste schijf lager, omdat je dan geen AOW-premie meer betaalt.`,
         ],
       },

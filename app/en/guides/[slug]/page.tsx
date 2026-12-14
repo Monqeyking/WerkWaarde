@@ -1,3 +1,4 @@
+import { articleSources } from "../../../../lib/article-sources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -64,7 +65,7 @@ export default async function GuidePage({ params }: Props) {
       <div className="sub-hero legal-hero">
         <Link className="legal-back" href="/en/guides">← All guides</Link>
         <h1>{article.title}</h1>
-        <p className="article-meta">Updated on {dateFormat.format(new Date(article.updated))} · based on the {DEFAULT_TAX_YEAR} rules</p>
+        <p className="article-meta">By <Link href="/over#makers">{SITE_NAME}</Link> · Updated on <time dateTime={article.updated}>{dateFormat.format(new Date(article.updated))}</time> · based on the {DEFAULT_TAX_YEAR} rules</p>
       </div>
       <article className="article-card">
         <p className="article-intro"><RichText text={article.intro} /></p>
@@ -72,6 +73,13 @@ export default async function GuidePage({ params }: Props) {
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
         </section>)}
+        <section>
+          <h2>Sources and calculation method</h2>
+          <ul className="about-list">
+            {articleSources[article.slug]?.map(({ label, href }) => <li key={href}><a lang="nl" href={href}>{label}</a></li>)}
+            <li><Link href="/uitleg">How Nettoplaatje calculates net pay (in Dutch)</Link></li>
+          </ul>
+        </section>
         <div className="article-cta">
           <strong>Calculate it for your situation</strong>
           <Link className="primary-button" href={article.calculator.href}>{article.calculator.label} →</Link>

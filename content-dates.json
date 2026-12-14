@@ -8,8 +8,8 @@
     "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/bruto-netto": {
-    "hash": "e4f408094e6ba27a",
-    "changed": "2026-12-10"
+    "hash": "e79cfd815f2ccd70",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/mobiliteit": {
     "hash": "62872bb85d0e8bb9",
@@ -172,64 +172,64 @@
     "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/vragen/banen-eerlijk-vergelijken": {
-    "hash": "0dd2ac817b4586e8",
-    "changed": "2026-11-16"
+    "hash": "c58e21e95c36d7a0",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/bruto-naar-netto": {
-    "hash": "d4a46500da8780a7",
+    "hash": "12739ef83235dc86",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/minder-over-van-vakantiegeld-en-bonus": {
-    "hash": "5672f391cfff39df",
-    "changed": "2026-11-16"
+    "hash": "97adf4a8c5f43db8",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/bruto-voor-100-euro-netto-meer": {
-    "hash": "172b161ff6486280",
-    "changed": "2026-11-16"
+    "hash": "373361a03f8942ff",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/wat-is-bijtelling": {
-    "hash": "4ae555c562e5948c",
-    "changed": "2026-11-16"
+    "hash": "5fc215cf9ae3f3c6",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/leaseauto-of-mobiliteitsbudget": {
-    "hash": "2cd066682e4345c6",
-    "changed": "2026-11-16"
+    "hash": "a9f686ad4d0fc048",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/kilometervergoeding-onbelast": {
-    "hash": "8149a806e6986bc9",
-    "changed": "2026-11-16"
+    "hash": "aa207e219186e039",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/reistijd-meetellen-nieuwe-baan": {
-    "hash": "0580beedd3a61ecb",
+    "hash": "074c6f4cfdd437d6",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/waarde-pensioen-en-arbeidsvoorwaarden": {
-    "hash": "d27cfbcaed141a01",
+    "hash": "952d04f1739d92a7",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/loont-meer-uren-werken": {
-    "hash": "a0824c179cf81419",
+    "hash": "3c9b78d054ae257a",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/kinderopvangtoeslag-2026": {
-    "hash": "4d53f38b2dee277e",
-    "changed": "2026-11-18"
+    "hash": "3e4d4eec6ab96452",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/kindgebonden-budget-2026": {
-    "hash": "06f3b6f08a1f9305",
+    "hash": "78beef6e44c96e19",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen/pensioenpremie-per-cao": {
-    "hash": "390fe0c06a2b9096",
-    "changed": "2026-12-10"
+    "hash": "81c90ad5e6443af3",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/insluiten": {
     "hash": "3eacc603e0f3a706",
     "changed": "2026-11-20"
   },
   "https://nettoplaatje.nl/over": {
-    "hash": "c583c1da5e4a367d",
-    "changed": "2026-12-10"
+    "hash": "2c7e7e3fce0446e1",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/uitleg": {
     "hash": "7bcf1c38579704e3",
@@ -280,15 +280,15 @@
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/en/guides/30-percent-ruling-explained": {
-    "hash": "cc283fe96e4a8d29",
-    "changed": "2026-11-20"
+    "hash": "7d12589b372daeb3",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/en/guides/dutch-payslip-explained": {
-    "hash": "5fa7e7f05ebcf776",
+    "hash": "19d7d750407ff2d2",
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/en/guides/dutch-income-tax-rates": {
-    "hash": "ad1a4f4032c54969",
+    "hash": "82b5d0509c5cd0d0",
     "changed": "2026-12-14"
   }
 }

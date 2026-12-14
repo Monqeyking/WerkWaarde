@@ -20,9 +20,14 @@ export default function BrutoNettoCalculator() {
 
   // Opened from an amount or cao page: fill in that salary or cao and jump to the calculator.
   useEffect(() => {
-    if (!applyPrefillFromLocation()) return;
-    setJob("current");
-    document.getElementById("calculator")?.scrollIntoView({ block: "start" });
+    function applyExample() {
+      if (!applyPrefillFromLocation()) return;
+      setJob("current");
+      document.getElementById("calculator")?.scrollIntoView({ block: "start" });
+    }
+    applyExample();
+    window.addEventListener("hashchange", applyExample);
+    return () => window.removeEventListener("hashchange", applyExample);
   }, [setJob]);
 
   const monthRows: TableRow[] = [

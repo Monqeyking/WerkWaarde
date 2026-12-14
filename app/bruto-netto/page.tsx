@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { euro, grossForRegularNet, HOLIDAY_PCT } from "../../lib/amounts";
+import { DEFAULT_TAX_YEAR } from "../../lib/tax-years";
 import type { Metadata } from "next";
 import EmbedCta from "../components/EmbedCta";
 import JsonLd from "../components/JsonLd";
@@ -9,7 +12,7 @@ import BrutoNettoCalculator from "./BrutoNettoCalculator";
 export const metadata: Metadata = pageMetadata({
   path: "/bruto-netto",
   title: "Bruto netto berekenen 2026: wat houd je over?",
-  description: "Reken je bruto salaris om naar netto per maand en per jaar, met vakantiegeld, 13e maand, bonus en pensioen. Tarieven 2026.",
+  description: "Bereken je nettoloon per maand en per jaar met pensioen, vakantiegeld en bonus. Bekijk ook hoeveel bruto je nodig hebt voor € 3.000 netto per maand.",
 });
 
 const how = [
@@ -32,6 +35,20 @@ const faqs = [
 export default function BrutoNettoPage() {
   return <><JsonLd data={breadcrumbJsonLd([["Bruto naar netto", "/bruto-netto"]])} /><SpokePage kicker="Bruto naar netto" title="Wat houd je netto over van je salaris?"
     intro="Reken je bruto maandsalaris om naar netto, met vakantiegeld, 13e maand, bonus en pensioeninleg. Voor werknemers in loondienst. Je ziet ook hoeveel bruto er nodig is voor € 100 netto meer."
-    calculator={<><BrutoNettoCalculator /><EmbedCta /></>} how={how} faqs={faqs} adPlacement="bruto-netto" extra={<AmountLinks />}
+    calculator={<><BrutoNettoCalculator /><EmbedCta /></>} how={how} faqs={faqs} adPlacement="bruto-netto" extra={<>
+      <section className="related-block">
+        <h2>Van netto naar bruto in {DEFAULT_TAX_YEAR}</h2>
+        <div className="method-copy">
+          <p>Welk brutoloon kun je vragen als je een bepaald bedrag per maand wilt overhouden? Voor elk nettodoel zoeken we met de calculator het laagste hele brutobedrag dat dit doel haalt.</p>
+          <ul className="about-list">{[2500, 3000, 3500].map((target) => {
+            const gross = grossForRegularNet(target);
+            return gross && <li key={target}>Voor <strong>{euro(target)} netto</strong> per maand heb je ongeveer <a href={`#bruto=${gross}`}>{euro(gross)} bruto per maand</a> nodig.</li>;
+          })}</ul>
+          <p>We rekenen voor iemand onder de AOW-leeftijd met een werkweek van 40 uur, loonheffingskorting en geen eigen pensioenpremie, bonus of expatregeling. Het vakantiegeld van {HOLIDAY_PCT}% komt apart. Klik op een brutobedrag om het in te vullen bij je huidige baan. Je andere instellingen blijven staan en kunnen de uitkomst veranderen.</p>
+          <p>Onderhandel je over opslag? Bekijk <Link href="/vragen/bruto-voor-100-euro-netto-meer">hoeveel bruto je nodig hebt voor € 100 netto extra</Link>.</p>
+        </div>
+      </section>
+      <AmountLinks />
+    </>}
     articles={["bruto-naar-netto", "minder-over-van-vakantiegeld-en-bonus", "bruto-voor-100-euro-netto-meer"]} /></>;
 }

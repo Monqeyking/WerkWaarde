@@ -1,3 +1,4 @@
+import { articleSources } from "../../../lib/article-sources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,7 +64,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="sub-hero legal-hero">
         <Link className="legal-back" href="/vragen">← Alle vragen</Link>
         <h1>{article.title}</h1>
-        <p className="article-meta">Bijgewerkt op {dateFormat.format(new Date(article.updated))} · indicatie op basis van de regels van 2026</p>
+        <p className="article-meta">Door <Link href="/over#makers">{SITE_NAME}</Link> · Bijgewerkt op <time dateTime={article.updated}>{dateFormat.format(new Date(article.updated))}</time> · indicatie op basis van de regels van 2026</p>
       </div>
       <article className="article-card">
         <p className="article-intro"><RichText text={article.intro} /></p>
@@ -78,6 +79,15 @@ export default async function ArticlePage({ params }: Props) {
             </table>
           </div>}
         </section>)}
+        <section>
+          <h2>Bronnen en berekening</h2>
+          <ul className="about-list">
+            {articleSources[article.slug]?.map(({ label, href }) => <li key={href}><a lang="nl" href={href}>{label}</a></li>)}
+            <li><Link href="/uitleg">Zo rekent Nettoplaatje met je gegevens</Link></li>
+          </ul>
+          {(article.slug === "pensioenpremie-per-cao" || article.slug === "waarde-pensioen-en-arbeidsvoorwaarden") &&
+            <p>Op de <Link href="/cao">pagina van je cao</Link> vind je de cao-tekst, de premiegegevens en de datum waarop we die hebben gecontroleerd.</p>}
+        </section>
         <div className="article-cta">
           <strong>Reken het uit voor jouw situatie</strong>
           <Link className="primary-button" href={article.calculator.href}>{article.calculator.label} →</Link>
