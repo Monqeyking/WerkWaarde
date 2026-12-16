@@ -43,6 +43,11 @@ export type Cao = {
   checkedOn: string;
   /** Hand-written arrangements of this cao that the calculator does not cover, each with its own source. */
   facts?: readonly CaoFact[];
+  /**
+   * What searchers mostly look for with this cao, when Search Console shows it: "yearEnd" puts the
+   * 13th month first in the title and description.
+   */
+  focus?: "yearEnd";
 };
 
 /** One sentence about a cao's own arrangement, read at `sourceUrl` on `checkedOn`. */
@@ -136,6 +141,8 @@ export const CAOS: readonly Cao[] = [
   {
     id: "ziekenhuizen", name: "Cao Ziekenhuizen", sector: "Zorg", period: "1 februari 2025 – 31 januari 2027",
     fullTimeHours: 36, holidayAllowancePct: 8.33, yearEndBonusPct: 8.33, pension: pfzw(50),
+    // Search Console, 15 Nov – 14 Dec 2026: "cao ziekenhuizen 13e maand" and variants at position 9 to 14.
+    focus: "yearEnd",
     sourceUrl: "https://www.fnv.nl/getmedia/f920eb0e-c6c2-4fe0-a943-ad54741630f9/1158-ziekenhuizen-cao-01-02-2025-tm-31-01-2027-v20102025.pdf?ext=.pdf",
     checkedOn: CHECKED,
   },

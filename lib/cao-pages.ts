@@ -97,6 +97,10 @@ const SUFFIX_LENGTH = " | Nettoplaatje".length;
 
 /** Search-result title; drops the bracketed part of a long name to stay within 60 characters. */
 export function caoTitle(cao: Cao, year = DEFAULT_TAX_YEAR): string {
+  if (cao.focus === "yearEnd" && cao.yearEndBonusPct) {
+    const focused = `${cao.name.replace(/\s*\(.*\)$/, "")} ${year}: ${cao.yearEndBonusPct === 8.33 ? "13e maand" : "eindejaarsuitkering"}, netto en pensioen`;
+    if (focused.length <= 60) return focused;
+  }
   const full = `${cao.name} ${year}: netto salaris en pensioen`;
   if (full.length + SUFFIX_LENGTH <= 60) return full;
   const short = `${cao.name.replace(/\s*\(.*\)$/, "")} ${year}: netto salaris en pensioen`;
@@ -115,6 +119,14 @@ export function caoDescription(figures: CaoFigures): string {
   const variant = (name: string, extras: string) =>
     `Bij de ${name} is ${euro(highlight.grossMonthly)} bruto in ${year} ongeveer ${euro(highlight.regularNetMonthly)} netto per maand.${extras}`;
   const shortName = caoInText(cao).replace(/\s*\(.*\)$/, "");
+  if (cao.focus === "yearEnd" && cao.yearEndBonusPct) {
+    const lead = `De ${shortName} geeft een ${yearEndText(cao)}: bij ${euro(highlight.grossMonthly)} bruto is dat in ${year} ongeveer ${euro(highlight.yearEndNetAnnual)} netto.`;
+    const others = parts.filter((part) => part !== yearEndText(cao));
+    const focused = [others, others.slice(-1)]
+      .map((rest) => `${lead} Per maand ${euro(highlight.regularNetMonthly)} netto${rest.length ? `, met ${rest.join(" en ")}` : ""}.`)
+      .find((text) => text.length <= 160);
+    if (focused) return focused;
+  }
   const variants = [
     variant(caoInText(cao), list(parts)),
     variant(shortName, list(parts)),

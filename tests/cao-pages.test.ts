@@ -25,7 +25,9 @@ test("every cao has a page slug, a title and a description that fit in search re
 
 test("long cao names drop their bracketed part in the title", () => {
   assert.equal(caoTitle(findCao("vvt")!, 2026), "Cao VVT 2026: netto salaris en pensioen");
-  assert.equal(caoTitle(findCao("ziekenhuizen")!, 2026), "Cao Ziekenhuizen 2026: netto salaris en pensioen");
+  assert.equal(caoTitle(findCao("ziekenhuizen")!, 2026), "Cao Ziekenhuizen 2026: 13e maand, netto en pensioen");
+  // focus "yearEnd": the description opens with the 13th month and its net value.
+  assert.match(caoDescription(caoFigures(findCao("ziekenhuizen")!, 2026)), /^De cao Ziekenhuizen geeft een 13e maand van 8,33%: bij €\s3\.500 bruto is dat in 2026 ongeveer €\s[\d.]+ netto\./);
 });
 
 test("employee premium is the employee's share of the total premium", () => {
