@@ -20,5 +20,6 @@ export function TaxYearSelect() {
       </button>)}
     </div>
     {!current.published && <small className="tax-year-note">{current.source}</small>}
+    {current.published && current.pending && <small className="tax-year-note">{current.pending}.</small>}
   </div>;
 }

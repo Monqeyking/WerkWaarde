@@ -16,6 +16,8 @@ export type TaxYearParams = {
   published: boolean;
   /** Where the figures come from, shown in the interface for unpublished or provisional years. */
   source: string;
+  /** What is still estimated in a published year; shown next to the year when set. */
+  pending?: string;
   brackets: Bracket[];
   bracketsAow: Bracket[];
   generalCredit: { max: number; maxAow: number; phaseOutFrom: number; phaseOutRate: number; phaseOutRateAow: number };
@@ -134,7 +136,7 @@ const KOT_TABLE_2027: AllowanceParams["kinderopvangtoeslag"]["table"] = [
 /** Drempelinkomen 2027, derived from the minimum wage; it gives the € 140 maximum zorgtoeslag the cabinet names. */
 const THRESHOLD_INCOME_2027 = 30_910;
 
-/** Checked 10 December 2026. Everything is final except the kindgebonden budget amounts. */
+/** Checked 16 December 2026. Everything is final except the kindgebonden budget amounts. */
 const ALLOWANCES_2027: AllowanceParams = {
   // Belastingdienst, "Lagere vermogensgrenzen zorgtoeslag en kindgebonden budget vanaf 1 januari 2027".
   assetLimit: { single: 119_122, partner: 158_748 },
@@ -142,8 +144,9 @@ const ALLOWANCES_2027: AllowanceParams = {
   // art. 2 (version 1 January 2027). The drempelinkomen is not yet on an official page.
   zorgtoeslag: { standardPremium: 2_286, thresholdIncome: THRESHOLD_INCOME_2027, normRateSingle: 0.0193, normRatePartner: 0.04307, phaseOutRate: 0.1376 },
   kindgebondenBudget: {
-    // ESTIMATED: 2026 amounts. They are indexed by ministerial regulation in December, and bill
-    // 36923 (in the Eerste Kamer) would change them and add a steeper phase-out from about € 57.950.
+    // ESTIMATED: 2026 amounts; the indexed 2027 amounts are not yet published (checked
+    // 16 December 2026). Bill 36923 (steeper phase-out from € 57.950) is still in the Tweede
+    // Kamer, so it does not apply on 1 January 2027.
     perChild: 2_580, age12: 724, age16: 964, singleParent: 3_416,
     // Wet op het kindgebonden budget, art. 2 (version 1 January 2027): phase-out 8.05%, partners
     // from the drempelinkomen plus € 9.405.
@@ -203,54 +206,52 @@ const TAX_2026: TaxYearParams = {
 };
 
 /**
- * 2027 — PROVISIONAL, not shown in the interface.
+ * 2027: Belastingplan 2027, adopted by the Eerste Kamer on 15 December 2026.
  *
- * Based on the Belastingplan 2027 (Prinsjesdag, 15 September 2026) with the
- * tweede nota van wijziging (20 October 2026) and amendment 37022-42 (Grinwis /
- * Van Brenk, adopted by the Tweede Kamer on 12 November 2026):
- * - rates of brackets 1 and 2 lowered by 0.14 percentage point (36.23 → 36.09, 38.16 → 38.02; AOW 18.33 → 18.19);
- * - arbeidskorting: maximum 5,929 − 40 (nota) − 116 (amendment) = 5,773; phase-out from 47,834 at 6.51%.
- * Not yet published, so ESTIMATED here: the arbeidskorting build-up knikpunten
- * (2026 values scaled), the AOW arbeidskorting, and the maximum pensionable salary.
- * The Eerste Kamer votes on 15 December 2026; replace with the Belastingdienst figures after that.
+ * Checked 16 December 2026 against the Belastingdienst:
+ * - "Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2027", bijlage bij de
+ *   Nieuwsbrief Loonheffingen 2027, uitgave 1 (10 December 2026): tables 1, 2a/2b, 12 and 13;
+ * - Fiscale informatie 2027, section 21 Heffingskortingen (inkomensafhankelijke combinatiekorting).
+ * The arbeidskorting base at € 26.865 is € 5.400 (€ 1.029 + 30,297% × € 14.427, as in the
+ * loonheffingen table); the fisin page prints € 5.500, which does not connect.
  */
 const TAX_2027: TaxYearParams = {
   year: 2027,
-  published: false,
-  source: "Voorlopig: Belastingplan 2027 zoals aangenomen door de Tweede Kamer (12 november 2026), nog niet definitief",
+  published: true,
+  source: "Belastingdienst, tarieven en heffingskortingen 2027 (Belastingplan 2027, aangenomen op 15 december 2026)",
+  pending: "Het kindgebonden budget 2027 rekent nog met de bedragen van 2026, met de nieuwe afbouw van 8,05%: de geïndexeerde bedragen zijn nog niet gepubliceerd",
   brackets: [
-    { limit: 39_247, rate: 0.3609 },
-    { limit: 78_426, rate: 0.3802 },
+    { limit: 39_337, rate: 0.3584 },
+    { limit: 80_819, rate: 0.3802 },
     { limit: Number.POSITIVE_INFINITY, rate: TOP_RATE },
   ],
+  // AOW age, born in 1946 or later.
   bracketsAow: [
-    { limit: 39_247, rate: 0.1819 },
-    { limit: 78_426, rate: 0.3802 },
+    { limit: 39_337, rate: 0.1794 },
+    { limit: 80_819, rate: 0.3802 },
     { limit: Number.POSITIVE_INFINITY, rate: TOP_RATE },
   ],
-  generalCredit: { max: 3_154, maxAow: 1_596, phaseOutFrom: 30_910, phaseOutRate: 0.06638, phaseOutRateAow: 0.03358 },
+  generalCredit: { max: 3_164, maxAow: 1_585, phaseOutFrom: 30_910, phaseOutRate: 0.0634, phaseOutRateAow: 0.03174 },
   employmentCredit: [
-    { from: 0, base: 0, rate: 0.08169 }, // estimated
-    { from: 12_553, base: 1_025, rate: 0.2992 }, // estimated
-    { from: 27_116, base: 5_383, rate: 0.0188 }, // estimated
-    { from: 47_834, base: 5_773, rate: -0.0651 },
+    { from: 0, base: 0, rate: 0.08273 },
+    { from: 12_438, base: 1_029, rate: 0.30297 },
+    { from: 26_865, base: 5_400, rate: 0.01869 },
+    { from: 47_784, base: 5_791, rate: -0.0651 },
   ],
-  employmentCreditAow: [ // estimated: about half of the regular credit, as in 2026
-    { from: 0, base: 0, rate: 0.04087 },
-    { from: 12_553, base: 513, rate: 0.14968 },
-    { from: 27_116, base: 2_693, rate: 0.00941 },
-    { from: 47_834, base: 2_888, rate: -0.0325 },
+  employmentCreditAow: [
+    { from: 0, base: 0, rate: 0.04142 },
+    { from: 12_438, base: 516, rate: 0.15165 },
+    { from: 26_865, base: 2_705, rate: 0.00935 },
+    { from: 47_784, base: 2_900, rate: -0.03259 },
   ],
-  maxPensionableSalary: 137_800, // estimated: 2026 value until the 2027 figure is published
+  maxPensionableSalary: 137_800,
+  // 22%; emission-free cars first registered in 2027 get a 2% discount up to the € 30.000 cap.
   bijtelling: { standardRate: 0.22, electricRate: 0.20, electricCap: 30_000 },
   taxFreeKmRate: 0.25,
-  // ESTIMATED: 2026 values. The combinatiekorting is phased out from 2027; replace with
-  // the Belastingdienst figures once published.
-  combinationCredit: { threshold: 6_239, rate: 0.1145, max: 3_032, rateAow: 0.0572, maxAow: 1_513 },
-  // 27% from 2027 (Belastingdienst). WNT-norm 2027 € 273.000 (SRA, regeling of 21 August 2026).
-  // ESTIMATED: the salary norms are the 2026 values; 2027 brings a higher norm that is not
-  // published yet. Replace before 2027 is published.
-  expatRuling: { rate: 0.27, salaryNorm: 48_013, salaryNormYoungMaster: 36_497, wntNorm: 273_000, sourceUrl: EXPAT_SOURCE },
+  combinationCredit: { threshold: 6_336, rate: 0.1145, max: 2_927, rateAow: 0.05732, maxAow: 1_465 },
+  // 27% from 2027 with the new salary norms; WNT-norm € 273.000. Employees who already had the
+  // ruling before 2024 keep 30% under overgangsrecht (norms € 49.262 and € 37.446), not modelled here.
+  expatRuling: { rate: 0.27, salaryNorm: 53_887, salaryNormYoungMaster: 40_961, wntNorm: 273_000, sourceUrl: EXPAT_SOURCE },
   allowances: ALLOWANCES_2027,
   // Rijksoverheid, checked 24 November 2026 (final, not estimated).
   minimumWage: {

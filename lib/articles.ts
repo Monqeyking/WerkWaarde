@@ -497,7 +497,8 @@ export const ARTICLES: Article[] = [
     title: "Kinderopvangtoeslag 2026: hoeveel krijg je?",
     description:
       "In 2026 krijg je tot 96% van de maximum uurprijs vergoed. Zo werken de uurprijzen, de tabel per inkomen en de regel voor het eerste kind.",
-    updated: "2026-11-18",
+    published: "2026-11-18",
+    updated: "2026-12-16",
     intro:
       "Met kinderopvangtoeslag krijg je in 2026 tussen 36,5% en 96% van je opvangkosten vergoed, tot een maximum uurprijs. Hoeveel precies, hangt af van het gezamenlijke inkomen van jou en je partner. Tot een toetsingsinkomen van € 56.412 krijg je het maximum van 96%.",
     sections: [
@@ -526,7 +527,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Wat verandert er na 2026?",
         paragraphs: [
-          "Het kabinet wil de vergoedingspercentages in 2027 verhogen. De definitieve tabel voor 2027 is nog niet gepubliceerd. Het grotere plan, een vergoeding van 96% voor alle werkende ouders, is uitgesteld naar 2029.",
+          "Op 1 januari 2027 gaan de vergoedingen omhoog. Je krijgt dan 96% tot een toetsingsinkomen van € 71.904, in plaats van € 56.413. Het laagste percentage voor het eerste kind stijgt van 36,5% naar 39,1%. De maximum uurprijs voor dagopvang wordt € 11,60. Het grotere plan, een vergoeding van 96% voor alle werkende ouders, is uitgesteld naar 2029. Kies in de calculator het jaar 2027 om het verschil te zien.",
           "Wil je weten wat een dag meer of minder werken doet met je toeslag en je opvangkosten? Reken het door in de calculator. Lees ook [loont het om meer uren te gaan werken?](/vragen/loont-meer-uren-werken).",
         ],
       },
@@ -543,7 +544,8 @@ export const ARTICLES: Article[] = [
     title: "Kindgebonden budget 2026: hoeveel krijg je?",
     description:
       "In 2026 is het kindgebonden budget maximaal € 2.580 per kind per jaar, met extra voor oudere kinderen en alleenstaande ouders. Zo bereken je het.",
-    updated: "2026-11-18",
+    published: "2026-11-18",
+    updated: "2026-12-16",
     intro:
       "Het kindgebonden budget is in 2026 maximaal € 2.580 per kind per jaar. Voor kinderen vanaf 12 en 16 jaar komt er een bedrag bij, en alleenstaande ouders krijgen € 3.416 extra. Boven een inkomensgrens daalt het met 7,6 cent per extra euro.",
     sections: [
@@ -572,7 +574,7 @@ export const ARTICLES: Article[] = [
         heading: "Aanvragen en wat er verandert",
         paragraphs: [
           "Krijg je kinderbijslag en is je inkomen bekend bij de Belastingdienst, dan krijg je het kindgebonden budget meestal vanzelf. Anders vraag je het aan bij Dienst Toeslagen. Geef wijzigingen in je inkomen op tijd door, zodat je niet hoeft terug te betalen.",
-          "Er ligt een wetsvoorstel om het kindgebonden budget vanaf 2027 sneller af te bouwen bij een inkomen boven € 60.000. Dat is nog niet aangenomen. In de calculator zie je wat het kindgebonden budget in jouw situatie doet als je meer of minder gaat werken.",
+          "In 2027 gaat er 8,05% af van elke euro boven de inkomensgrens, in plaats van 7,6%. Dat staat al in de wet. Er ligt ook een wetsvoorstel om het budget sneller af te bouwen bij een inkomen boven € 57.950. Dat ligt nog bij de Tweede Kamer en geldt dus niet op 1 januari 2027. In de calculator zie je wat het kindgebonden budget in jouw situatie doet als je meer of minder gaat werken.",
         ],
       },
     ],

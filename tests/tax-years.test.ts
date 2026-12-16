@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { annualCarBenefit, incomeTax } from "../lib/calculator.ts";
+import { annualCarBenefit, combinationCredit, incomeTax } from "../lib/calculator.ts";
 import { calculateJobTotal } from "../lib/job-total.ts";
 import { createDefaultState, sanitizeState, updatePersonal } from "../lib/job-model.ts";
 import { DEFAULT_TAX_YEAR, TAX_YEARS, creditAt, electricBijtellingText, kmLimitText, selectableTaxYears, taxYear } from "../lib/tax-years.ts";
@@ -22,13 +22,25 @@ test("incomeTax without a year equals 2026", () => {
   }
 });
 
-test("2027 provisional figures: brackets, general credit and arbeidskorting from the Belastingplan", () => {
-  const brackets = 39_247 * 0.3609 + (50_000 - 39_247) * 0.3802;
-  const general = 3_154 - 0.06638 * (50_000 - 30_910);
-  const employment = 5_773 - 0.0651 * (50_000 - 47_834);
+test("2027 follows the Belastingdienst loonheffingen tables (uitgave 1, 10 December 2026)", () => {
+  assert.ok(taxYear(2027).published, "2027 is final after the Eerste Kamer vote");
+  const brackets = 39_337 * 0.3584 + (50_000 - 39_337) * 0.3802;
+  const general = 3_164 - 0.0634 * (50_000 - 30_910);
+  const employment = 5_791 - 0.0651 * (50_000 - 47_784);
   near(incomeTax(50_000, 35, 2027), brackets - general - employment);
-  // The general credit runs out at the end of bracket 2, as in the official tables.
-  near(3_154 - 0.06638 * (78_426 - 30_910), 0, 2);
+  // Table 2a/2b: the general credit runs out at € 80.819, the arbeidskorting at € 136.740.
+  near(3_164 - 0.0634 * (80_819 - 30_910), 0, 1);
+  near(creditAt(taxYear(2027).employmentCredit, 136_739), 0, 1);
+  // Build-up maxima: € 1.029, € 1.029 + € 4.371, total € 5.791 (AOW € 516 and € 2.900).
+  near(creditAt(taxYear(2027).employmentCredit, 12_438), 1_029, 0.5);
+  near(creditAt(taxYear(2027).employmentCredit, 26_865), 5_400, 0.5);
+  near(creditAt(taxYear(2027).employmentCredit, 47_784), 5_791, 0.5);
+  near(creditAt(taxYear(2027).employmentCreditAow, 47_784), 2_900, 1);
+  assert.equal(taxYear(2027).maxPensionableSalary, 137_800);
+  // Fiscale informatie 2027, 21.6: combinatiekorting 11,45% above € 6.336, at most € 2.927.
+  near(combinationCredit(20_000, 35, 2027), 0.1145 * (20_000 - 6_336));
+  near(combinationCredit(40_000, 35, 2027), 2_927);
+  near(combinationCredit(40_000, 70, 2027), 1_465);
 });
 
 test("credit segments connect at every knikpunt (no jumps)", () => {

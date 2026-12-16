@@ -34,6 +34,9 @@ test("lower norm under 30 with a master's degree, nothing below the norm, nothin
 test("27% from 2027", () => {
   assert.equal(taxYear(2027).expatRuling.rate, 0.27);
   near(expatAllowance(100_000, "standard", 2027), 27_000);
+  // Loonheffingen 2027, table 12: new salary norms.
+  assert.equal(taxYear(2027).expatRuling.salaryNorm, 53_887);
+  assert.equal(taxYear(2027).expatRuling.salaryNormYoungMaster, 40_961);
 });
 
 test("net pay keeps the whole wage and pays tax only on the taxable rest", () => {

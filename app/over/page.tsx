@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Recent changes, newest first. Add a line when something users notice changes. */
 const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
+  ["16 december 2026", "Na de stemming in de Eerste Kamer kun je in de calculators kiezen voor 2027, met de definitieve tarieven en heffingskortingen van de Belastingdienst, de nieuwe bijtelling en de 27%-regeling met de nieuwe salarisnormen."],
   ["14 december 2026", "Bekijk hoe je mobiliteitsbudget verandert door belasting en vervoer, welk brutoloon bij je nettodoel past en wat een loonsverhoging doet met je pensioenpremie."],
   ["10 december 2026", "Nieuw overzicht: hoeveel pensioenpremie je bij elke cao betaalt, wat dat netto kost en wat je werkgever inlegt."],
   ["10 december 2026", "Op de homepage staat een volledig doorgerekend voorbeeld van een baan met meer salaris maar meer reistijd, dat je in de vergelijker zelf kunt aanpassen."],
@@ -71,7 +72,7 @@ export default function AboutPage() {
 
     <h2>Hoe actueel de cijfers zijn</h2>
     <ul className="about-list">
-      {TAX_YEARS.map((year) => <li key={year.year}><strong>{year.year}</strong>: {year.published ? <>definitief. Bron: {year.source}.</> : <>nog niet te kiezen in de calculators. {year.source}.</>}</li>)}
+      {TAX_YEARS.map((year) => <li key={year.year}><strong>{year.year}</strong>: {year.published ? <>definitief. Bron: {year.source}.{year.pending && <> {year.pending}.</>}</> : <>nog niet te kiezen in de calculators. {year.source}.</>}</li>)}
       <li><strong>Cao&apos;s en pensioenfondsen</strong>: laatst gecontroleerd op {dateText(lastCaoCheck)}.</li>
     </ul>
     <p>Nieuwe belastingcijfers zetten we pas online als ze definitief zijn. Tot die tijd rekenen we met het lopende jaar.</p>
