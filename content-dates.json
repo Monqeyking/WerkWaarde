@@ -92,20 +92,20 @@
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/primair-onderwijs": {
-    "hash": "9c8f73d91ef2bed6",
-    "changed": "2026-12-14"
+    "hash": "9713e89e4ae8b4e3",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/cao/voortgezet-onderwijs": {
-    "hash": "6e3e181e6f27697f",
-    "changed": "2026-12-14"
+    "hash": "073df8b9fc24c5bc",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/cao/mbo": {
-    "hash": "cca491c11c38781a",
-    "changed": "2026-12-14"
+    "hash": "a00c6e5d8ae3c2ff",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/cao/universiteiten": {
-    "hash": "87e2b7592d89087a",
-    "changed": "2026-12-14"
+    "hash": "c81618d07e51455c",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/cao/ziekenhuizen": {
     "hash": "8921aaacb4fe440f",
@@ -220,16 +220,16 @@
     "changed": "2026-12-16"
   },
   "https://nettoplaatje.nl/vragen/pensioenpremie-per-cao": {
-    "hash": "81c90ad5e6443af3",
-    "changed": "2026-12-14"
+    "hash": "067a07120356e50a",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/insluiten": {
     "hash": "3eacc603e0f3a706",
     "changed": "2026-11-20"
   },
   "https://nettoplaatje.nl/over": {
-    "hash": "912c0e7b72b43cd5",
-    "changed": "2026-12-16"
+    "hash": "5ec9b2091b13edf7",
+    "changed": "2026-12-18"
   },
   "https://nettoplaatje.nl/uitleg": {
     "hash": "7bcf1c38579704e3",
