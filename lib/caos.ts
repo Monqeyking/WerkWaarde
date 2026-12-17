@@ -342,6 +342,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf",
     note: "Pensioenpremie voor bouwplaatsmedewerkers; voor UTA-personeel is de verdeling iets anders.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je loon of salaris ging op 1 januari 2026 structureel omhoog met 4,0%. Op 1 januari 2027 komt daar nog eens 1,5% bij.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Op de bouwplaats krijg je 20 roostervrije dagen (160 uur) per jaar, waarvan 10 collectieve dagen. Als uta-werknemer krijg je 15 roostervrije dagen (120 uur) die je zelf mag opnemen.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Als uta-werknemer krijg je voor woon-werkverkeer € 0,23 per kilometer. Op de bouwplaats krijg je reiskosten als je in totaal meer dan 15 kilometer per dag reist, bijvoorbeeld € 0,32 per kilometer met de auto als je werkgever dat vervoermiddel aanwijst. Neem je op verzoek van je werkgever collega's mee in je eigen auto, dan krijg je vanaf 1 januari 2027 een bestuurderstoeslag van € 6,86 tot € 13,20 per dag, afhankelijk van de afstand.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Werk je op de bouwplaats over, dan krijg je je uurloon plus een toeslag: 25% voor de eerste drie overuren per dag direct voor of na je rooster, 50% voor andere overuren tussen maandag 05.00 uur en zaterdag 21.00 uur, en 100% in het weekend daarna en op feestdagen. Je kunt de toeslag ook in vrije tijd laten uitkeren.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "beroepsgoederenvervoer", name: "Cao Beroepsgoederenvervoer", sector: "Transport", period: "1 januari – 31 december 2026",
