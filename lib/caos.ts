@@ -67,6 +67,9 @@ const pfzw = (employeeSharePct: number, sourceUrl = "https://www.pfzw.nl/werkgev
   fund: "PFZW", totalRatePct: 25.9, employeeSharePct, franchise: 17_283, includesHoliday: true, sourceUrl,
 });
 
+/** Arbeidsvoorwaardenakkoord sector politie 2025–2027 (the scanned agreement on open.overheid.nl). */
+const POLITIE_AKKOORD = "https://open.overheid.nl/documenten/325e67f2-2b03-4564-9833-91a75cd33645/file";
+
 export const CAOS: readonly Cao[] = [
   // Overheid en onderwijs (ABP)
   {
@@ -109,6 +112,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://wetten.overheid.nl/BWBR0006517/",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 17,86%. Het netto IKB-bedrag zit hier niet in.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je salaris gaat in deze cao vijf keer omhoog: met 1% per 1 december 2025, 2% per 1 maart 2026, 2% per 1 september 2026, 2% per 1 januari 2027 en 1,5% per 1 juli 2027.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Per 1 december 2025 en per 1 september 2026 kreeg je een eenmalige uitkering van € 1.100 bruto bij een dienstverband van 36 uur, naar rato bij minder uren. Over die uitkering bouw je ook pensioen op.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Naast je IKB-bruto krijg je een IKB-netto van € 515,91 in 2026, € 538,61 in 2027 en € 542,62 in 2028. Je kunt het ook gebruiken om je studieschuld bij DUO af te lossen, en daarvoor jaarlijks € 300 netto declareren.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Vanaf 1 januari 2027 kun je met je IKB-bruto maximaal 108,8 vakantie-uren per jaar kopen bij een dienstverband van 36 uur, in plaats van 28,8 uur. Daarmee vervalt de jaarlijkse aanvraag om minder uren te werken.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "primair-onderwijs", name: "Cao Primair onderwijs", sector: "Onderwijs", period: "1 november 2025 – 28 februari 2027",
