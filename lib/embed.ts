@@ -3,8 +3,9 @@
  * iframe (/embed/bruto-netto). It keeps its inputs in memory only: no cookies,
  * no storage, no ads, so the hosting site needs no consent banner for it.
  */
-import { caoSalaryPatch, findCao, type Cao } from "./caos.ts";
+import { caoSalaryPatch, findCao, PREFILL_CAO_PARAM, type Cao } from "./caos.ts";
 import { amountState } from "./amounts.ts";
+import { caoPath } from "./cao-pages.ts";
 import { PREFILL_HOLIDAY_PARAM, PREFILL_HOURS_PARAM, updateJobSection, type NettoplaatjeState } from "./job-model.ts";
 import { grossToNet, type GrossToNet } from "./spokes.ts";
 import { SITE_URL } from "./site.ts";
@@ -52,11 +53,22 @@ export function embedCaoNote(cao: Cao): string {
   return `Met ${list} volgens de ${cao.name.replace(/^Cao /, "cao ")}.`;
 }
 
-/** The code a site owner pastes: the iframe, a normal credit link below it, and the optional resizer. */
-export function embedSnippet(): string {
+/** The embed's address, with a cao preset in the fragment: /embed/bruto-netto#cao=metalektro. */
+export const embedPath = (cao?: Cao) => (cao ? `${EMBED_PATH}#${PREFILL_CAO_PARAM}=${cao.id}` : EMBED_PATH);
+
+/**
+ * The code a site pastes: the iframe, a normal credit link below it, and the optional resizer. With a cao, the calculator opens with that cao chosen and the
+ * credit line links to that cao's page, the page a reader of that site wants next.
+ */
+export function embedSnippet(cao?: Cao): string {
+  const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const title = escape(cao ? `Bruto-nettocalculator voor de ${cao.name.replace(/^Cao /, "cao ")}` : "Bruto-nettocalculator");
+  const credit = cao
+    ? `${title} van <a href="${SITE_URL}${caoPath(cao)}">Nettoplaatje</a>`
+    : `Bruto-nettocalculator van <a href="${SITE_URL}/bruto-netto">Nettoplaatje</a>`;
   return [
-    `<iframe src="${SITE_URL}${EMBED_PATH}" title="Bruto-nettocalculator van Nettoplaatje" loading="lazy" data-nettoplaatje style="width:100%;max-width:640px;height:${EMBED_HEIGHT}px;border:0"></iframe>`,
-    `<p style="font-size:13px">Bruto-nettocalculator van <a href="${SITE_URL}/bruto-netto">Nettoplaatje</a></p>`,
+    `<iframe src="${SITE_URL}${embedPath(cao)}" title="${title} van Nettoplaatje" loading="lazy" data-nettoplaatje style="width:100%;max-width:640px;height:${EMBED_HEIGHT}px;border:0"></iframe>`,
+    `<p style="font-size:13px">${credit}</p>`,
     `<script src="${SITE_URL}/embed.js" async></script>`,
   ].join("\n");
 }

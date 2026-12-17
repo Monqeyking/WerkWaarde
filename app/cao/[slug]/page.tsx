@@ -139,7 +139,7 @@ export default async function CaoPage({ params }: Props) {
             <p className="amount-neighbour-links">{siblings.map((other) => <Link key={other.id} href={caoPath(other)}>{other.name}</Link>)}</p>
           </>}
           <p className="amount-neighbour-links"><Link href="/cao">Alle cao&apos;s →</Link></p>
-          <EmbedCta className="" />
+          <EmbedCta className="" cao={cao} />
         </aside>
       </div>
     </section>
