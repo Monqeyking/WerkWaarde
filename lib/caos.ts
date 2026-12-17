@@ -360,6 +360,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf",
     note: "Daarnaast betaal je zelf een WIA-premie van 0,9% over dezelfde grondslag.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Voor 2027 is een onderhandelingsresultaat bereikt: de lonen in schaal A tot en met H en de bruto vergoedingen gaan op 1 januari 2027 met 4% omhoog. De ploegentoeslagen gaan dan naar 9,5% tot 11%, 12% tot 13,5% en 14,5% tot 16%. De vakbondsleden moeten er nog mee instemmen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/21bc662a-8a18-4408-965c-dbb916fd0c57/Onderhandelingsresultaat-cao-Beroepsgoederenvervoer-2027.pdf", checkedOn: "2026-12-17" },
+      { text: "Voor woon-werkverkeer krijg je € 0,23 per kilometer, over maximaal 35 kilometer enkele reis en zonder de eerste 10 kilometer. Je krijgt dus hooguit € 5,75 per enkele reis.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Onderweg krijg je een netto verblijfkostenvergoeding. Bij een eendaagse rit is dat € 0,83 per uur als je langer dan 4 uur weg bent, en op tussenliggende dagen van een meerdaagse rit € 65,04 per dag.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "In ploegendienst krijg je een toeslag van minimaal 8,75% en maximaal 10% van je functieloon bij een vroege en late dienst, 11,25% tot 12,5% bij een dag- en nachtdienst, en 13,75% tot 15% bij drie of meer ploegen. Bij eendaagse ritten krijg je voor diensturen tussen 21.00 en 05.00 uur 19% toeslag op je uurloon.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
 ];
 
