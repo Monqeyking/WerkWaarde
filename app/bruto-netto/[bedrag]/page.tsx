@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "../../components/AdSlot";
 import EmbedCta from "../../components/EmbedCta";
+import PageByline from "../../components/PageByline";
 import { SiteFooter, SiteNav } from "../../components/SiteChrome";
 import { Highlight, Metrics, SpokeTable, type TableRow } from "../../components/Spoke";
 import AmountLinks from "../AmountLinks";
@@ -12,7 +13,9 @@ import {
 } from "../../../lib/amounts";
 import { amountContext } from "../../../lib/amount-context";
 import { money, percent } from "../../../lib/format";
-import { breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { pageChangedDate } from "../../../lib/page-dates";
+import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { SITE_URL } from "../../../lib/site";
 
 type Props = { params: Promise<{ bedrag: string }> };
 
@@ -71,9 +74,12 @@ export default async function AmountPage({ params }: Props) {
     [`Hoeveel netto is dit bij 32 of 36 uur?`, `Met hetzelfde uurloon verdien je bij 36 uur ${euro(f.partTime[1].grossMonthly)} bruto en ongeveer ${euro(f.partTime[1].netMonthly)} netto per maand. Bij 32 uur is dat ${euro(f.partTime[0].grossMonthly)} bruto en ongeveer ${euro(f.partTime[0].netMonthly)} netto.`],
   ];
 
+  const changed = pageChangedDate(amountPath(page));
+  const url = `${SITE_URL}${amountPath(page)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: amountTitle(f), inLanguage: "nl-NL", isPartOf: { "@id": WEBSITE_ID }, dateModified: changed, author: { "@id": ORGANIZATION_ID }, publisher: { "@id": ORGANIZATION_ID } },
       { "@type": "FAQPage", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
       breadcrumbList([["Bruto naar netto", "/bruto-netto"], [amountLabel(page), amountPath(page)]]),
     ],
@@ -87,6 +93,7 @@ export default async function AmountPage({ params }: Props) {
       <p>{monthly
         ? <>Bij {euro(page.amount)} bruto per maand houd je in {f.year} ongeveer <strong>{euro(f.regularNetMonthly)} netto</strong> over in een gewone maand. Hieronder zie je hoe dat is opgebouwd, wat je vakantiegeld oplevert en wat het is bij parttime werk.</>
         : <>Bij {euro(page.amount)} bruto per jaar houd je in {f.year} ongeveer <strong>{euro(f.netAnnual)} netto</strong> over, gemiddeld {euro(f.netMonthlyAverage)} per maand. Hieronder zie je hoe dat is opgebouwd en wat het is bij parttime werk.</>}</p>
+      <PageByline date={changed} note={`tarieven ${f.year} van de Belastingdienst`} />
     </header>
 
     <section className="calculator-wrap shell amount-wrap">

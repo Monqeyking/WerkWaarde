@@ -36,43 +36,43 @@
     "changed": "2026-12-16"
   },
   "https://nettoplaatje.nl/bruto-netto/2700-per-maand": {
-    "hash": "9eb936a04df4b549",
+    "hash": "c2439d6db4239760",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/3000-per-maand": {
-    "hash": "f3b639986cf3fb36",
+    "hash": "d0b25dc7592e1312",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/3500-per-maand": {
-    "hash": "1cccdfafb9e2e632",
+    "hash": "b4123c8d09d49d5d",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/4000-per-maand": {
-    "hash": "7b377f67ffd36b91",
+    "hash": "09968e1afe0ac0c9",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/5000-per-maand": {
-    "hash": "b28a62ab513643c9",
+    "hash": "fe167127e11eaedf",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/6000-per-maand": {
-    "hash": "081d7cbd3a432e39",
+    "hash": "43879ea6cbc6e25d",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/8000-per-maand": {
-    "hash": "d576e6d0023f099a",
+    "hash": "36d83b535e9fd881",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/40000-per-jaar": {
-    "hash": "7899195fba2ede55",
+    "hash": "c3397b2c9639cdc8",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/50000-per-jaar": {
-    "hash": "8616def97114b6db",
+    "hash": "381465129ee4265c",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/bruto-netto/60000-per-jaar": {
-    "hash": "070dea8f17e86fa0",
+    "hash": "8977b326fcb69781",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao": {
@@ -80,91 +80,91 @@
     "changed": "2026-11-16"
   },
   "https://nettoplaatje.nl/cao/rijk": {
-    "hash": "af49e074c9196b3a",
+    "hash": "4f726dc10a2a5639",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/gemeenten": {
-    "hash": "df660aaaac131de4",
+    "hash": "eedfe7d7be3e2cab",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/politie": {
-    "hash": "188171b8c56c9d81",
+    "hash": "7dadd38512fa0b94",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/primair-onderwijs": {
-    "hash": "d13df8f07fe9edcf",
+    "hash": "2d63203d85220579",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/voortgezet-onderwijs": {
-    "hash": "d8b9d04d19f8c79f",
+    "hash": "f43a160efdf29fb6",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/mbo": {
-    "hash": "33d7ee4102688745",
+    "hash": "a81b41ca7bd7bb7b",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/universiteiten": {
-    "hash": "9155968a162a03ec",
+    "hash": "8942a62b0d506cb9",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/ziekenhuizen": {
-    "hash": "26d4080cf64870a6",
+    "hash": "a006d7986edf7b46",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/vvt": {
-    "hash": "8e70e36f93ef9d16",
+    "hash": "d3de1f8d65f5f51d",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/gehandicaptenzorg": {
-    "hash": "b6b5499734165651",
+    "hash": "4e24eaa111580c1a",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/ggz": {
-    "hash": "da22ff4ba7776fe4",
+    "hash": "e844682d618e162b",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/sociaal-werk": {
-    "hash": "db177176ea38b670",
+    "hash": "6e570777a27bc339",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/kinderopvang": {
-    "hash": "831ec8ccd2ea082c",
+    "hash": "7873de998b362253",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/supermarkten": {
-    "hash": "b2d9fae97727155f",
+    "hash": "d2b5662cf9266f60",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/retail-non-food": {
-    "hash": "d8608f6a55252a67",
+    "hash": "68e2db0519c468c0",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/horeca": {
-    "hash": "1de0007ffc19ea10",
+    "hash": "a4745c89bf7338c2",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/schoonmaak": {
-    "hash": "2bca87f535ec1c08",
+    "hash": "2ef58eeda3f1b614",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/uitzendkrachten-abu": {
-    "hash": "d905af5f50a4493a",
+    "hash": "3eb7d49cb0eb4cda",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/metaal-en-techniek": {
-    "hash": "bc14f19e170886e6",
+    "hash": "0cb60d0f469e3c45",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/metalektro": {
-    "hash": "4b30f31cc1f183f9",
+    "hash": "4d1e754972df62af",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/bouw-en-infra": {
-    "hash": "83061daab9456e9a",
+    "hash": "fa23d5754e5f13a7",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/cao/beroepsgoederenvervoer": {
-    "hash": "04656b1e0caa9c73",
+    "hash": "6a240cfea2927a0f",
     "changed": "2026-12-17"
   },
   "https://nettoplaatje.nl/vragen": {
