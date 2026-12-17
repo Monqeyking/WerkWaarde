@@ -187,6 +187,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184",
     note: "Vakantiegeld en eindejaarsuitkering komen samen uit het Individueel Keuzebudget van ruim 17%.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je salaris ging op 1 oktober 2025 met 3,5% omhoog en op 1 oktober 2026 met 2,1%. Een loonsverhoging in 2027 staat niet in deze cao, die loopt tot en met 31 mei 2027.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Werk je in het primaire proces in schaal 4 tot en met 9, dan krijg je een arbeidsmarkttoeslag van 1,13% bovenop je salaris. Die toeslag telt mee voor je vakantietoeslag, eindejaarsuitkering en pensioen.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Naast je IKB bouw je een loopbaanbedrag op van 1,5% van je salaris, voor je ontwikkeling. Vanaf 30 jaar krijg je bij een voltijdbaan ook vitaliteitsuren: 7,2 uur per jaar tot en met 39 jaar, oplopend tot 36 uur vanaf 50 jaar.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Heeft je werkgever een thuiswerkregeling, dan krijg je per volledige thuiswerkdag minimaal de fiscaal vrije thuiswerkvergoeding (€ 2,40 in 2025). Sinds 2026 vergoedt je werkgever op verzoek ook je vakbondscontributie voor FNV Zorg en Welzijn of CNV, netto.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "kinderopvang", name: "Cao Kinderopvang", sector: "Welzijn", period: "1 januari 2025 – 31 december 2026",
@@ -194,6 +204,18 @@ export const CAOS: readonly Cao[] = [
     pension: pfzw(49.81, "https://www.kinderopvang-werkt.nl/nieuws/pensioenpremies-2026"),
     sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je salaris ging op 1 juli 2025 met 2,5% omhoog en op 1 september 2026 met 1,5%. Sinds 1 januari 2026 is je uursalaris minimaal € 16, bij een voltijdbaan € 2.506 per maand.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Werk je doordeweeks tussen 19.00 en 07.00 uur, dan krijg je 20% werkurentoeslag. Op zaterdag is dat 30% overdag en 40% 's avonds en 's nachts, op zon- en feestdagen 45%. In schaal 11 en hoger krijg je deze toeslag niet.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Bij een voltijdbaan krijg je 66 uur bovenwettelijk verlof per jaar, samen met je wettelijke uren 210 uur. Leg je uren in je levensfasebudget, dan verdubbelt je werkgever elk jaar de eerste 16 uur.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Voor woon-werkverkeer krijg je sinds 1 juli 2026 € 0,25 per kilometer, ongeacht je vervoermiddel. Alle woon-werkkilometers worden vergoed.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/2196", checkedOn: "2026-12-17" },
+      { text: "Op 14 december 2026 is een onderhandelaarsresultaat bereikt voor de cao 2027–2028; de leden stemmen erover tot eind januari 2027. Daarin stijgen de salarissen per 1 maart 2027 met 2,0% en per 1 september 2027 met 1,6%, en gaat de eindejaarsuitkering per 1 januari 2027 van 8% naar 8,33%.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/nieuws/onderhandelaarsresultaat-bereikt-voor-cao-kinderopvang-2027-2028", checkedOn: "2026-12-17" },
+    ],
   },
   // Handel, horeca en diensten
   {
