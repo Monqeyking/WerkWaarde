@@ -306,6 +306,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je salaris ging op 1 maart 2026 omhoog met 3% en stijgt op 1 maart 2027 met € 115 per maand (€ 105,77 bij betaling per vier weken). Was je op 1 november 2026 in dienst, dan kreeg je in november eenmalig € 132 bruto.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Bij een werkweek van gemiddeld 38 uur krijg je 200 vakantie-uren per jaar, meestal 25 dagen. Vanaf 55 jaar krijg je op 30 juni en op 31 december extra vakantie-uren: 8 uur op 55-jarige leeftijd, oplopend tot 50 uur vanaf 65 jaar. Ben je 55 tot en met 57, dan worden die extra uren vanaf 1 januari 2027 in loon uitbetaald, tenzij je uiterlijk 8 weken van tevoren laat weten dat je ze wilt houden.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "In ploegendienst krijg je een toeslag van 14% van je maandsalaris. Een overuur op een gewone werkdag levert per uur 0,78% van je maandsalaris op voor de eerste twee uur en daarna 0,89%. Op zondag en op feestdagen is dat 1,12%.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Ben je lid van een vakbond die de cao heeft afgesloten, dan vergoedt je werkgever je hele contributie over 2026 netto als je op 1 februari 2026 lid en in dienst was. Voor de contributie over 2027 geldt hetzelfde als je op 1 januari 2027 lid en in dienst bent.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "metalektro", name: "Cao Metalektro", sector: "Techniek", period: "1 januari – 31 december 2026",
@@ -314,6 +324,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
     checkedOn: CHECKED,
+    facts: [
+      { text: "Op 8 december 2026 is een onderhandelingsresultaat bereikt voor de cao 2027: je loon gaat op 1 januari 2027 omhoog met 1,5% plus € 75 bruto per maand bij een voltijdbaan, en op 1 oktober 2027 met nog eens 0,75%. De leden moeten er nog mee instemmen.",
+        sourceUrl: "https://www.fnv.nl/nieuwsbericht/sectornieuws/metaal/2026/12/onderhandelingsresultaat-cao-metalektro-2027", checkedOn: "2026-12-17" },
+      { text: "Je salaris ging op 1 januari 2026 omhoog met 2% plus € 43, voor een voltijder minimaal € 101,72. Was je op 1 november 2026 in dienst, dan kreeg je in november eenmalig € 100 netto.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Naast je vakantie krijg je per jaar 104 vrije roosteruren, oftewel 13 vrije roosterdagen. Je hebt ook elk jaar recht op 1 doorbetaalde inzetbaarheidsdag van 8 uur, en je bouwt 2 opleidingsdagen (16 uur) per jaar op die je tot maximaal 5 dagen kunt sparen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Werk je in ploegendienst, dan krijg je een toeslag van 13,3% van je verdienste bij tweeploegendienst en 15,0% bij drieploegendienst. Voor overuren krijg je naast compensatie in tijd of geld een toeslag van 24,1% van je uurloon voor de eerste 2 uur, oplopend tot 82,8% op zondag en erkende feestdagen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "bouw-en-infra", name: "Cao Bouw & Infra", sector: "Bouw", period: "1 januari 2025 – 31 maart 2027",
