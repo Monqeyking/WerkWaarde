@@ -48,7 +48,7 @@ npm run build:extension  # Chrome extension -> extension/dist + zip
 - **Security headers:** in `public/_headers`. Framing is allowed only on `/embed/*`.
 - **AI crawler policy (Cloudflare):** Search allow, Training disallow, Agents allow. robots.txt contains no AI rules of its own.
 - **Contact:** info@nettoplaatje.nl, an alias on the user's Microsoft 365 account.
-- Use the latest remote `main` of `Monqeyking/WerkWaarde` for new branches. The old Vercel deployment is a preview. Cloudflare serves production.
+- Use the latest remote `main` of `Monqeyking/WerkWaarde` for new branches. Cloudflare serves production. The old Vercel project (`werk-waarde`) was deleted on 19 December 2026, so there are no PR previews.
 - **Indexing:** the site is verified in Search Console as a domain property, with the sitemap submitted. Bing was imported from Search Console.
 - Follow [the production checks](README.md#livecontrole) on macOS and Windows.
 
