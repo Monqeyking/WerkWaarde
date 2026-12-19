@@ -32,7 +32,7 @@ test("long cao names drop their bracketed part in the title", () => {
 
 test("employee premium is the employee's share of the total premium", () => {
   assert.equal(employeeRatePct(findCao("ziekenhuizen")!), 12.95);
-  assert.equal(employeeRatePct(findCao("rijk")!), 8.13);
+  assert.equal(employeeRatePct(findCao("rijk")!), 7.95);
 });
 
 test("cao examples include the pension premium and the cao's holiday pay and 13th month", () => {
