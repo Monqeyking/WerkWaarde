@@ -127,6 +127,10 @@ test("toeslagen 2027 follow the official figures", () => {
   assert.equal(kinderopvangPercentage(71_904, true, 2027), 0.956);
   assert.equal(kinderopvangPercentage(179_459, true, 2027), 0.391);
   near(kinderopvangPercentage(500_000, false, 2027), 0.697, 1e-9);
-  // Kindgebonden budget: 8.05% above the drempelinkomen plus € 9.405 for partners.
-  near(kindgebondenBudgetAnnual(30_910 + 9_405 + 10_000, [4], true, false, 2027), 2_580 - 805);
+  // Kindgebonden budget 2027 (Staatscourant 2026, 43045): 8.05% above the drempelinkomen plus
+  // € 9.650 for partners.
+  assert.equal(kindgebondenBudgetMax([4], true, 2027), 2_716);
+  assert.equal(kindgebondenBudgetMax([12, 16], false, 2027), 2 * 2_716 + 743 + 990 + 3_505);
+  near(kindgebondenBudgetAnnual(30_910 + 9_650, [4], true, false, 2027), 2_716);
+  near(kindgebondenBudgetAnnual(30_910 + 9_650 + 10_000, [4], true, false, 2027), 2_716 - 805);
 });

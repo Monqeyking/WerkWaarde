@@ -144,13 +144,13 @@ const ALLOWANCES_2027: AllowanceParams = {
   // art. 2 (version 1 January 2027). The drempelinkomen is not yet on an official page.
   zorgtoeslag: { standardPremium: 2_286, thresholdIncome: THRESHOLD_INCOME_2027, normRateSingle: 0.0193, normRatePartner: 0.04307, phaseOutRate: 0.1376 },
   kindgebondenBudget: {
-    // ESTIMATED: 2026 amounts; the indexed 2027 amounts are not yet published (checked
-    // 16 December 2026). Bill 36923 (steeper phase-out from € 57.950) is still in the Tweede
-    // Kamer, so it does not apply on 1 January 2027.
-    perChild: 2_580, age12: 724, age16: 964, singleParent: 3_416,
+    // Staatscourant 2026, 43045 (indexation per 1 January 2027, signed 1 December 2026), part X.
+    // Bill 36923 (steeper phase-out from € 57.950) is still in the Tweede Kamer, so it does not
+    // apply on 1 January 2027.
+    perChild: 2_716, age12: 743, age16: 990, singleParent: 3_505,
     // Wet op het kindgebonden budget, art. 2 (version 1 January 2027): phase-out 8.05%, partners
-    // from the drempelinkomen plus € 9.405.
-    thresholdSingle: THRESHOLD_INCOME_2027, thresholdPartner: THRESHOLD_INCOME_2027 + 9_405, phaseOutRate: 0.0805,
+    // from the drempelinkomen plus € 9.650 (art. 2, eighth paragraph, same Staatscourant).
+    thresholdSingle: THRESHOLD_INCOME_2027, thresholdPartner: THRESHOLD_INCOME_2027 + 9_650, phaseOutRate: 0.0805,
   },
   kinderopvangtoeslag: {
     // Belastingdienst (Forum Fiscaal Dienstverleners, November 2026).
@@ -219,7 +219,6 @@ const TAX_2027: TaxYearParams = {
   year: 2027,
   published: true,
   source: "Belastingdienst, tarieven en heffingskortingen 2027 (Belastingplan 2027, aangenomen op 15 december 2026)",
-  pending: "Het kindgebonden budget 2027 rekent nog met de bedragen van 2026, met de nieuwe afbouw van 8,05%: de geïndexeerde bedragen zijn nog niet gepubliceerd",
   brackets: [
     { limit: 39_337, rate: 0.3584 },
     { limit: 80_819, rate: 0.3802 },
