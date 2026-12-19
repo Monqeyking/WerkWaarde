@@ -73,7 +73,8 @@ export const TAX_FREE_KM_RATE_2026 = taxYear(2026).taxFreeKmRate;
 /** From this age the lower AOW rates and credits apply (indicative). */
 const AOW_AGE = 67;
 
-function taxBeforeCredits(income: number, age: number, params: TaxYearParams) {
+/** Income tax and national insurance from the brackets alone, before the credits. */
+export function taxBeforeCredits(income: number, age: number, params: TaxYearParams) {
   const brackets = age >= AOW_AGE ? params.bracketsAow : params.brackets;
   let previousLimit = 0;
   let total = 0;

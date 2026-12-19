@@ -3,16 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "../../components/AdSlot";
 import EmbedCta from "../../components/EmbedCta";
+import PageByline from "../../components/PageByline";
 import { SiteFooter, SiteNav } from "../../components/SiteChrome";
 import { Highlight, Metrics, SpokeTable, type TableRow } from "../../components/Spoke";
 import AmountLinks from "../AmountLinks";
 import {
   AMOUNT_PAGES, HOLIDAY_PCT, amountDescription, amountFigures, amountLabel, amountPath, amountTitle,
-  euro, getAmountPage, nearbyAmounts, prefillPath,
+  euro, getAmountPage, nearbyAmounts, prefillPath, yearComparison, yearComparisonText,
 } from "../../../lib/amounts";
 import { amountContext } from "../../../lib/amount-context";
 import { money, percent } from "../../../lib/format";
-import { breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { pageChangedDate } from "../../../lib/page-dates";
+import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { SITE_URL } from "../../../lib/site";
 
 type Props = { params: Promise<{ bedrag: string }> };
 
@@ -59,18 +62,24 @@ export default async function AmountPage({ params }: Props) {
   });
 
   const higher = neighbours.find((row) => row.page.amount > page.amount);
+  const comparison = yearComparison(page);
+  const comparisonText = comparison && yearComparisonText(page, comparison);
   const faqs: Array<[string, string]> = [
     [`Hoeveel netto is ${euro(page.amount)} bruto ${per}?`, monthly
       ? `Ongeveer ${euro(f.regularNetMonthly)} netto in een gewone maand in ${f.year}, bij een fulltime baan zonder pensioeninhouding. Met ${HOLIDAY_PCT}% vakantiegeld erbij houd je ongeveer ${euro(f.netAnnual)} netto per jaar over.`
       : `Ongeveer ${euro(f.netAnnual)} netto per jaar in ${f.year}, gemiddeld ${euro(f.netMonthlyAverage)} per maand. Daarbij gaan we ervan uit dat ${euro(page.amount)} inclusief ${HOLIDAY_PCT}% vakantiegeld is en dat er geen pensioen wordt ingehouden.`],
     [`Hoeveel houd je over van je vakantiegeld?`, `Je vakantiegeld van ${euro(f.holidayGrossAnnual)} bruto wordt belast tegen ongeveer ${percent(f.extraTaxRate)}. Er blijft ongeveer ${euro(f.holidayNetAnnual)} netto van over.`],
     [`Wat levert € 100 bruto opslag op bij dit salaris, en waarom?`, context.rateChangesSoon ? context.raiseAnswer : `${context.raiseAnswer} Voor € 100 netto meer per maand heb je ongeveer ${euro(f.grossFor100Net)} bruto nodig.`],
+    ...(comparison && comparisonText ? [[`Hoeveel netto is ${euro(page.amount)} bruto ${per} in ${comparison.to.year}?`, comparisonText.summary] as [string, string]] : []),
     [`Hoeveel netto is dit bij 32 of 36 uur?`, `Met hetzelfde uurloon verdien je bij 36 uur ${euro(f.partTime[1].grossMonthly)} bruto en ongeveer ${euro(f.partTime[1].netMonthly)} netto per maand. Bij 32 uur is dat ${euro(f.partTime[0].grossMonthly)} bruto en ongeveer ${euro(f.partTime[0].netMonthly)} netto.`],
   ];
 
+  const changed = pageChangedDate(amountPath(page));
+  const url = `${SITE_URL}${amountPath(page)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: amountTitle(f), inLanguage: "nl-NL", isPartOf: { "@id": WEBSITE_ID }, dateModified: changed, author: { "@id": ORGANIZATION_ID }, publisher: { "@id": ORGANIZATION_ID } },
       { "@type": "FAQPage", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
       breadcrumbList([["Bruto naar netto", "/bruto-netto"], [amountLabel(page), amountPath(page)]]),
     ],
@@ -84,6 +93,7 @@ export default async function AmountPage({ params }: Props) {
       <p>{monthly
         ? <>Bij {euro(page.amount)} bruto per maand houd je in {f.year} ongeveer <strong>{euro(f.regularNetMonthly)} netto</strong> over in een gewone maand. Hieronder zie je hoe dat is opgebouwd, wat je vakantiegeld oplevert en wat het is bij parttime werk.</>
         : <>Bij {euro(page.amount)} bruto per jaar houd je in {f.year} ongeveer <strong>{euro(f.netAnnual)} netto</strong> over, gemiddeld {euro(f.netMonthlyAverage)} per maand. Hieronder zie je hoe dat is opgebouwd en wat het is bij parttime werk.</>}</p>
+      <PageByline date={changed} note={`tarieven ${f.year} van de Belastingdienst`} />
     </header>
 
     <section className="calculator-wrap shell amount-wrap">
@@ -121,6 +131,25 @@ export default async function AmountPage({ params }: Props) {
     </section>
 
     <section className="how-section shell total-content amount-content">
+      {comparison && comparisonText && <>
+        <div className="section-heading"><div><span className="section-kicker">{comparison.from.year} en {comparison.to.year}</span><h2>Wat verandert er in {comparison.to.year} bij {euro(page.amount)} bruto {per}?</h2></div></div>
+        <div className="method-copy amount-context">
+          <p>{comparisonText.summary}</p>
+          <div className="work-table">
+            <div className="work-table-head"><span>Bij {euro(page.amount)} bruto {per}</span><strong>{comparison.from.year}</strong><strong>{comparison.to.year}</strong><strong>Verschil</strong></div>
+            {([
+              ["Netto in een gewone maand", comparison.from.netMonthly, comparison.to.netMonthly],
+              ["Netto per jaar, met vakantiegeld", comparison.from.netAnnual, comparison.to.netAnnual],
+              ["Belasting volgens de schijven, per jaar", comparison.from.bracketTax, comparison.to.bracketTax],
+              ["Algemene heffingskorting, per jaar", comparison.from.generalCredit, comparison.to.generalCredit],
+              ["Arbeidskorting, per jaar", comparison.from.employmentCredit, comparison.to.employmentCredit],
+            ] as Array<[string, number, number]>).map(([label, before, after]) => <div key={label}><span>{label}</span><strong>{money(before)}</strong><strong>{money(after)}</strong><strong>{money(after - before)}</strong></div>)}
+          </div>
+          <p>{comparisonText.reasons}</p>
+          <p className="amount-context-source">Bron: de tarieven en heffingskortingen {comparison.from.year} en {comparison.to.year} van de Belastingdienst, dezelfde cijfers als in de calculator. Zonder pensioeninhouding en toeslagen. In de <Link href={prefillPath(page)}>calculator</Link> kies je zelf het jaar.</p>
+        </div>
+      </>}
+
       <div className="section-heading"><div><span className="section-kicker">Bij dit inkomen</span><h2>Wat speelt er bij {euro(page.amount)} bruto {per}?</h2></div></div>
       <div className="method-copy amount-context">
         {context.paragraphs.map((text) => <p key={text}>{text}</p>)}
