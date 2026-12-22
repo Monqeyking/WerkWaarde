@@ -54,17 +54,28 @@ export type Cao = {
 export type CaoFact = { text: string; sourceUrl: string; checkedOn: string };
 
 const CHECKED = "2026-11-16";
+/** Date the 2027 pension figures were read at the funds' own premium pages. */
+const CHECKED_2027 = "2026-12-22";
 const MAX_SHARE_NOTE = "Het werknemersdeel van de pensioenpremie is het maximum dat je werkgever mag inhouden.";
 
-/** ABP 2026: 27.1% over (pensionable income − € 19.200), 70% employer / 30% employee. */
+/**
+ * ABP 2027 (new scheme): 26.5% over (pensionable income − € 19.900), 70% employer / 30% employee.
+ * That is the savings premium 24.40% + collective risk premiums and surcharges 1.27% + survivors'
+ * risk premium 0.83%. The survivors' part has no franchise at ABP and the sector's disability
+ * premium (0.90–2.00%, franchise € 30.850) is left out, as it was for 2026.
+ */
 const ABP: CaoPension = {
-  fund: "ABP", totalRatePct: 27.1, employeeSharePct: 30, franchise: 19_200, includesHoliday: true,
-  sourceUrl: "https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel-2026.pdf",
+  fund: "ABP", totalRatePct: 26.5, employeeSharePct: 30, franchise: 19_900, includesHoliday: true,
+  sourceUrl: "https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel_2027.pdf",
 };
 
-/** PFZW 2026: 25.9% over (pensionable salary − € 17.283); the split differs per cao. */
+/**
+ * PFZW 2027: 25.9% over (pensionable salary − € 17.932); the split differs per cao. Total and
+ * franchise come from PFZW itself; a cao-specific sourceUrl documents the split. The sectors had
+ * not published their 2027 split yet on 22 December 2026, so those entries keep the 2026 one.
+ */
 const pfzw = (employeeSharePct: number, sourceUrl = "https://www.pfzw.nl/werkgevers/premie-en-factuur/premiepercentages-en-franchises.html"): CaoPension => ({
-  fund: "PFZW", totalRatePct: 25.9, employeeSharePct, franchise: 17_283, includesHoliday: true, sourceUrl,
+  fund: "PFZW", totalRatePct: 25.9, employeeSharePct, franchise: 17_932, includesHoliday: true, sourceUrl,
 });
 
 export const CAOS: readonly Cao[] = [
@@ -74,7 +85,7 @@ export const CAOS: readonly Cao[] = [
     fullTimeHours: 36, holidayAllowancePct: 8, yearEndBonusPct: 8.5, pension: ABP,
     sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-9/individueel-keuzebudget",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 16,5%.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
     facts: [
       { text: "Je IKB is 16,5% van je salaris, met een minimum van € 452 per maand. Je kiest zelf in welke maand je het laat uitbetalen; kies je niets, dan krijg je het in december. Daarnaast krijg je elk jaar 64 IKB-uren, waarvan je er maximaal 32 kunt laten uitbetalen.",
         sourceUrl: "https://www.caorijk.nl/cao-rijk/1.-algemeen/hoofdstuk-9/individueel-keuzebudget", checkedOn: "2026-12-07" },
@@ -91,7 +102,7 @@ export const CAOS: readonly Cao[] = [
     fullTimeHours: 36, holidayAllowancePct: 8, yearEndBonusPct: 9.05, pension: ABP,
     sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/individueel-keuzebudget",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 17,05%.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
     facts: [
       { text: "Je IKB bestaat uit drie delen: 8% van je salaris met toelagen en overwerk, 7,55% van je salaris en 1,5% van je salaris met een minimum van € 33,33. Je kiest elke maand zelf of je het laat uitbetalen; wat je niet besteedt, krijg je bij het salaris van december. Je kunt er ook tot 187 extra vakantie-uren per jaar mee kopen.",
         sourceUrl: "https://www.caogemeenten.nl/cao-gemeenten-2025-2027/individueel-keuzebudget", checkedOn: "2026-12-07" },
@@ -108,34 +119,34 @@ export const CAOS: readonly Cao[] = [
     fullTimeHours: 36, holidayAllowancePct: 8, yearEndBonusPct: 9.86, pension: ABP,
     sourceUrl: "https://wetten.overheid.nl/BWBR0006517/",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 17,86%. Het netto IKB-bedrag zit hier niet in.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "primair-onderwijs", name: "Cao Primair onderwijs", sector: "Onderwijs", period: "1 november 2025 – 28 februari 2027",
     fullTimeHours: 40, holidayAllowancePct: 8, yearEndBonusPct: 8.33, pension: ABP,
     sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf",
     note: "De oktobertoelage is een vast bedrag; vul die in bij bonus als je hem krijgt.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "voortgezet-onderwijs", name: "Cao Voortgezet onderwijs", sector: "Onderwijs", period: "1 november 2025 – 1 maart 2027",
     fullTimeHours: null, holidayAllowancePct: 8, yearEndBonusPct: 8.33, pension: ABP,
     sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf",
     note: "Een voltijdbaan is 1.659 uur per jaar. De oktobertoelage is een vast bedrag; vul die in bij bonus als je hem krijgt.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "mbo", name: "Cao MBO", sector: "Onderwijs", period: "1 oktober 2026 – 1 maart 2028",
     fullTimeHours: null, holidayAllowancePct: 8, yearEndBonusPct: 8.33, pension: ABP,
     sourceUrl: "https://www.mboraad.nl/sites/default/files/2025-10/CAO%20MBO%202025-2026%20-%20def%202.pdf",
     note: "Een voltijdbaan is 1.659 uur per jaar. De nieuwe cao laat vakantiegeld en eindejaarsuitkering ongewijzigd.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "universiteiten", name: "Cao Nederlandse Universiteiten", sector: "Onderwijs", period: "1 juli 2026 – 30 juni 2027",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 8.3, pension: ABP,
     sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/UNL-20879-10-CAO%20Nederlandse%20Universiteiten%20NL%202025-2026_0.pdf",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   // Zorg en welzijn (PFZW)
   {
@@ -144,7 +155,7 @@ export const CAOS: readonly Cao[] = [
     // Search Console, 15 Nov – 14 Dec 2026: "cao ziekenhuizen 13e maand" and variants at position 9 to 14.
     focus: "yearEnd",
     sourceUrl: "https://www.fnv.nl/getmedia/f920eb0e-c6c2-4fe0-a943-ad54741630f9/1158-ziekenhuizen-cao-01-02-2025-tm-31-01-2027-v20102025.pdf?ext=.pdf",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "vvt", name: "Cao VVT (verpleeg- en verzorgingshuizen, thuiszorg)", sector: "Zorg", period: "1 september 2026 – 15 september 2028",
@@ -165,7 +176,7 @@ export const CAOS: readonly Cao[] = [
     fullTimeHours: 36, holidayAllowancePct: 8.33, yearEndBonusPct: 8.33, pension: pfzw(50),
     sourceUrl: "https://www.fnv.nl/getmedia/eaac7ec4-fdb8-425e-9f6f-da415ba034d7/1089-geestelijke-gezondheidszorg-ggz-cao-01-01-2025-tm-31-07-2026-v11062026.pdf?ext=.pdf",
     note: "De cao is verlopen, maar de afspraken blijven gelden tot er een nieuwe is.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "sociaal-werk", name: "Cao Sociaal Werk", sector: "Welzijn", period: "1 augustus 2025 – 31 mei 2027",
@@ -194,10 +205,10 @@ export const CAOS: readonly Cao[] = [
   {
     id: "retail-non-food", name: "Cao Retail Non-Food", sector: "Retail", period: "1 januari 2026 – 31 december 2027",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "Pensioenfonds Detailhandel", totalRatePct: 24.75, employeeSharePct: 25, franchise: 18_680, includesHoliday: true, maxSalary: 79_409, sourceUrl: "https://pensioenfondsdetailhandel.nl/content/pdfs/Premieoverzicht-2026.pdf" },
+    pension: { fund: "Pensioenfonds Detailhandel", totalRatePct: 24.75, employeeSharePct: 25, franchise: 19_367, includesHoliday: true, maxSalary: 82_543, sourceUrl: "https://pensioenfondsdetailhandel.nl/content/Publicaties/Rekenvoorbeelden/Premieoverzicht-2027.pdf" },
     sourceUrl: "https://www.fnv.nl/getmedia/d5d6fe1c-9382-4a9f-9d77-709752ec5dd8/547-retail-non-food-cao-01-01-2026-tm-31-12-2027-v04022026.pdf?ext=.pdf",
-    note: "In de woonbranche is voltijd 37 uur. Boven € 79.409 kan een aanvullende pensioenregeling gelden.",
-    checkedOn: CHECKED,
+    note: "In de woonbranche is voltijd 37 uur. Boven € 82.543 kan een aanvullende pensioenregeling gelden.",
+    checkedOn: CHECKED_2027,
   },
   {
     id: "horeca", name: "Cao Horeca", sector: "Horeca", period: "1 januari – 31 december 2026",
@@ -227,18 +238,18 @@ export const CAOS: readonly Cao[] = [
   {
     id: "metaal-en-techniek", name: "Cao Metaal en Techniek", sector: "Techniek", period: "1 februari 2026 – 31 januari 2028",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "PMT", totalRatePct: 27.98, employeeSharePct: 36.74, franchise: 19_172, includesHoliday: true, maxSalary: 99_321, sourceUrl: "https://www.pmt.nl/media/to5b5hdk/pmt402_laag2_2026.pdf" },
+    pension: { fund: "PMT", totalRatePct: 27.98, employeeSharePct: 36.74, franchise: 19_892, includesHoliday: true, maxSalary: 102_241, sourceUrl: "https://www.pmt.nl/werkgever/pensioenadministratie/premie-berekenen/" },
     sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "metalektro", name: "Cao Metalektro", sector: "Techniek", period: "1 januari – 31 december 2026",
     fullTimeHours: 40, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "PME", totalRatePct: 27.98, employeeSharePct: 38.92, franchise: 19_172, includesHoliday: true, maxSalary: 100_731, sourceUrl: "https://www.pmepensioen.nl/rekencijfers" },
+    pension: { fund: "PME", totalRatePct: 27.98, employeeSharePct: 38.92, franchise: 19_892, includesHoliday: true, maxSalary: 103_712, sourceUrl: "https://www.pmepensioen.nl/rekencijfers" },
     sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_2027,
   },
   {
     id: "bouw-en-infra", name: "Cao Bouw & Infra", sector: "Bouw", period: "1 januari 2025 – 31 maart 2027",

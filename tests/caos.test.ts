@@ -76,13 +76,13 @@ describe("applying a cao", () => {
     assert.equal(caoFilledText(findCao("rijk")!), "Vakantiegeld, 13e maand en pensioen");
   });
 
-  test("Cao Rijk at € 4.000: employee pays 30% of 27.1% over salary plus holiday allowance minus the franchise", () => {
+  test("Cao Rijk at € 4.000: employee pays 30% of 26.5% (ABP 2027) over salary plus holiday allowance minus the franchise", () => {
     const state = createDefaultState();
     state.jobs.current.salary = { ...state.jobs.current.salary, grossMonthly: 4000, ...caoSalaryPatch(findCao("rijk")!) };
     const pension = calculatePensionBreakdown(toCalculatorInputs(state, "current"));
-    const expected = (4000 * 12 * 1.08 - 19_200) * 0.271 * 0.3 / 12;
+    const expected = (4000 * 12 * 1.08 - 19_900) * 0.265 * 0.3 / 12;
     assert.ok(Math.abs(pension.employeeMonthly - expected) < 0.01, `${pension.employeeMonthly} vs ${expected}`);
-    assert.ok(Math.abs(expected - 221.14) < 0.01);
+    assert.ok(Math.abs(expected - 211.60) < 0.01);
   });
 
   test("the fund's salary cap limits the pension base (Horeca: € 52.294)", () => {
@@ -118,8 +118,20 @@ describe("applying a cao", () => {
     assert.equal(caoSalaryPatch(findCao("rijk")!).pensionMaxSalary, 0);
   });
 
+  test("2027 pension figures from the funds' own pages", () => {
+    const pension = (id: string) => findCao(id)!.pension!;
+    for (const id of ["rijk", "gemeenten", "politie", "primair-onderwijs", "voortgezet-onderwijs", "mbo", "universiteiten"]) {
+      assert.deepEqual([pension(id).totalRatePct, pension(id).employeeSharePct, pension(id).franchise], [26.5, 30, 19_900], id);
+    }
+    for (const id of ["ziekenhuizen", "ggz"]) assert.deepEqual([pension(id).totalRatePct, pension(id).franchise], [25.9, 17_932], id);
+    assert.deepEqual([pension("metaal-en-techniek").franchise, pension("metaal-en-techniek").maxSalary], [19_892, 102_241]);
+    assert.deepEqual([pension("metalektro").franchise, pension("metalektro").maxSalary], [19_892, 103_712]);
+    assert.deepEqual([pension("retail-non-food").franchise, pension("retail-non-food").maxSalary], [19_367, 82_543]);
+  });
+
   test("findCao and the checked-on date", () => {
     assert.equal(findCao(""), undefined);
-    assert.equal(checkedOnText(CAOS[0]), "16 november 2026");
+    assert.equal(checkedOnText(CAOS[0]), "22 december 2026");
+    assert.equal(checkedOnText(findCao("horeca")!), "16 november 2026");
   });
 });
