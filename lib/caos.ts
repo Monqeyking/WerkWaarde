@@ -55,7 +55,7 @@ export type CaoFact = { text: string; sourceUrl: string; checkedOn: string };
 
 const CHECKED = "2026-11-16";
 /** Date the 2027 pension figures were read at the funds' own premium pages. */
-const CHECKED_2027 = "2026-12-19";
+const CHECKED_2027 = "2026-12-22";
 const MAX_SHARE_NOTE = "Het werknemersdeel van de pensioenpremie is het maximum dat je werkgever mag inhouden.";
 
 /**
@@ -69,7 +69,11 @@ const ABP: CaoPension = {
   sourceUrl: "https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel_2027.pdf",
 };
 
-/** PFZW 2027: 25.9% over (pensionable salary − € 17.932); the split differs per cao. */
+/**
+ * PFZW 2027: 25.9% over (pensionable salary − € 17.932); the split differs per cao. Total and
+ * franchise come from PFZW itself; a cao-specific sourceUrl documents the split. The sectors had
+ * not published their 2027 split yet on 22 December 2026, so those entries keep the 2026 one.
+ */
 const pfzw = (employeeSharePct: number, sourceUrl = "https://www.pfzw.nl/werkgevers/premie-en-factuur/premiepercentages-en-franchises.html"): CaoPension => ({
   fund: "PFZW", totalRatePct: 25.9, employeeSharePct, franchise: 17_932, includesHoliday: true, sourceUrl,
 });
@@ -201,10 +205,10 @@ export const CAOS: readonly Cao[] = [
   {
     id: "retail-non-food", name: "Cao Retail Non-Food", sector: "Retail", period: "1 januari 2026 – 31 december 2027",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "Pensioenfonds Detailhandel", totalRatePct: 24.75, employeeSharePct: 25, franchise: 18_680, includesHoliday: true, maxSalary: 79_409, sourceUrl: "https://pensioenfondsdetailhandel.nl/content/pdfs/Premieoverzicht-2026.pdf" },
+    pension: { fund: "Pensioenfonds Detailhandel", totalRatePct: 24.75, employeeSharePct: 25, franchise: 19_367, includesHoliday: true, maxSalary: 82_543, sourceUrl: "https://pensioenfondsdetailhandel.nl/content/Publicaties/Rekenvoorbeelden/Premieoverzicht-2027.pdf" },
     sourceUrl: "https://www.fnv.nl/getmedia/d5d6fe1c-9382-4a9f-9d77-709752ec5dd8/547-retail-non-food-cao-01-01-2026-tm-31-12-2027-v04022026.pdf?ext=.pdf",
-    note: "In de woonbranche is voltijd 37 uur. Boven € 79.409 kan een aanvullende pensioenregeling gelden.",
-    checkedOn: CHECKED,
+    note: "In de woonbranche is voltijd 37 uur. Boven € 82.543 kan een aanvullende pensioenregeling gelden.",
+    checkedOn: CHECKED_2027,
   },
   {
     id: "horeca", name: "Cao Horeca", sector: "Horeca", period: "1 januari – 31 december 2026",

@@ -126,11 +126,12 @@ describe("applying a cao", () => {
     for (const id of ["ziekenhuizen", "ggz"]) assert.deepEqual([pension(id).totalRatePct, pension(id).franchise], [25.9, 17_932], id);
     assert.deepEqual([pension("metaal-en-techniek").franchise, pension("metaal-en-techniek").maxSalary], [19_892, 102_241]);
     assert.deepEqual([pension("metalektro").franchise, pension("metalektro").maxSalary], [19_892, 103_712]);
+    assert.deepEqual([pension("retail-non-food").franchise, pension("retail-non-food").maxSalary], [19_367, 82_543]);
   });
 
   test("findCao and the checked-on date", () => {
     assert.equal(findCao(""), undefined);
-    assert.equal(checkedOnText(CAOS[0]), "19 december 2026");
+    assert.equal(checkedOnText(CAOS[0]), "22 december 2026");
     assert.equal(checkedOnText(findCao("horeca")!), "16 november 2026");
   });
 });
