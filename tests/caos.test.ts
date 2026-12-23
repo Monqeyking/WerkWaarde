@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { calculatePensionBreakdown } from "../lib/calculator.ts";
-import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, factsCheckedText, findCao } from "../lib/caos.ts";
+import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, factsCheckedText, findCao, oldPensionFiguresText } from "../lib/caos.ts";
+import { DEFAULT_TAX_YEAR } from "../lib/tax-years.ts";
 import { createDefaultState, sanitizeState, toCalculatorInputs } from "../lib/job-model.ts";
 
 describe("cao data", () => {
@@ -76,13 +77,13 @@ describe("applying a cao", () => {
     assert.equal(caoFilledText(findCao("rijk")!), "Vakantiegeld, 13e maand en pensioen");
   });
 
-  test("Cao Rijk at € 4.000: employee pays 30% of 27.1% over salary plus holiday allowance minus the franchise", () => {
+  test("Cao Rijk at € 4.000: employee pays 30% of 26.5% (ABP 2027) over salary plus holiday allowance minus the franchise", () => {
     const state = createDefaultState();
     state.jobs.current.salary = { ...state.jobs.current.salary, grossMonthly: 4000, ...caoSalaryPatch(findCao("rijk")!) };
     const pension = calculatePensionBreakdown(toCalculatorInputs(state, "current"));
-    const expected = (4000 * 12 * 1.08 - 19_200) * 0.271 * 0.3 / 12;
+    const expected = (4000 * 12 * 1.08 - 19_900) * 0.265 * 0.3 / 12;
     assert.ok(Math.abs(pension.employeeMonthly - expected) < 0.01, `${pension.employeeMonthly} vs ${expected}`);
-    assert.ok(Math.abs(expected - 221.14) < 0.01);
+    assert.ok(Math.abs(expected - 211.60) < 0.01);
   });
 
   test("the fund's salary cap limits the pension base (Horeca: € 52.294)", () => {
@@ -118,8 +119,32 @@ describe("applying a cao", () => {
     assert.equal(caoSalaryPatch(findCao("rijk")!).pensionMaxSalary, 0);
   });
 
+  test("2027 pension figures from the funds' own pages", () => {
+    const pension = (id: string) => findCao(id)!.pension!;
+    for (const id of ["rijk", "gemeenten", "politie", "primair-onderwijs", "voortgezet-onderwijs", "mbo", "universiteiten"]) {
+      assert.deepEqual([pension(id).totalRatePct, pension(id).employeeSharePct, pension(id).franchise], [26.5, 30, 19_900], id);
+    }
+    for (const id of ["ziekenhuizen", "ggz"]) assert.deepEqual([pension(id).totalRatePct, pension(id).franchise], [25.9, 17_932], id);
+    assert.deepEqual([pension("metaal-en-techniek").franchise, pension("metaal-en-techniek").maxSalary], [19_892, 102_241]);
+    assert.deepEqual([pension("metalektro").franchise, pension("metalektro").maxSalary], [19_892, 103_712]);
+    assert.deepEqual([pension("retail-non-food").franchise, pension("retail-non-food").maxSalary], [19_367, 82_543]);
+    assert.deepEqual([pension("beroepsgoederenvervoer").franchise, pension("beroepsgoederenvervoer").maxSalary], [19_832, 82_543]);
+    assert.equal(pension("uitzendkrachten-abu").franchise, 17_934);
+  });
+
+  test("funds without figures for the current year say so", () => {
+    const old = CAOS.filter((cao) => cao.pension?.figuresYear);
+    assert.deepEqual(old.map((cao) => cao.id).sort(), ["bouw-en-infra", "horeca", "schoonmaak", "supermarkten"]);
+    for (const cao of old) {
+      assert.ok(cao.pension!.figuresYear! < DEFAULT_TAX_YEAR, `${cao.id}: remove figuresYear once the figures are current`);
+      assert.match(oldPensionFiguresText(cao), /nog niet gepubliceerd/);
+    }
+    assert.equal(oldPensionFiguresText(findCao("ziekenhuizen")!), "");
+  });
+
   test("findCao and the checked-on date", () => {
     assert.equal(findCao(""), undefined);
-    assert.equal(checkedOnText(CAOS[0]), "16 november 2026");
+    assert.equal(checkedOnText(CAOS[0]), "23 december 2026");
+    assert.equal(checkedOnText(findCao("ziekenhuizen")!), "22 december 2026");
   });
 });

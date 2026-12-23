@@ -8,17 +8,17 @@ import { DEFAULT_TAX_YEAR, TAX_YEARS, creditAt, electricBijtellingText, kmLimitT
 const near = (actual: number, expected: number, tolerance = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `expected ${expected}, got ${actual}`);
 
-test("default year is 2026 and only published years are selectable", () => {
-  assert.equal(DEFAULT_TAX_YEAR, 2026);
+test("default year is 2027 and only published years are selectable", () => {
+  assert.equal(DEFAULT_TAX_YEAR, 2027);
   assert.deepEqual(selectableTaxYears(), TAX_YEARS.filter((params) => params.published).map((params) => params.year));
   assert.ok(selectableTaxYears().includes(2026));
   assert.equal(taxYear(1999).year, DEFAULT_TAX_YEAR, "unknown years fall back to the default");
 });
 
-test("incomeTax without a year equals 2026", () => {
+test("incomeTax without a year uses the default year", () => {
   for (const income of [0, 15_000, 38_883, 50_000, 100_000]) {
-    assert.equal(incomeTax(income), incomeTax(income, 35, 2026));
-    assert.equal(incomeTax(income, 70), incomeTax(income, 70, 2026));
+    assert.equal(incomeTax(income), incomeTax(income, 35, DEFAULT_TAX_YEAR));
+    assert.equal(incomeTax(income, 70), incomeTax(income, 70, DEFAULT_TAX_YEAR));
   }
 });
 
@@ -64,7 +64,7 @@ test("electric bijtelling uses the year's rate", () => {
 });
 
 test("the model's tax year drives the total", () => {
-  const state2026 = createDefaultState();
+  const state2026 = updatePersonal(createDefaultState(), { taxYear: 2026 });
   const state2027 = updatePersonal(state2026, { taxYear: 2027 });
   const tax2026 = calculateJobTotal(state2026, "current").income.taxMonthly;
   const tax2027 = calculateJobTotal(state2027, "current").income.taxMonthly;

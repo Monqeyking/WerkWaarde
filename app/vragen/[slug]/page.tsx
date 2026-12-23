@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="sub-hero legal-hero">
         <Link className="legal-back" href="/vragen">← Alle vragen</Link>
         <h1>{article.title}</h1>
-        <p className="article-meta">Door <Link href="/over#makers">{SITE_NAME}</Link> · Bijgewerkt op <time dateTime={article.updated}>{dateFormat.format(new Date(article.updated))}</time> · indicatie op basis van de regels van 2026</p>
+        <p className="article-meta">Door <Link href="/over#makers">{SITE_NAME}</Link> · Bijgewerkt op <time dateTime={article.updated}>{dateFormat.format(new Date(article.updated))}</time> · indicatie op basis van de regels van 2027</p>
       </div>
       <article className="article-card">
         <p className="article-intro"><RichText text={article.intro} /></p>

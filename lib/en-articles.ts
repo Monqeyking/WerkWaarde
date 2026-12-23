@@ -27,16 +27,15 @@ const employmentZeroAt = employmentPeak.from + employmentPeak.base / -employment
 const generalZeroAt = tax.generalCredit.phaseOutFrom + tax.generalCredit.max / tax.generalCredit.phaseOutRate;
 const example = enAmountFigures(EN_AMOUNT_PAGES.find((page) => page.slug === "60000-gross-per-year")!);
 const exampleHigh = enAmountFigures(EN_AMOUNT_PAGES.find((page) => page.slug === "100000-gross-per-year")!);
-const nextRate = taxYear(year + 1).expatRuling.rate;
 
 export const EN_ARTICLES: Article[] = [
   {
     slug: "30-percent-ruling-explained",
     title: "The Dutch 30% ruling explained: who qualifies and what it's worth",
     seoTitle: "The Dutch 30% ruling explained",
-    description: `How the Dutch 30% ruling works in ${year}: who qualifies, the salary norm of ${euroEn(ruling.salaryNorm)}, the ${euroEn(ruling.rate * ruling.wntNorm)} cap, the 5-year limit and the drop to ${pct(nextRate)} in ${year + 1}.`,
-    updated: "2026-11-20",
-    intro: `The 30% ruling (expatregeling) lets your employer pay up to ${pct(ruling.rate)} of your salary tax-free if you were recruited from abroad and earn above a salary norm. It lasts at most five years. From ${year + 1} the percentage drops to ${pct(nextRate)}. Use the [30% ruling calculator](/en/30-percent-ruling) to see what it means for your net pay.`,
+    description: `How the Dutch 30% ruling works in ${year}: who qualifies, the salary norm of ${euroEn(ruling.salaryNorm)}, the ${euroEn(ruling.rate * ruling.wntNorm)} cap, the 5-year limit and the drop from 30% to 27%.`,
+    updated: "2027-01-01",
+    intro: `The 30% ruling (expatregeling) lets your employer pay up to ${pct(ruling.rate)} of your salary tax-free if you were recruited from abroad and earn above a salary norm. It lasts at most five years. Since 1 January 2027 the maximum is 27% instead of 30%. Use the [30% ruling calculator](/en/30-percent-ruling) to see what it means for your net pay.`,
     sections: [
       {
         heading: "What the ruling does",
@@ -61,10 +60,10 @@ export const EN_ARTICLES: Article[] = [
         ],
       },
       {
-        heading: "How long it lasts, and what changes in " + (year + 1),
+        heading: "How long it lasts, and what changed in 2027",
         paragraphs: [
           "The ruling applies for a maximum of 5 years. Earlier periods in which you lived or worked in the Netherlands in the 25 years before you arrived are deducted from that, apart from short stays.",
-          `From 1 January ${year + 1} the tax-free percentage drops from ${pct(ruling.rate)} to ${pct(nextRate)}. Since 1 January 2025 the ruling no longer comes with the option of partial non-resident tax status for savings and investments; only people who already had the ruling at the end of 2023 can keep that status until the end of 2026.`,
+          `On 1 January 2027 the maximum tax-free percentage went from 30% to 27%. If you already had the ruling before 2024, you keep 30%; the calculator does not cover that case. Since 1 January 2025 the ruling no longer comes with the option of partial non-resident tax status for savings and investments; only people who already had the ruling at the end of 2023 could keep that status, until the end of 2026.`,
           "International school fees for your children can be reimbursed tax-free on top of the ruling, if the school follows a foreign curriculum and mainly serves children of employees from abroad.",
         ],
       },

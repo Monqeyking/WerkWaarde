@@ -6,7 +6,7 @@ import EmbedCta from "../../components/EmbedCta";
 import JsonLd from "../../components/JsonLd";
 import { SiteFooter, SiteNav } from "../../components/SiteChrome";
 import { Highlight, SpokeTable, type TableRow } from "../../components/Spoke";
-import { CAOS, checkedOnText, factsCheckedText, type Cao } from "../../../lib/caos";
+import { CAOS, checkedOnText, factsCheckedText, oldPensionFiguresText, type Cao } from "../../../lib/caos";
 import {
   caoDescription, caoFigures, caoHours, caoInText, caoPath, caoPrefillPath, caoSummary, caoTitle, employeeRatePct,
   getCao, pct, sectorSiblings, yearEndText, type CaoFigures,
@@ -161,7 +161,7 @@ export default async function CaoPage({ params }: Props) {
 
       <div className="disclaimer"><span className="disclaimer-icon">!</span><div><strong>Uitgangspunten en bronnen</strong><p>
         Belastingtarieven en heffingskortingen van {year}, een voltijdbaan van {caoHours(cao)} uur, zonder bonus, leaseauto of andere inhoudingen.
-        {cao.note && <> {cao.note}</>} Je werkgever rekent met maandtabellen, dus je loonstrook kan iets afwijken. Dit is een indicatie, geen financieel advies.
+        {cao.note && <> {cao.note}</>}{oldPensionFiguresText(cao) && <> {oldPensionFiguresText(cao)}</>} Je werkgever rekent met maandtabellen, dus je loonstrook kan iets afwijken. Dit is een indicatie, geen financieel advies.
         {" "}Gecontroleerd op {checkedOnText(cao)} met de <a href={cao.sourceUrl} target="_blank" rel="noreferrer">cao-tekst</a>
         {cao.pension && <> en de premiegegevens van <a href={cao.pension.sourceUrl} target="_blank" rel="noreferrer">{cao.pension.fund}</a></>}.
       </p></div></div>

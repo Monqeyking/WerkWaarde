@@ -43,10 +43,10 @@ test("net pay keeps the whole wage and pays tax only on the taxable rest", () =>
   const state = updateJobSection(createDefaultState(), "current", "salary", { grossMonthly: 6_000, expatRuling: "standard" });
   const total = calculateJobTotal(state, "current");
   const wage = 6_000 * 12 * 1.08;
-  near(total.income.expatAllowanceMonthly * 12, wage * 0.3);
-  near(total.income.netPayMonthly * 12, wage - incomeTax(wage * 0.7, 35, 2026), 1);
+  near(total.income.expatAllowanceMonthly * 12, wage * 0.27);
+  near(total.income.netPayMonthly * 12, wage - incomeTax(wage * 0.73, 35, 2027), 1);
   // Toeslagen and other income tests use the taxable part only.
-  near(total.taxableAnnual, wage * 0.7, 1);
+  near(total.taxableAnnual, wage * 0.73, 1);
 });
 
 test("without the regeling nothing changes, and all calculators agree with it", () => {
