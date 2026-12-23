@@ -11,13 +11,13 @@ import BrutoNettoCalculator from "./BrutoNettoCalculator";
 
 export const metadata: Metadata = pageMetadata({
   path: "/bruto-netto",
-  title: "Bruto netto berekenen 2026: wat houd je over?",
+  title: "Bruto netto berekenen 2027: wat houd je over?",
   description: "Bereken je nettoloon per maand en per jaar met pensioen, vakantiegeld en bonus. Bekijk ook hoeveel bruto je nodig hebt voor € 3.000 netto per maand.",
 });
 
 const how = [
   ["Pensioen eerst", "Je eigen pensioeninleg gaat van je bruto salaris af voordat er belasting wordt berekend. Over dat deel betaal je dus geen loonheffing."],
-  ["Belasting per jaar", "Over je jaarinkomen rekenen we de schijven van box 1 voor 2026. Daarna gaan de algemene heffingskorting en de arbeidskorting eraf. Die worden lager naarmate je meer verdient."],
+  ["Belasting per jaar", "Over je jaarinkomen rekenen we de schijven van box 1 voor 2027. Daarna gaan de algemene heffingskorting en de arbeidskorting eraf. Die worden lager naarmate je meer verdient."],
   ["Extra's apart", "Vakantiegeld, een 13e maand en een bonus komen bovenop je salaris. Daarover betaal je je hoogste tarief, inclusief de afbouw van de heffingskortingen."],
   ["Netto per uur", "Je netto maandloon gedeeld door je contracturen. In het totaaloverzicht rekenen we ook je reistijd mee."],
 ] as const;
@@ -28,7 +28,7 @@ const faqs = [
   ["Wat is het marginale tarief?", "Het deel van een extra euro dat naar de belasting gaat. Het is vaak hoger dan het schijftarief, omdat de heffingskortingen afnemen als je meer verdient."],
   ["Ik krijg ORT of ploegentoeslag. Hoe reken ik dat mee?", "Tel het gemiddelde dat je per maand krijgt op bij je bruto maandsalaris. Over een toeslag voor onregelmatige diensten betaal je gewoon loonheffing. In de zorg bouw je er bij PFZW ook pensioen over op. Wisselt het sterk per maand? Neem het gemiddelde van de laatste drie tot zes loonstroken."],
   ["Kan ik dit gebruiken als zzp'er of met een tweede baan?", "Nettoplaatje rekent voor werknemers in loondienst. Als zzp'er betaal je inkomstenbelasting via je aangifte, met andere aftrekposten. Bij een tweede baan past de tweede werkgever meestal geen loonheffingskorting toe: daar houd je per maand dus minder netto over dan deze calculator laat zien. Over het hele jaar telt de belasting over al je loon samen."],
-  ["Hoe werkt de 30%-regeling (expatregeling)?", "Werknemers die uit het buitenland zijn aangenomen, kunnen van de Belastingdienst de expatregeling krijgen. Je werkgever mag dan in 2026 tot 30% van je loon onbelast uitbetalen; vanaf 2027 wordt dat 27%, met een salarisnorm van € 53.887 (€ 40.961 onder de 30 met een master). Je belaste loon moet wel boven de salarisnorm blijven (€ 48.013 in 2026, € 36.497 als je jonger bent dan 30 en een master hebt), en de vrije vergoeding is maximaal € 78.600 per jaar. Kies de regeling in de calculator, dan zie je wat je netto overhoudt."],
+  ["Hoe werkt de 30%-regeling (expatregeling)?", "Werknemers die uit het buitenland zijn aangenomen, kunnen van de Belastingdienst de expatregeling krijgen. Je werkgever mag dan in 2027 tot 27% van je loon onbelast uitbetalen. Had je de regeling al vóór 2024, dan houd je 30%; daar rekent de calculator niet mee. Je belaste loon moet wel boven de salarisnorm blijven (€ 53.887 in 2027, € 40.961 als je jonger bent dan 30 en een master hebt), en de vrije vergoeding is maximaal € 73.710 per jaar. Kies de regeling in de calculator, dan zie je wat je netto overhoudt."],
   ["Telt een leaseauto mee in deze berekening?", "Nee, hier zie je alleen je salaris. Bereken de kosten van een leaseauto met de bijtellingscalculator, of zet alles samen in het totaaloverzicht."],
 ] as const;
 
