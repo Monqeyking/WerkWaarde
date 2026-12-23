@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { calculatePensionBreakdown } from "../lib/calculator.ts";
-import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, factsCheckedText, findCao } from "../lib/caos.ts";
+import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, factsCheckedText, findCao, oldPensionFiguresText } from "../lib/caos.ts";
+import { DEFAULT_TAX_YEAR } from "../lib/tax-years.ts";
 import { createDefaultState, sanitizeState, toCalculatorInputs } from "../lib/job-model.ts";
 
 describe("cao data", () => {
@@ -127,11 +128,23 @@ describe("applying a cao", () => {
     assert.deepEqual([pension("metaal-en-techniek").franchise, pension("metaal-en-techniek").maxSalary], [19_892, 102_241]);
     assert.deepEqual([pension("metalektro").franchise, pension("metalektro").maxSalary], [19_892, 103_712]);
     assert.deepEqual([pension("retail-non-food").franchise, pension("retail-non-food").maxSalary], [19_367, 82_543]);
+    assert.deepEqual([pension("beroepsgoederenvervoer").franchise, pension("beroepsgoederenvervoer").maxSalary], [19_832, 82_543]);
+    assert.equal(pension("uitzendkrachten-abu").franchise, 17_934);
+  });
+
+  test("funds without figures for the current year say so", () => {
+    const old = CAOS.filter((cao) => cao.pension?.figuresYear);
+    assert.deepEqual(old.map((cao) => cao.id).sort(), ["bouw-en-infra", "horeca", "schoonmaak", "supermarkten"]);
+    for (const cao of old) {
+      assert.ok(cao.pension!.figuresYear! < DEFAULT_TAX_YEAR, `${cao.id}: remove figuresYear once the figures are current`);
+      assert.match(oldPensionFiguresText(cao), /nog niet gepubliceerd/);
+    }
+    assert.equal(oldPensionFiguresText(findCao("ziekenhuizen")!), "");
   });
 
   test("findCao and the checked-on date", () => {
     assert.equal(findCao(""), undefined);
-    assert.equal(checkedOnText(CAOS[0]), "22 december 2026");
-    assert.equal(checkedOnText(findCao("horeca")!), "16 november 2026");
+    assert.equal(checkedOnText(CAOS[0]), "23 december 2026");
+    assert.equal(checkedOnText(findCao("ziekenhuizen")!), "22 december 2026");
   });
 });

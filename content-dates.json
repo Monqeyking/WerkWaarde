@@ -76,68 +76,68 @@
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao": {
-    "hash": "ba4cc58943650cb8",
-    "changed": "2026-12-22"
+    "hash": "1b3d045f1e3673ba",
+    "changed": "2026-11-16"
   },
   "https://nettoplaatje.nl/cao/rijk": {
-    "hash": "11ea7017c5406505",
-    "changed": "2026-12-22"
+    "hash": "913af1ecb738f99f",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/gemeenten": {
-    "hash": "3d79e1702e6b5522",
-    "changed": "2026-12-22"
+    "hash": "a54b4e3bbfe9f650",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/politie": {
-    "hash": "e336c53ffa4bbabd",
-    "changed": "2026-12-22"
+    "hash": "d8c31c08fc60b3e7",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/primair-onderwijs": {
-    "hash": "d6bff0274da53d55",
-    "changed": "2026-12-22"
+    "hash": "9c8f73d91ef2bed6",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/voortgezet-onderwijs": {
-    "hash": "8074bb5b2901809c",
-    "changed": "2026-12-22"
+    "hash": "6e3e181e6f27697f",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/mbo": {
-    "hash": "0bf3bac473713b5e",
-    "changed": "2026-12-22"
+    "hash": "cca491c11c38781a",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/universiteiten": {
-    "hash": "51db46eee2fdbb82",
-    "changed": "2026-12-22"
+    "hash": "87e2b7592d89087a",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/ziekenhuizen": {
-    "hash": "83115ef35e1b985f",
-    "changed": "2026-12-22"
+    "hash": "8921aaacb4fe440f",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/vvt": {
-    "hash": "4af9c9e324f0dd7d",
-    "changed": "2026-12-22"
+    "hash": "d58d9b31c1dfd3ca",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/gehandicaptenzorg": {
-    "hash": "c397cd795b3ab7bd",
-    "changed": "2026-12-22"
+    "hash": "51da5315d16f2674",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/ggz": {
-    "hash": "2c8831878240c655",
-    "changed": "2026-12-22"
+    "hash": "779c134545b854c7",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/sociaal-werk": {
-    "hash": "7452adf63b464289",
-    "changed": "2026-12-22"
+    "hash": "0e004e2bceb86bba",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/kinderopvang": {
-    "hash": "fc145e201dda068b",
-    "changed": "2026-12-22"
+    "hash": "2405bb0f02db6319",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/supermarkten": {
-    "hash": "1313bd696a6b4d1f",
-    "changed": "2026-12-22"
+    "hash": "20c9dc5b4fd62080",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/retail-non-food": {
-    "hash": "0a7fecfc0e1ecab9",
-    "changed": "2026-12-22"
+    "hash": "dd23a5c90cf511bc",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/horeca": {
     "hash": "0e40c31604b9a430",
@@ -152,12 +152,12 @@
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/metaal-en-techniek": {
-    "hash": "b1923b73c8fab8f2",
-    "changed": "2026-12-22"
+    "hash": "926d7405ffce8896",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/metalektro": {
-    "hash": "c6555a08e9d7b815",
-    "changed": "2026-12-22"
+    "hash": "3e222c3acda5a6b2",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/cao/bouw-en-infra": {
     "hash": "4ee2d72b640632f4",
@@ -168,8 +168,8 @@
     "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/vragen": {
-    "hash": "cc5431cd72dde9cc",
-    "changed": "2026-12-22"
+    "hash": "a48326aab11d2285",
+    "changed": "2026-12-10"
   },
   "https://nettoplaatje.nl/vragen/banen-eerlijk-vergelijken": {
     "hash": "c58e21e95c36d7a0",
@@ -220,16 +220,16 @@
     "changed": "2026-12-16"
   },
   "https://nettoplaatje.nl/vragen/pensioenpremie-per-cao": {
-    "hash": "58265fa2ef50a2fb",
-    "changed": "2026-12-22"
+    "hash": "81c90ad5e6443af3",
+    "changed": "2026-12-14"
   },
   "https://nettoplaatje.nl/insluiten": {
     "hash": "3eacc603e0f3a706",
     "changed": "2026-11-20"
   },
   "https://nettoplaatje.nl/over": {
-    "hash": "deaa48460fbd8c8d",
-    "changed": "2026-12-22"
+    "hash": "65ffa04b22f1306c",
+    "changed": "2026-12-19"
   },
   "https://nettoplaatje.nl/uitleg": {
     "hash": "7bcf1c38579704e3",
