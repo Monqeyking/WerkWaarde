@@ -82,6 +82,9 @@ const pfzw = (employeeSharePct: number, sourceUrl = "https://www.pfzw.nl/werkgev
   fund: "PFZW", totalRatePct: 25.9, employeeSharePct, franchise: 17_932, includesHoliday: true, sourceUrl,
 });
 
+/** Arbeidsvoorwaardenakkoord sector politie 2025–2027 (the scanned agreement on open.overheid.nl). */
+const POLITIE_AKKOORD = "https://open.overheid.nl/documenten/325e67f2-2b03-4564-9833-91a75cd33645/file";
+
 export const CAOS: readonly Cao[] = [
   // Overheid en onderwijs (ABP)
   {
@@ -124,6 +127,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.politie.nl/binaries/content/assets/politie/nieuws/2025/juli/51e25177-8c49-473d-aa83-f2335a5bbab6.pdf",
     note: "Vakantiegeld en 13e maand komen samen uit het Individueel Keuzebudget van 19,01%. In 2026 was dat 17,86%; er kwam 1,15% bij omdat tweede paasdag, Hemelvaartsdag en tweede pinksterdag geen vrije feestdagen meer zijn. Het netto IKB-bedrag zit hier niet in.",
     checkedOn: CHECKED_CAO_2027,
+    facts: [
+      { text: "Je salaris gaat in deze cao vijf keer omhoog: met 1% per 1 december 2025, 2% per 1 maart 2026, 2% per 1 september 2026, 2% per 1 januari 2027 en 1,5% per 1 juli 2027.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Per 1 december 2025 en per 1 september 2026 kreeg je een eenmalige uitkering van € 1.100 bruto bij een dienstverband van 36 uur, naar rato bij minder uren. Over die uitkering bouw je ook pensioen op.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Naast je IKB-bruto krijg je een IKB-netto van € 515,91 in 2026, € 538,61 in 2027 en € 542,62 in 2028. Je kunt het ook gebruiken om je studieschuld bij DUO af te lossen, en daarvoor jaarlijks € 300 netto declareren.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+      { text: "Vanaf 1 januari 2027 kun je met je IKB-bruto maximaal 108,8 vakantie-uren per jaar kopen bij een dienstverband van 36 uur, in plaats van 28,8 uur. Daarmee vervalt de jaarlijkse aanvraag om minder uren te werken.",
+        sourceUrl: POLITIE_AKKOORD, checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "primair-onderwijs", name: "Cao Primair onderwijs", sector: "Onderwijs", period: "1 november 2025 – 28 februari 2027",
@@ -131,6 +144,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf",
     note: "De oktobertoelage is een vast bedrag; vul die in bij bonus als je hem krijgt.",
     checkedOn: CHECKED_2027,
+    facts: [
+      { text: "Je salaris ging op 1 november 2025 met 4,6% omhoog en op 1 november 2026 met nog eens 1,2%. Beide verhogingen tellen mee voor je pensioenopbouw.",
+        sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf", checkedOn: "2026-12-17" },
+      { text: "Voor woon-werkverkeer krijg je € 0,18 netto per kilometer, ongeacht je vervoermiddel. De eerste 5 kilometer en alles boven 25 kilometer enkele reis worden niet vergoed. Je krijgt het in elf maandtermijnen; in augustus is er geen uitbetaling.",
+        sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf", checkedOn: "2026-12-17" },
+      { text: "Als leraar of onderwijsondersteuner heb je elk jaar recht op 123 PDI-uren voor professionalisering en duurzame inzetbaarheid. Daarnaast krijg je sinds 1 augustus 2026 een PDI-budget van € 555 per jaar, allebei naar rato van je werktijdfactor.",
+        sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf", checkedOn: "2026-12-17" },
+      { text: "Per kind heb je recht op 415 uur betaald ouderschapsverlof. In het eerste levensjaar van je kind krijg je 75% van je salaris door; neem je het later op, tot je kind 4 jaar is, dan is dat 55%.",
+        sourceUrl: "https://www.cnv.nl/documents/5312/Cao_PO_2025-2027.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "voortgezet-onderwijs", name: "Cao Voortgezet onderwijs", sector: "Onderwijs", period: "1 november 2025 – 1 maart 2027",
@@ -138,19 +161,49 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf",
     note: "Een voltijdbaan is 1.659 uur per jaar. De oktobertoelage is een vast bedrag; vul die in bij bonus als je hem krijgt.",
     checkedOn: CHECKED_2027,
+    facts: [
+      { text: "Je salaris ging op 1 november 2025 met 4,6% omhoog en op 1 november 2026 met nog eens 1,2%.",
+        sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf", checkedOn: "2026-12-17" },
+      { text: "Woon je 8 kilometer of meer (enkele reis) van je school, dan krijg je € 0,19 per kilometer reiskostenvergoeding. Sinds 1 januari 2026 krijg je die over de hele afstand tot en met 35 kilometer enkele reis.",
+        sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf", checkedOn: "2026-12-17" },
+      { text: "Je krijgt elk jaar een basisbudget van 90 klokuren, bijvoorbeeld voor minder lesuren of minder andere taken. Vanaf 57 jaar kun je 50 uur daarvan als verlof opnemen, aangevuld met maximaal 120 uur extra verlof. Voor die extra uren betaal je een eigen bijdrage van 40% (maximumschaal 1 tot en met 8) of 50% (maximumschaal 9 of hoger).",
+        sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf", checkedOn: "2026-12-17" },
+      { text: "Als leraar heb je per schooljaar recht op 83 klokuren voor professionalisering; als onderwijsondersteuner op 40 uur, plus 43 uur met een professionaliseringsplan. Daarnaast krijg je € 600 per schooljaar dat je zelf aan professionalisering besteedt.",
+        sourceUrl: "https://www.cnv.nl/documents/5393/Herzien_CAO-VO_2025-2027_WEB.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "mbo", name: "Cao MBO", sector: "Onderwijs", period: "1 oktober 2026 – 1 maart 2028",
     fullTimeHours: null, holidayAllowancePct: 8, yearEndBonusPct: 8.33, pension: ABP,
-    sourceUrl: "https://www.mboraad.nl/sites/default/files/2025-10/CAO%20MBO%202025-2026%20-%20def%202.pdf",
+    sourceUrl: "https://www.mboraad.nl/sites/default/files/2026-12/CAO%20MBO%202026-2028%202.0.pdf",
     note: "Een voltijdbaan is 1.659 uur per jaar. De nieuwe cao laat vakantiegeld en eindejaarsuitkering ongewijzigd.",
     checkedOn: CHECKED_2027,
+    facts: [
+      { text: "Je salaris ging met terugwerkende kracht op 1 juli 2026 met 4% omhoog. Op 1 januari 2027 komt daar nog eens 3% bij.",
+        sourceUrl: "https://www.mboraad.nl/sites/default/files/2026-12/CAO%20MBO%202026-2028%202.0.pdf", checkedOn: "2026-12-17" },
+      { text: "Was je op 1 juli 2026 in dienst, dan kreeg je een eenmalige uitkering van € 1.700 bruto, naar rato van je werktijdfactor.",
+        sourceUrl: "https://www.mboraad.nl/sites/default/files/2026-12/CAO%20MBO%202026-2028%202.0.pdf", checkedOn: "2026-12-17" },
+      { text: "Zit je 10 jaar of minder van je AOW-leeftijd, werk je minstens 5 jaar aaneengesloten in het mbo en heb je een werktijdfactor van minstens 0,4, dan krijg je in cursusjaar 2026/2027 170 uur seniorenverlof. Vanaf cursusjaar 2027/2028 wordt dat één tegoed van 1.700 uur. Je betaalt een eigen bijdrage van 30% (carrièrepatroon 1 tot en met 8) of 45% (carrièrepatroon 9 of hoger) over de opgenomen uren.",
+        sourceUrl: "https://www.mboraad.nl/sites/default/files/2026-12/CAO%20MBO%202026-2028%202.0.pdf", checkedOn: "2026-12-17" },
+      { text: "Reis je met het openbaar vervoer naar je werk, dan krijg je die kosten volledig vergoed (trein tweede klas). Anders krijg je € 0,19 per kilometer, over maximaal 40 kilometer enkele reis.",
+        sourceUrl: "https://www.mboraad.nl/sites/default/files/2026-12/CAO%20MBO%202026-2028%202.0.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "universiteiten", name: "Cao Nederlandse Universiteiten", sector: "Onderwijs", period: "1 juli 2026 – 30 juni 2027",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 8.3, pension: ABP,
-    sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/UNL-20879-10-CAO%20Nederlandse%20Universiteiten%20NL%202025-2026_0.pdf",
+    sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf",
     checkedOn: CHECKED_2027,
+    facts: [
+      { text: "Op 1 juli 2026 ging je salaris met 3,1% omhoog, en daarna werden alle bedragen in de salaristabel met € 50 verhoogd. Gemiddeld is dat 4,1% erbij. De verhoging is uiterlijk in oktober 2026 uitbetaald.",
+        sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf", checkedOn: "2026-12-17" },
+      { text: "Was je op 1 juli 2026 in dienst, dan kreeg je uiterlijk in oktober 2026 een eenmalige uitkering van € 1.534 bruto bij een voltijdbaan.",
+        sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf", checkedOn: "2026-12-17" },
+      { text: "Bij een volledige werkweek van 38 uur heb je 232 vakantie-uren per jaar: 152 wettelijke en 80 bovenwettelijke uren.",
+        sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf", checkedOn: "2026-12-17" },
+      { text: "Voor thuiswerken krijg je € 2 per thuiswerkdag, of € 4 per week als je universiteit uitgaat van 2 thuiswerkdagen per week. Daarbovenop krijg je € 25 per maand internetvergoeding.",
+        sourceUrl: "https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   // Zorg en welzijn (PFZW)
   {
@@ -189,6 +242,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184",
     note: "Vakantiegeld en eindejaarsuitkering komen samen uit het Individueel Keuzebudget van ruim 17%.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je salaris ging op 1 oktober 2025 met 3,5% omhoog en op 1 oktober 2026 met 2,1%. Een loonsverhoging in 2027 staat niet in deze cao, die loopt tot en met 31 mei 2027.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Werk je in het primaire proces in schaal 4 tot en met 9, dan krijg je een arbeidsmarkttoeslag van 1,13% bovenop je salaris. Die toeslag telt mee voor je vakantietoeslag, eindejaarsuitkering en pensioen.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Naast je IKB bouw je een loopbaanbedrag op van 1,5% van je salaris, voor je ontwikkeling. Vanaf 30 jaar krijg je bij een voltijdbaan ook vitaliteitsuren: 7,2 uur per jaar tot en met 39 jaar, oplopend tot 36 uur vanaf 50 jaar.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+      { text: "Heeft je werkgever een thuiswerkregeling, dan krijg je per volledige thuiswerkdag minimaal de fiscaal vrije thuiswerkvergoeding (€ 2,40 in 2025). Sinds 2026 vergoedt je werkgever op verzoek ook je vakbondscontributie voor FNV Zorg en Welzijn of CNV, netto.",
+        sourceUrl: "https://www.sociaalwerk-werkt.nl/media/2184", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "kinderopvang", name: "Cao Kinderopvang", sector: "Welzijn", period: "1 januari 2025 – 31 december 2026, nieuw akkoord wacht op stemming van de leden",
@@ -197,6 +260,18 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699",
     note: "In het akkoord voor 2027 en 2028 gaat de eindejaarsuitkering van 8% naar 8,33%. De leden van de bonden stemmen daar nog over, dus we rekenen met 8%.",
     checkedOn: CHECKED_CAO_2027,
+    facts: [
+      { text: "Je salaris ging op 1 juli 2025 met 2,5% omhoog en op 1 september 2026 met 1,5%. Sinds 1 januari 2026 is je uursalaris minimaal € 16, bij een voltijdbaan € 2.506 per maand.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Werk je doordeweeks tussen 19.00 en 07.00 uur, dan krijg je 20% werkurentoeslag. Op zaterdag is dat 30% overdag en 40% 's avonds en 's nachts, op zon- en feestdagen 45%. In schaal 11 en hoger krijg je deze toeslag niet.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Bij een voltijdbaan krijg je 66 uur bovenwettelijk verlof per jaar, samen met je wettelijke uren 210 uur. Leg je uren in je levensfasebudget, dan verdubbelt je werkgever elk jaar de eerste 16 uur.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/1699", checkedOn: "2026-12-17" },
+      { text: "Voor woon-werkverkeer krijg je sinds 1 juli 2026 € 0,25 per kilometer, ongeacht je vervoermiddel. Alle woon-werkkilometers worden vergoed.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/media/2196", checkedOn: "2026-12-17" },
+      { text: "Op 14 december 2026 is een onderhandelaarsresultaat bereikt voor de cao 2027–2028; de leden stemmen erover tot eind januari 2027. Daarin stijgen de salarissen per 1 maart 2027 met 2,0% en per 1 september 2027 met 1,6%, en gaat de eindejaarsuitkering per 1 januari 2027 van 8% naar 8,33%.",
+        sourceUrl: "https://www.kinderopvang-werkt.nl/nieuws/onderhandelaarsresultaat-bereikt-voor-cao-kinderopvang-2027-2028", checkedOn: "2026-12-17" },
+    ],
   },
   // Handel, horeca en diensten
   {
@@ -247,6 +322,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
     checkedOn: CHECKED_2027,
+    facts: [
+      { text: "Je salaris ging op 1 maart 2026 omhoog met 3% en stijgt op 1 maart 2027 met € 115 per maand (€ 105,77 bij betaling per vier weken). Was je op 1 november 2026 in dienst, dan kreeg je in november eenmalig € 132 bruto.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Bij een werkweek van gemiddeld 38 uur krijg je 200 vakantie-uren per jaar, meestal 25 dagen. Vanaf 55 jaar krijg je op 30 juni en op 31 december extra vakantie-uren: 8 uur op 55-jarige leeftijd, oplopend tot 50 uur vanaf 65 jaar. Ben je 55 tot en met 57, dan worden die extra uren vanaf 1 januari 2027 in loon uitbetaald, tenzij je uiterlijk 8 weken van tevoren laat weten dat je ze wilt houden.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "In ploegendienst krijg je een toeslag van 14% van je maandsalaris. Een overuur op een gewone werkdag levert per uur 0,78% van je maandsalaris op voor de eerste twee uur en daarna 0,89%. Op zondag en op feestdagen is dat 1,12%.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Ben je lid van een vakbond die de cao heeft afgesloten, dan vergoedt je werkgever je hele contributie over 2026 netto als je op 1 februari 2026 lid en in dienst was. Voor de contributie over 2027 geldt hetzelfde als je op 1 januari 2027 lid en in dienst bent.",
+        sourceUrl: "https://www.fnv.nl/getmedia/a448b42a-3973-4332-b70c-ef914eb250c7/529-metaal-en-techniek-metaalbewerkingsbedrijf-cao-01-02-2026-31-01-2028-v19032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "metalektro", name: "Cao Metalektro", sector: "Techniek", period: "1 januari – 31 december 2026, nieuw akkoord wacht op stemming van de leden",
@@ -255,6 +340,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf",
     note: MAX_SHARE_NOTE,
     checkedOn: CHECKED_CAO_2027,
+    facts: [
+      { text: "Op 8 december 2026 is een onderhandelingsresultaat bereikt voor de cao 2027: je loon gaat op 1 januari 2027 omhoog met 1,5% plus € 75 bruto per maand bij een voltijdbaan, en op 1 oktober 2027 met nog eens 0,75%. De leden moeten er nog mee instemmen.",
+        sourceUrl: "https://www.fnv.nl/nieuwsbericht/sectornieuws/metaal/2026/12/onderhandelingsresultaat-cao-metalektro-2027", checkedOn: "2026-12-17" },
+      { text: "Je salaris ging op 1 januari 2026 omhoog met 2% plus € 43, voor een voltijder minimaal € 101,72. Was je op 1 november 2026 in dienst, dan kreeg je in november eenmalig € 100 netto.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Naast je vakantie krijg je per jaar 104 vrije roosteruren, oftewel 13 vrije roosterdagen. Je hebt ook elk jaar recht op 1 doorbetaalde inzetbaarheidsdag van 8 uur, en je bouwt 2 opleidingsdagen (16 uur) per jaar op die je tot maximaal 5 dagen kunt sparen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Werk je in ploegendienst, dan krijg je een toeslag van 13,3% van je verdienste bij tweeploegendienst en 15,0% bij drieploegendienst. Voor overuren krijg je naast compensatie in tijd of geld een toeslag van 24,1% van je uurloon voor de eerste 2 uur, oplopend tot 82,8% op zondag en erkende feestdagen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/5d171cbc-1373-43c9-9d71-06fd03042fbf/315-metalektro-cao-01-01-2026-tm-31-12-2026-v06032026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "bouw-en-infra", name: "Cao Bouw & Infra", sector: "Bouw", period: "1 januari 2025 – 31 maart 2027",
@@ -263,6 +358,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf",
     note: "Pensioenpremie voor bouwplaatsmedewerkers; voor UTA-personeel is de verdeling iets anders.",
     checkedOn: CHECKED,
+    facts: [
+      { text: "Je loon of salaris ging op 1 januari 2026 structureel omhoog met 4,0%. Op 1 januari 2027 komt daar nog eens 1,5% bij.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Op de bouwplaats krijg je 20 roostervrije dagen (160 uur) per jaar, waarvan 10 collectieve dagen. Als uta-werknemer krijg je 15 roostervrije dagen (120 uur) die je zelf mag opnemen.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Als uta-werknemer krijg je voor woon-werkverkeer € 0,23 per kilometer. Op de bouwplaats krijg je reiskosten als je in totaal meer dan 15 kilometer per dag reist, bijvoorbeeld € 0,32 per kilometer met de auto als je werkgever dat vervoermiddel aanwijst. Neem je op verzoek van je werkgever collega's mee in je eigen auto, dan krijg je vanaf 1 januari 2027 een bestuurderstoeslag van € 6,86 tot € 13,20 per dag, afhankelijk van de afstand.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+      { text: "Werk je op de bouwplaats over, dan krijg je je uurloon plus een toeslag: 25% voor de eerste drie overuren per dag direct voor of na je rooster, 50% voor andere overuren tussen maandag 05.00 uur en zaterdag 21.00 uur, en 100% in het weekend daarna en op feestdagen. Je kunt de toeslag ook in vrije tijd laten uitkeren.",
+        sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf", checkedOn: "2026-12-17" },
+    ],
   },
   {
     id: "beroepsgoederenvervoer", name: "Cao Beroepsgoederenvervoer", sector: "Transport", period: "1 januari – 31 december 2026, nieuw akkoord wacht op stemming van de leden",
@@ -271,6 +376,16 @@ export const CAOS: readonly Cao[] = [
     sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf",
     note: "Daarnaast betaal je zelf een WIA-premie van 0,8% over dezelfde grondslag.",
     checkedOn: CHECKED_CAO_2027,
+    facts: [
+      { text: "Voor 2027 is een onderhandelingsresultaat bereikt: de lonen in schaal A tot en met H en de bruto vergoedingen gaan op 1 januari 2027 met 4% omhoog. De ploegentoeslagen gaan dan naar 9,5% tot 11%, 12% tot 13,5% en 14,5% tot 16%. De vakbondsleden moeten er nog mee instemmen.",
+        sourceUrl: "https://www.fnv.nl/getmedia/21bc662a-8a18-4408-965c-dbb916fd0c57/Onderhandelingsresultaat-cao-Beroepsgoederenvervoer-2027.pdf", checkedOn: "2026-12-17" },
+      { text: "Voor woon-werkverkeer krijg je € 0,23 per kilometer, over maximaal 35 kilometer enkele reis en zonder de eerste 10 kilometer. Je krijgt dus hooguit € 5,75 per enkele reis.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "Onderweg krijg je een netto verblijfkostenvergoeding. Bij een eendaagse rit is dat € 0,83 per uur als je langer dan 4 uur weg bent, en op tussenliggende dagen van een meerdaagse rit € 65,04 per dag.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+      { text: "In ploegendienst krijg je een toeslag van minimaal 8,75% en maximaal 10% van je functieloon bij een vroege en late dienst, 11,25% tot 12,5% bij een dag- en nachtdienst, en 13,75% tot 15% bij drie of meer ploegen. Bij eendaagse ritten krijg je voor diensturen tussen 21.00 en 05.00 uur 19% toeslag op je uurloon.",
+        sourceUrl: "https://www.fnv.nl/getmedia/8722c0b0-ecb3-4b77-afa1-561a9b5bae1c/498-beroepsgoederenvervoer-over-de-weg-en-verhuur-van-mobiele-kranen-cao-01-01-2026-tm-31-12-2026-v10022026.pdf?ext=.pdf", checkedOn: "2026-12-17" },
+    ],
   },
 ];
 

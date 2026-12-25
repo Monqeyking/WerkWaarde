@@ -26,19 +26,21 @@ describe("cao data", () => {
     }
   });
 
-  test("every cao fact is a sentence from the cao's own site, with a date", () => {
+  test("every cao fact is a sentence from the cao text or its pension fund, with a date", () => {
     const withFacts = CAOS.filter((cao) => cao.facts?.length);
     assert.ok(withFacts.some((cao) => cao.id === "rijk") && withFacts.some((cao) => cao.id === "gemeenten"));
     for (const cao of withFacts) {
-      const host = new URL(cao.sourceUrl).host;
+      // Same domain as the cao text or the pension fund: open.overheid.nl next to wetten.overheid.nl is fine.
+      const domain = (url: string) => new URL(url).host.split(".").slice(-2).join(".");
+      const domains = [cao.sourceUrl, cao.pension?.sourceUrl].filter((url): url is string => !!url).map(domain);
       for (const fact of cao.facts ?? []) {
-        assert.equal(new URL(fact.sourceUrl).host, host, `${cao.id}: fact source on the cao's site`);
+        assert.ok(domains.includes(domain(fact.sourceUrl)), `${cao.id}: fact source on the cao's or pension fund's site`);
         assert.match(fact.checkedOn, /^\d{4}-\d{2}-\d{2}$/, `${cao.id}: fact checked on`);
         assert.match(fact.text, /^[A-Z].*\.$/, `${cao.id}: fact is a sentence`);
       }
     }
     assert.equal(factsCheckedText(findCao("rijk")!), "7 december 2026");
-    assert.equal(factsCheckedText(findCao("ziekenhuizen")!), "");
+    assert.equal(factsCheckedText({ ...findCao("rijk")!, facts: undefined }), "");
   });
 });
 
