@@ -70,7 +70,7 @@ export default async function AmountPage({ params }: Props) {
       : `Ongeveer ${euro(f.netAnnual)} netto per jaar in ${f.year}, gemiddeld ${euro(f.netMonthlyAverage)} per maand. Daarbij gaan we ervan uit dat ${euro(page.amount)} inclusief ${HOLIDAY_PCT}% vakantiegeld is en dat er geen pensioen wordt ingehouden.`],
     [`Hoeveel houd je over van je vakantiegeld?`, `Je vakantiegeld van ${euro(f.holidayGrossAnnual)} bruto wordt belast tegen ongeveer ${percent(f.extraTaxRate)}. Er blijft ongeveer ${euro(f.holidayNetAnnual)} netto van over.`],
     [`Wat levert € 100 bruto opslag op bij dit salaris, en waarom?`, context.rateChangesSoon ? context.raiseAnswer : `${context.raiseAnswer} Voor € 100 netto meer per maand heb je ongeveer ${euro(f.grossFor100Net)} bruto nodig.`],
-    ...(comparison && comparisonText ? [[`Hoeveel netto is ${euro(page.amount)} bruto ${per} in ${comparison.to.year}?`, comparisonText.summary] as [string, string]] : []),
+    ...(comparison && comparisonText ? [[`Houd je in ${comparison.to.year} meer netto over dan in ${comparison.from.year}?`, comparisonText.summary] as [string, string]] : []),
     [`Hoeveel netto is dit bij 32 of 36 uur?`, `Met hetzelfde uurloon verdien je bij 36 uur ${euro(f.partTime[1].grossMonthly)} bruto en ongeveer ${euro(f.partTime[1].netMonthly)} netto per maand. Bij 32 uur is dat ${euro(f.partTime[0].grossMonthly)} bruto en ongeveer ${euro(f.partTime[0].netMonthly)} netto.`],
   ];
 
