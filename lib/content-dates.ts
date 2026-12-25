@@ -70,8 +70,9 @@ export function setPageDate(text: string, date: string): string {
   return text
     // HTML: <time data-lastmod="1" dateTime="2026-12-10">10 december 2026</time>
     .replace(/(<time data-lastmod="1" dateTime=")\d{4}-\d{2}-\d{2}(">)[^<]*(<\/time>)/g, `$1${date}$2${dutchDate(date)}$3`)
-    // RSC payload: "data-lastmod":"1","dateTime":"2026-12-10","children":"10 december 2026"
-    .replace(/("data-lastmod":"1","dateTime":")\d{4}-\d{2}-\d{2}(","children":")[^"]*(")/g, `$1${date}$2${dutchDate(date)}$3`)
-    // JSON-LD, plain in a script tag or escaped inside an RSC string.
-    .replace(/(\\?"dateModified\\?":\\?")\d{4}-\d{2}-\d{2}/g, `$1${date}`);
+    // RSC payload: "data-lastmod":"1","dateTime":"2026-12-10","children":"10 december 2026".
+    // The HTML holds it too, with escaped quotes; React hydrates from that copy.
+    .replace(/(\\*"data-lastmod\\*":\\*"1\\*",\\*"dateTime\\*":\\*")\d{4}-\d{2}-\d{2}(\\*",\\*"children\\*":\\*")[^"\\]*/g, `$1${date}$2${dutchDate(date)}`)
+    // JSON-LD, plain in a script tag or escaped (once or more) inside an RSC string.
+    .replace(/(\\*"dateModified\\*":\\*")\d{4}-\d{2}-\d{2}/g, `$1${date}`);
 }

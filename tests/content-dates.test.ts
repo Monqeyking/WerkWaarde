@@ -57,6 +57,10 @@ test("a page's shown date is set in its HTML, its RSC payload and its JSON-LD", 
   const rsc = '["$","time",null,{"data-lastmod":"1","dateTime":"2026-12-10","children":"10 december 2026"}],"{\\"dateModified\\":\\"2026-12-10\\"}"';
   assert.equal(setPageDate(rsc, "2027-01-02"),
     '["$","time",null,{"data-lastmod":"1","dateTime":"2027-01-02","children":"2 januari 2027"}],"{\\"dateModified\\":\\"2027-01-02\\"}"');
+  // The page's HTML carries the payload inside a JavaScript string: React would put an old date back.
+  const inlined = JSON.stringify(rsc);
+  assert.equal(setPageDate(inlined, "2027-01-02"), JSON.stringify(setPageDate(rsc, "2027-01-02")));
+  assert.ok(!setPageDate(inlined, "2027-01-02").includes("2026"));
   assert.equal(dutchDate("2026-12-17"), "17 december 2026");
 });
 
