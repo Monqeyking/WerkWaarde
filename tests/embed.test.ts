@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { EMBED_DEFAULTS, EMBED_MESSAGE, EMBED_PATH, embedCaoNote, embedMoreUrl, embedResult, embedSnippet } from "../lib/embed.ts";
+import { EMBED_DEFAULTS, EMBED_MESSAGE, EMBED_PATH, embedCaoNote, embedMoreUrl, embedPath, embedResult, embedSnippet } from "../lib/embed.ts";
 import { caoExample } from "../lib/cao-pages.ts";
-import { findCao, readPrefillCao } from "../lib/caos.ts";
+import { CAOS, findCao, readPrefillCao } from "../lib/caos.ts";
 import { readPrefillGross, readPrefillSalaryTerms } from "../lib/job-model.ts";
 
 const near = (actual: number, expected: number, tolerance = 0.01) =>
@@ -80,4 +80,18 @@ test("the cao note names only what that cao adds", () => {
 
 test("a prefill amount that rounds to zero is ignored", () => {
   assert.equal(readPrefillGross(new URL("https://nettoplaatje.nl/bruto-netto#bruto=0.001")), null);
+});
+
+test("the embed code for one cao opens with that cao and credits its cao page", () => {
+  for (const cao of CAOS) {
+    const snippet = embedSnippet(cao);
+    const src = snippet.match(/<iframe src="([^"]+)"/)?.[1];
+    assert.ok(src, cao.id);
+    assert.equal(readPrefillCao(new URL(src))?.id, cao.id);
+    assert.equal(`https://nettoplaatje.nl${embedPath(cao)}`, src);
+    assert.match(snippet, new RegExp(`<a href="https://nettoplaatje\\.nl/cao/${cao.id}">Nettoplaatje</a>`));
+    // Names such as "Bouw & Infra" stay valid HTML.
+    assert.ok(!/&(?![a-z]+;)/.test(snippet), `${cao.id}: unescaped &`);
+  }
+  assert.equal(embedPath(), EMBED_PATH);
 });

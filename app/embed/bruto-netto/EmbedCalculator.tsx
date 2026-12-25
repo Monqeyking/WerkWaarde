@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Field } from "../../components/Field";
 import { caosBySector } from "../../../lib/cao-pages";
-import { findCao } from "../../../lib/caos";
+import { findCao, readPrefillCao } from "../../../lib/caos";
 import { EMBED_DEFAULTS, EMBED_MESSAGE, embedCaoNote, embedMoreUrl, embedResult, type EmbedInput } from "../../../lib/embed";
 import { money } from "../../../lib/format";
 import { DEFAULT_TAX_YEAR } from "../../../lib/tax-years";
@@ -32,6 +32,16 @@ export default function EmbedCalculator() {
   const cao = findCao(input.caoId);
   const caoId = useId();
   const ref = useReportHeight();
+  // A cao preset in the address (#cao=metalektro), from the embed code of one cao.
+  useEffect(() => {
+    const apply = () => {
+      const preset = readPrefillCao(new URL(window.location.href));
+      if (preset) setInput((current) => ({ ...current, caoId: preset.id }));
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, []);
 
   return <div className="embed" ref={ref}>
     <div className="embed-head">

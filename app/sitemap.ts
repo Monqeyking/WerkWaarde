@@ -39,7 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CAOS.map((cao) => page(caoPath(cao), cao.checkedOn)),
     page("/vragen", latestArticle),
     ...ARTICLES.map((article) => page(`/vragen/${article.slug}`, article.updated)),
-    ...["/insluiten", "/over", "/uitleg", "/privacy", "/cookies", "/disclaimer", "/contact"].map((path) => page(path)),
+    // /cookies and /disclaimer stay findable through the footer, but are no pages to search for.
+    ...["/insluiten", "/over", "/uitleg", "/privacy", "/contact"].map((path) => page(path)),
     page("/en"),
     page("/en/30-percent-ruling"),
     ...EN_AMOUNT_PAGES.map((amount) => page(enAmountPath(amount))),
