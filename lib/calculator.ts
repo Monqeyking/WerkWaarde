@@ -67,13 +67,12 @@ export const ALL_SCENARIOS: ScenarioKey[] = ["lease", "mobility", "ownCar"];
 // Year-specific figures (tax brackets, credits, bijtelling, km limit) live in tax-years.ts.
 // The actual employer km rate remains an input and can be lower, such as €0.22/km.
 
-/** The 2026 tax-free km maximum. Prefer taxYear(year).taxFreeKmRate. */
-export const TAX_FREE_KM_RATE_2026 = taxYear(2026).taxFreeKmRate;
 
 /** From this age the lower AOW rates and credits apply (indicative). */
 const AOW_AGE = 67;
 
-function taxBeforeCredits(income: number, age: number, params: TaxYearParams) {
+/** Income tax and national insurance from the brackets alone, before the credits. */
+export function taxBeforeCredits(income: number, age: number, params: TaxYearParams) {
   const brackets = age >= AOW_AGE ? params.bracketsAow : params.brackets;
   let previousLimit = 0;
   let total = 0;
@@ -107,7 +106,7 @@ export function combinationCredit(labourIncome: number, age = 35, year = DEFAULT
   return Math.min(aow ? maxAow : max, (labourIncome - threshold) * (aow ? rateAow : rate));
 }
 
-/** Indicative annual income tax for a Dutch employee for a tax year (default 2026). */
+/** Indicative annual income tax for a Dutch employee for a tax year (default DEFAULT_TAX_YEAR). */
 export function incomeTax(annualIncome: number, age = 35, year = DEFAULT_TAX_YEAR) {
   const params = taxYear(year);
   const income = Math.max(0, annualIncome);

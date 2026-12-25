@@ -31,24 +31,24 @@ const near = (actual: number, expected: number, tolerance = 0.01) =>
 // Expected values are worked out by hand from the 2026 brackets and tax credits.
 describe("incomeTax (2026)", () => {
   test("middle income: brackets 1–2 minus general and employment tax credit", () => {
-    near(incomeTax(50_000), 10_859.67);
+    near(incomeTax(50_000, 35, 2026), 10_859.67);
   });
 
   test("low income: credits almost cancel the tax", () => {
-    near(incomeTax(20_000), 547.43);
+    near(incomeTax(20_000, 35, 2026), 547.43);
   });
 
   test("never negative", () => {
-    assert.equal(incomeTax(10_000), 0);
-    assert.equal(incomeTax(-5_000), 0);
+    assert.equal(incomeTax(10_000, 35, 2026), 0);
+    assert.equal(incomeTax(-5_000, 35, 2026), 0);
   });
 
   test("high income: top bracket, no general tax credit", () => {
-    near(incomeTax(100_000), 37_289.11);
+    near(incomeTax(100_000, 35, 2026), 37_289.11);
   });
 
   test("AOW age uses the reduced first bracket and credits", () => {
-    near(incomeTax(30_000, 67), 1_119.96);
+    near(incomeTax(30_000, 67, 2026), 1_119.96);
   });
 });
 
@@ -100,10 +100,10 @@ describe("pension", () => {
 
   test("a regular month is taxed without the holiday allowance (€ 3.500 → about € 2.906)", () => {
     const salary = calculateSalaryBreakdown({ ...base, salary: 3500 });
-    near(salary.netMonthlyRegular, 3500 - incomeTax(42_000) / 12);
+    near(salary.netMonthlyRegular, 3500 - incomeTax(42_000, 35, 2026) / 12);
     near(salary.netMonthlyRegular, 2906, 1);
     // The yearly average still spreads the tax on the holiday allowance.
-    near(salary.netMonthlyAverage, 3500 * 1.08 - incomeTax(45_360) / 12);
+    near(salary.netMonthlyAverage, 3500 * 1.08 - incomeTax(45_360, 35, 2026) / 12);
   });
 });
 

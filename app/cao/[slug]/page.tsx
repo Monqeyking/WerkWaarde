@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import AdSlot from "../../components/AdSlot";
 import EmbedCta from "../../components/EmbedCta";
 import JsonLd from "../../components/JsonLd";
+import PageByline from "../../components/PageByline";
 import { SiteFooter, SiteNav } from "../../components/SiteChrome";
 import { Highlight, SpokeTable, type TableRow } from "../../components/Spoke";
-import { CAOS, checkedOnText, factsCheckedText, type Cao } from "../../../lib/caos";
+import { CAOS, checkedOnText, factsCheckedText, oldPensionFiguresText, type Cao } from "../../../lib/caos";
 import {
   caoDescription, caoFigures, caoHours, caoInText, caoPath, caoPrefillPath, caoSummary, caoTitle, employeeRatePct,
   getCao, pct, sectorSiblings, yearEndText, type CaoFigures,
@@ -14,7 +15,9 @@ import {
 import { euro } from "../../../lib/amounts";
 import { caoContext } from "../../../lib/cao-context";
 import { money } from "../../../lib/format";
-import { breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { pageChangedDate } from "../../../lib/page-dates";
+import { ORGANIZATION_ID, WEBSITE_ID, breadcrumbList, pageMetadata } from "../../../lib/seo";
+import { SITE_URL } from "../../../lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -90,9 +93,12 @@ export default async function CaoPage({ params }: Props) {
   const annualExtras = h.netAnnual - 12 * h.regularNetMonthly;
   const context = caoContext(cao, year);
 
+  const changed = pageChangedDate(caoPath(cao));
+  const url = `${SITE_URL}${caoPath(cao)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: `Netto salaris bij de ${name} (${year})`, inLanguage: "nl-NL", isPartOf: { "@id": WEBSITE_ID }, dateModified: changed, author: { "@id": ORGANIZATION_ID }, publisher: { "@id": ORGANIZATION_ID } },
       { "@type": "FAQPage", mainEntity: questions.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
       breadcrumbList([["Netto per cao", "/cao"], [cao.name, caoPath(cao)]]),
     ],
@@ -104,6 +110,7 @@ export default async function CaoPage({ params }: Props) {
       <span className="hero-kicker"><span className="kicker-line"></span> <Link href="/cao">Netto per cao</Link> · {cao.sector}</span>
       <h1>Netto salaris bij de {name} ({year})</h1>
       <p>{caoSummary(cao)} Bij {euro(h.grossMonthly)} bruto per maand houd je ongeveer <strong>{euro(h.regularNetMonthly)} netto</strong> over.</p>
+      <PageByline date={changed} note={`cao gecontroleerd op ${checkedOnText(cao)}`} />
     </header>
 
     <section className="calculator-wrap shell amount-wrap">
@@ -139,7 +146,7 @@ export default async function CaoPage({ params }: Props) {
             <p className="amount-neighbour-links">{siblings.map((other) => <Link key={other.id} href={caoPath(other)}>{other.name}</Link>)}</p>
           </>}
           <p className="amount-neighbour-links"><Link href="/cao">Alle cao&apos;s →</Link></p>
-          <EmbedCta className="" />
+          <EmbedCta className="" cao={cao} />
         </aside>
       </div>
     </section>
@@ -161,7 +168,7 @@ export default async function CaoPage({ params }: Props) {
 
       <div className="disclaimer"><span className="disclaimer-icon">!</span><div><strong>Uitgangspunten en bronnen</strong><p>
         Belastingtarieven en heffingskortingen van {year}, een voltijdbaan van {caoHours(cao)} uur, zonder bonus, leaseauto of andere inhoudingen.
-        {cao.note && <> {cao.note}</>} Je werkgever rekent met maandtabellen, dus je loonstrook kan iets afwijken. Dit is een indicatie, geen financieel advies.
+        {cao.note && <> {cao.note}</>}{oldPensionFiguresText(cao) && <> {oldPensionFiguresText(cao)}</>} Je werkgever rekent met maandtabellen, dus je loonstrook kan iets afwijken. Dit is een indicatie, geen financieel advies.
         {" "}Gecontroleerd op {checkedOnText(cao)} met de <a href={cao.sourceUrl} target="_blank" rel="noreferrer">cao-tekst</a>
         {cao.pension && <> en de premiegegevens van <a href={cao.pension.sourceUrl} target="_blank" rel="noreferrer">{cao.pension.fund}</a></>}.
       </p></div></div>
