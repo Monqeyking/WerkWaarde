@@ -13,6 +13,7 @@ const DELIBERATE = [
   "€0,25 per kilometer, net als in 2026",
   "gecontroleerd op 23 december 2026",
   "stcrt-2026-41699", // Staatscourant issue with the 2027 standard premium
+  "state.personal.taxYear = 2026;", // frozen defaults of version 1 share links
 ];
 /** Legal dates and the site's own history keep their year. */
 const SKIP = /^app\/(privacy|disclaimer|cookies|over)\//;
