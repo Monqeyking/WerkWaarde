@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amsterdamDate, applyLastmods, sitemapLastmods, updateContentDates } from "../lib/content-dates.ts";
+import { amsterdamDate, applyLastmods, dutchDate, setPageDate, sitemapLastmods, updateContentDates } from "../lib/content-dates.ts";
 import { contentHash } from "../lib/indexnow.ts";
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
@@ -48,4 +48,24 @@ test("header and footer changes do not count as a change of the page", () => {
 test("dates are in Dutch time", () => {
   assert.equal(amsterdamDate(new Date("2026-11-20T23:30:00Z")), "2026-11-21");
   assert.equal(amsterdamDate(new Date("2026-07-01T21:59:00Z")), "2026-07-01");
+});
+
+test("a page's shown date is set in its HTML, its RSC payload and its JSON-LD", () => {
+  const html = '<p>Bijgewerkt op <time data-lastmod="1" dateTime="2026-12-10">10 december 2026</time></p><script type="application/ld+json">{"dateModified":"2026-12-10"}</script>';
+  assert.equal(setPageDate(html, "2027-01-02"),
+    '<p>Bijgewerkt op <time data-lastmod="1" dateTime="2027-01-02">2 januari 2027</time></p><script type="application/ld+json">{"dateModified":"2027-01-02"}</script>');
+  const rsc = '["$","time",null,{"data-lastmod":"1","dateTime":"2026-12-10","children":"10 december 2026"}],"{\\"dateModified\\":\\"2026-12-10\\"}"';
+  assert.equal(setPageDate(rsc, "2027-01-02"),
+    '["$","time",null,{"data-lastmod":"1","dateTime":"2027-01-02","children":"2 januari 2027"}],"{\\"dateModified\\":\\"2027-01-02\\"}"');
+  // The page's HTML carries the payload inside a JavaScript string: React would put an old date back.
+  const inlined = JSON.stringify(rsc);
+  assert.equal(setPageDate(inlined, "2027-01-02"), JSON.stringify(setPageDate(rsc, "2027-01-02")));
+  assert.ok(!setPageDate(inlined, "2027-01-02").includes("2026"));
+  assert.equal(dutchDate("2026-12-17"), "17 december 2026");
+});
+
+test("showing the date does not change the page's content hash", () => {
+  const page = (date: string) => `<main><h1>€ 3.500</h1><p>Door Nettoplaatje · Bijgewerkt op <time data-lastmod="1" dateTime="${date}">${dutchDate(date)}</time></p></main>`;
+  assert.equal(contentHash(page("2026-12-10")), contentHash(page("2027-01-02")));
+  assert.notEqual(contentHash(page("2026-12-10")), contentHash(page("2026-12-10").replace("3.500", "4.000")));
 });

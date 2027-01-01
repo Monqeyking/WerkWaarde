@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import LegalPage from "../components/LegalPage";
-import CopyCode from "./CopyCode";
-import { EMBED_HEIGHT, EMBED_PATH, embedSnippet } from "../../lib/embed";
+import EmbedBuilder from "./EmbedBuilder";
 import { breadcrumbJsonLd, pageMetadata } from "../../lib/seo";
 import { DEFAULT_TAX_YEAR } from "../../lib/tax-years";
 
@@ -25,18 +24,14 @@ export default function EmbedInfoPage() {
   return <><JsonLd data={breadcrumbJsonLd([["Calculator op je site", "/insluiten"]])} /><LegalPage adPlacement="insluiten" eyebrow="Voor websites"
     title="Zet de bruto-nettocalculator op je eigen site"
     intro="Schrijf je over salaris, werk of geldzaken? Geef je lezers een calculator die klopt en bijgehouden wordt. Gratis, zonder cookies en met één stukje code.">
-    <h2>Zo ziet het eruit</h2>
-    <p>Dit is de calculator zoals hij op jouw site komt te staan. Probeer hem gerust.</p>
-    <iframe className="embed-preview" src={EMBED_PATH} title="Voorbeeld: bruto-nettocalculator van Nettoplaatje" data-nettoplaatje style={{ height: EMBED_HEIGHT }} />
-    <script src="/embed.js" async />
-
     <h2>Zo zet je hem op je site</h2>
-    <p>Kopieer deze code en plak hem op de plek waar de calculator moet komen, bijvoorbeeld in een blok ‘Aangepaste HTML’ in WordPress.</p>
-    <CopyCode code={embedSnippet()} />
+    <p>Hieronder zie je de calculator zoals hij op jouw site komt te staan. Kies eventueel een cao, probeer hem en kopieer de code.</p>
+    <EmbedBuilder />
+    <script src="/embed.js" async />
     <p>De code bestaat uit drie regels:</p>
     <ul className="about-list">
       <li>de calculator zelf, in een iframe;</li>
-      <li>een regel met een link naar Nettoplaatje. Die moet blijven staan: zo kunnen we de calculator gratis houden;</li>
+      <li>een regel met een link naar Nettoplaatje, bij een gekozen cao naar de pagina van die cao. Die moet blijven staan: zo kunnen we de calculator gratis houden;</li>
       <li>een klein script dat de hoogte aanpast aan de calculator. Dat mag je weglaten.</li>
     </ul>
 

@@ -27,6 +27,8 @@ export function contentHash(html: string): string {
     .replace(/<style[\s\S]*?<\/style>/g, "")
     // Ad boxes are not page text: switching an ad on or off must not move every lastmod.
     .replace(/<aside[^>]*class="ad-box[\s\S]*?<\/aside>/g, "")
+    // A page's own "last changed" date (lib/content-dates.ts): showing it must not move it.
+    .replace(/<time data-lastmod="1"[^>]*>[\s\S]*?<\/time>/g, "")
     .replace(/<footer[\s\S]*?<\/footer>/g, "")
     .replace(/<nav[\s\S]*?<\/nav>/g, "")
     .replace(/\/_next\/[^"'\s)]+/g, "")

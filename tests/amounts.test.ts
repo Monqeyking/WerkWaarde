@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  AMOUNT_PAGES, RETIRED_AMOUNT_PAGES, amountFigures, amountPath, amountTitle, getAmountPage, monthlyGrossFor, nearbyAmounts, prefillPath,
+  AMOUNT_PAGES, RETIRED_AMOUNT_PAGES, amountFigures, amountPath, amountTitle, comparisonYears, getAmountPage, monthlyGrossFor, nearbyAmounts, prefillPath,
+  yearComparison, yearComparisonText,
 } from "../lib/amounts.ts";
 import { MAX_INPUT, readPrefillGross } from "../lib/job-model.ts";
 
@@ -76,4 +77,24 @@ test("prefill link carries the monthly gross and is read back safely", () => {
   assert.equal(readPrefillGross(new URL("https://nettoplaatje.nl/bruto-netto#bruto=-5")), null);
   assert.equal(readPrefillGross(new URL(`https://nettoplaatje.nl/bruto-netto#bruto=${MAX_INPUT * 10}`)), null);
   assert.equal(readPrefillGross(new URL("https://nettoplaatje.nl/bruto-netto")), null);
+});
+
+test("the year comparison explains the whole change in net pay with the parts that moved", () => {
+  const years = comparisonYears();
+  assert.ok(years, "two published years");
+  for (const page of AMOUNT_PAGES) {
+    const c = yearComparison(page)!;
+    assert.deepEqual([c.from.year, c.to.year], years);
+    assert.equal(c.from.netMonthly, amountFigures(page, years[0]).regularNetMonthly);
+    assert.equal(c.to.netAnnual, amountFigures(page, years[1]).netAnnual);
+    // No pension and tax above zero: the parts add up to the change in annual net pay.
+    const parts = (c.from.bracketTax - c.to.bracketTax) + (c.to.generalCredit - c.from.generalCredit) + (c.to.employmentCredit - c.from.employmentCredit);
+    near(parts, c.annualChange, 0.01);
+    const text = yearComparisonText(page, c);
+    assert.match(text.summary, new RegExp(`In ${years[1]} houd je`));
+    assert.match(text.reasons, /eerste schijf loopt/);
+  }
+  // Different amounts get different explanations, not one template.
+  const summaries = new Set(AMOUNT_PAGES.map((page) => yearComparisonText(page, yearComparison(page)!).summary));
+  assert.equal(summaries.size, AMOUNT_PAGES.length);
 });
