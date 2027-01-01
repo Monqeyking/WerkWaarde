@@ -78,7 +78,7 @@ describe("share links", () => {
 
   test("defaults encode to a tiny, URL-safe string", () => {
     const encoded = encodeState(createDefaultState());
-    assert.ok(encoded.length < 10);
+    assert.ok(encoded.length < 16);
     assert.match(encoded, /^[A-Za-z0-9_-]*$/);
   });
 

@@ -88,12 +88,12 @@ describe("applying a cao", () => {
     assert.ok(Math.abs(expected - 211.60) < 0.01);
   });
 
-  test("the fund's salary cap limits the pension base (Horeca: € 52.294)", () => {
+  test("the fund's salary cap limits the pension base (Horeca: € 54.258)", () => {
     const state = createDefaultState();
     state.jobs.current.salary = { ...state.jobs.current.salary, grossMonthly: 5000, ...caoSalaryPatch(findCao("horeca")!) };
     const pension = calculatePensionBreakdown(toCalculatorInputs(state, "current"));
-    assert.equal(pension.pensionableAnnual, 52_294);
-    const expected = (52_294 - 15_308) * 0.168 * 0.5 / 12;
+    assert.equal(pension.pensionableAnnual, 54_258);
+    const expected = (54_258 - 15_883) * 0.168 * 0.5 / 12;
     assert.ok(Math.abs(pension.employeeMonthly - expected) < 0.01, `${pension.employeeMonthly} vs ${expected}`);
     // Without a cao the fiscal maximum applies, so the same salary is fully pensionable.
     state.jobs.current.salary.pensionMaxSalary = 0;
@@ -117,7 +117,7 @@ describe("applying a cao", () => {
   });
 
   test("picking a cao without a cap clears a cap from an earlier pick", () => {
-    assert.equal(caoSalaryPatch(findCao("horeca")!).pensionMaxSalary, 52_294);
+    assert.equal(caoSalaryPatch(findCao("horeca")!).pensionMaxSalary, 54_258);
     assert.equal(caoSalaryPatch(findCao("rijk")!).pensionMaxSalary, 0);
   });
 
@@ -132,11 +132,15 @@ describe("applying a cao", () => {
     assert.deepEqual([pension("retail-non-food").franchise, pension("retail-non-food").maxSalary], [19_367, 82_543]);
     assert.deepEqual([pension("beroepsgoederenvervoer").franchise, pension("beroepsgoederenvervoer").maxSalary], [19_832, 82_543]);
     assert.equal(pension("uitzendkrachten-abu").franchise, 17_934);
+    assert.deepEqual([pension("supermarkten").franchise, pension("supermarkten").maxSalary], [20_269, 82_543]);
+    assert.deepEqual([pension("horeca").franchise, pension("horeca").maxSalary], [15_883, 54_258]);
+    assert.deepEqual([pension("schoonmaak").franchise, pension("schoonmaak").maxSalary], [8 * 1976, Math.round(41.61 * 1976)]);
+    assert.deepEqual([pension("bouw-en-infra").totalRatePct, pension("bouw-en-infra").franchise, pension("bouw-en-infra").maxSalary], [25.93, 19_892, 84_218.89]);
   });
 
   test("funds without figures for the current year say so", () => {
     const old = CAOS.filter((cao) => cao.pension?.figuresYear);
-    assert.deepEqual(old.map((cao) => cao.id).sort(), ["bouw-en-infra", "horeca", "schoonmaak", "supermarkten"]);
+    assert.deepEqual(old.map((cao) => cao.id).sort(), []);
     for (const cao of old) {
       assert.ok(cao.pension!.figuresYear! < DEFAULT_TAX_YEAR, `${cao.id}: remove figuresYear once the figures are current`);
       assert.match(oldPensionFiguresText(cao), /nog niet gepubliceerd/);
