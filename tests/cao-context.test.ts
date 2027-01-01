@@ -19,7 +19,7 @@ test("every cao gets a complete explanation in every tax year", () => {
 
 test("the explanation names what sets a cao apart", () => {
   assert.match(text("politie"), /19,01% van je jaarsalaris extra\. Dat is het hoogste van de cao's hier/);
-  assert.match(text("horeca"), /tot €\s52\.294 per jaar, de laagste grens/);
+  assert.match(text("horeca"), /tot €\s54\.258 per jaar, de laagste grens/);
   assert.match(text("horeca"), /het laagste werkgeversdeel/);
   assert.match(text("ziekenhuizen"), /het hoogste eigen deel/);
   assert.match(text("uitzendkrachten-abu"), /regeling van de opdrachtgever/);

@@ -60,6 +60,8 @@ const CHECKED = "2026-11-16";
 const CHECKED_2027 = "2026-12-22";
 /** Date the cao terms for 2027, and the last pension funds, were checked. */
 const CHECKED_CAO_2027 = "2026-12-23";
+/** Date the late 2027 pension figures (Bpf Levensmiddelen, PH&C, Schoonmaak, bpfBOUW) were read at the funds. */
+const CHECKED_LATE_2027 = "2027-01-01";
 const MAX_SHARE_NOTE = "Het werknemersdeel van de pensioenpremie is het maximum dat je werkgever mag inhouden.";
 
 /**
@@ -202,10 +204,10 @@ export const CAOS: readonly Cao[] = [
   {
     id: "supermarkten", name: "Cao Supermarkten (VGL)", sector: "Retail", period: "1 april 2026 – 1 april 2028",
     fullTimeHours: 40, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "Bpf Levensmiddelen", totalRatePct: 27.6, employeeSharePct: 28.84, franchise: 19_583.5, includesHoliday: true, maxSalary: 79_409, figuresYear: 2026, sourceUrl: "https://werkgever.bpfl.nl/api/cms/media/4306a409-067b-4b4a-a8e2-9432f5934222" },
+    pension: { fund: "Bpf Levensmiddelen", totalRatePct: 27.6, employeeSharePct: 28.84, franchise: 20_269, includesHoliday: true, maxSalary: 82_543, sourceUrl: "https://werkgever.bpfl.nl/api/cms/media/49f71ca1-6a8d-40fd-a107-1f4003168244" },
     sourceUrl: "https://www.fnv.nl/getmedia/18c9c6e7-339c-46d3-963e-af97eb245d25/608-vgl-cao-2024-2026-v10032025.pdf?ext=.pdf",
     note: "De cao-tekst voor 2026-2028 is nog niet gepubliceerd; vakantiegeld en uren komen uit de vorige cao. Sommige ketens hebben een eigen pensioenregeling; check dan je loonstrook.",
-    checkedOn: CHECKED_CAO_2027,
+    checkedOn: CHECKED_LATE_2027,
   },
   {
     id: "retail-non-food", name: "Cao Retail Non-Food", sector: "Retail", period: "1 januari 2026 – 31 december 2027",
@@ -218,18 +220,18 @@ export const CAOS: readonly Cao[] = [
   {
     id: "horeca", name: "Cao Horeca", sector: "Horeca", period: "1 januari – 31 december 2026, nog geen nieuwe cao",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "PH&C", totalRatePct: 16.8, employeeSharePct: 50, franchise: 15_308, includesHoliday: true, maxSalary: 52_294, figuresYear: 2026, sourceUrl: "https://www.phenc.nl/werkgever/pensioen-bij-ons/pensioenadministratie/premiegegevens" },
+    pension: { fund: "PH&C", totalRatePct: 16.8, employeeSharePct: 50, franchise: 15_883, includesHoliday: true, maxSalary: 54_258, sourceUrl: "https://www.phenc.nl/werkgever/pensioen-bij-ons/pensioenadministratie/premiegegevens" },
     sourceUrl: "https://assets.khn.nl/uploads/downloads/Horeca-cao-2025-2026_2024-12-30-142048_kgjp.pdf",
     note: "Er is per 1 januari 2027 geen nieuwe horeca-cao. Werk je er al, dan houd je meestal de afspraken uit je contract. Daarnaast betaal je een kleine nabestaandenpremie van 0,17% van je salaris.",
-    checkedOn: CHECKED_CAO_2027,
+    checkedOn: CHECKED_LATE_2027,
   },
   {
     id: "schoonmaak", name: "Cao Schoonmaak en glazenwassers", sector: "Schoonmaak", period: "1 juli 2026 – 30 juni 2028",
     fullTimeHours: 38, holidayAllowancePct: 8, yearEndBonusPct: 5,
-    pension: { fund: "Pensioenfonds Schoonmaak", totalRatePct: 21.4, employeeSharePct: 50, franchise: 15_255, includesHoliday: true, maxSalary: 79_409, figuresYear: 2026, sourceUrl: "https://werkgevers.pensioenschoonmaak.nl/content/dam/dep-wg/bpfs/documenten/rekenregels/2026/Verkorte-premies-Schoonmaak.pdf" },
+    pension: { fund: "Pensioenfonds Schoonmaak", totalRatePct: 21.4, employeeSharePct: 50, franchise: 15_808, includesHoliday: true, maxSalary: 82_221, sourceUrl: "https://werkgevers.pensioenschoonmaak.nl/content/dam/dep-wg/bpfs/documenten/rekenregels/2027/Verkorte-premies-Schoonmaak.pdf" },
     sourceUrl: "https://comform.cnv.nl/action/attachment?s=r909EFIu0W1zHlPEPjF1W8iJ0BDDrZ0%2FceRRrhOuK7DEqCymFC%2F5b%2BJ%2BtUdwL9Ia6L6GbrsAhtunQaH5Npa7B3t%2Fyq8VDWa1hzQBPc%2BmjtquOaWNQ1OecbFCrF7qhH0%3D",
-    note: "De eindejaarsuitkering krijg je na minimaal zes maanden in dienst. De franchise is omgerekend van € 7,72 per uur bij 38 uur per week.",
-    checkedOn: CHECKED,
+    note: "De eindejaarsuitkering krijg je na minimaal zes maanden in dienst. De franchise en het maximum zijn omgerekend van € 8,00 en € 41,61 per uur bij 38 uur per week.",
+    checkedOn: CHECKED_LATE_2027,
   },
   {
     id: "uitzendkrachten-abu", name: "Cao Uitzendkrachten (ABU)", sector: "Uitzendwerk", period: "1 januari 2026 – 31 december 2028",
@@ -259,10 +261,10 @@ export const CAOS: readonly Cao[] = [
   {
     id: "bouw-en-infra", name: "Cao Bouw & Infra", sector: "Bouw", period: "1 januari 2025 – 31 maart 2027",
     fullTimeHours: 40, holidayAllowancePct: 8, yearEndBonusPct: 0,
-    pension: { fund: "bpfBOUW", totalRatePct: 25.93, employeeSharePct: 36.64, franchise: 19_172, includesHoliday: true, maxSalary: 82_495, figuresYear: 2026, sourceUrl: "https://werkgevers.bpfbouw.nl/content/dam/dep-wg/bpfbouw/documenten/rekenregels/totaal/Verkorte-versie-totaal-2026.pdf" },
+    pension: { fund: "bpfBOUW", totalRatePct: 25.93, employeeSharePct: 36.64, franchise: 19_892, includesHoliday: true, maxSalary: 84_218.89, sourceUrl: "https://werkgevers.bpfbouw.nl/content/dam/dep-wg/bpfbouw/documenten/rekenregels/totaal/Verkorte%20versie%20premies%202027.pdf" },
     sourceUrl: "https://www.bter-bouw.nl/content/dam/bter/documenten/juridisch/cao%20bouw%20infra%202025%202027.pdf",
     note: "Pensioenpremie voor bouwplaatsmedewerkers; voor UTA-personeel is de verdeling iets anders.",
-    checkedOn: CHECKED,
+    checkedOn: CHECKED_LATE_2027,
   },
   {
     id: "beroepsgoederenvervoer", name: "Cao Beroepsgoederenvervoer", sector: "Transport", period: "1 januari – 31 december 2026, nieuw akkoord wacht op stemming van de leden",
