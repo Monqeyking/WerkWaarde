@@ -12,8 +12,8 @@ function withSalary(patch: Parameters<typeof updateJobSection<"salary">>[3]): Ne
 }
 
 test("marginal rate in the middle band includes both tax credit phase-outs", () => {
-  near(marginalRate(58_000, 35), 0.3756 + 0.06398 + 0.0651, 0.0001);
-  near(marginalRate(20_000, 35), 0.3575 - 0.31009, 0.0001);
+  near(marginalRate(58_000, 35), 0.3802 + 0.0634 + 0.0651, 0.0001);
+  near(marginalRate(20_000, 35), 0.3584 - 0.30297, 0.0001);
 });
 
 test("gross to net: regular month plus extras add up to the annual net", () => {
@@ -41,8 +41,8 @@ test("lease cost: electric bijtelling is blended above the cap and cost is tax p
     lease: { catalogValue: 40_000, isElectric: true, benefitRatePct: 22, employeeContributionMonthly: 50 },
   });
   const result = leaseCost(state, "current");
-  near(result.annualBenefit, 30_000 * 0.18 + 10_000 * 0.22);
-  near(result.taxableBenefitMonthly, (7_600 - 600) / 12);
+  near(result.annualBenefit, 30_000 * 0.2 + 10_000 * 0.22);
+  near(result.taxableBenefitMonthly, (8_200 - 600) / 12);
   near(result.netCostMonthly, result.taxMonthly + 50);
   assert.ok(result.taxMonthly > 0);
 });

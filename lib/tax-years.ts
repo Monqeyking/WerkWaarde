@@ -133,15 +133,15 @@ const KOT_TABLE_2027: AllowanceParams["kinderopvangtoeslag"]["table"] = [
   [227_774, 39.1, 72.7], [231_801, 39.1, 71.9], [235_825, 39.1, 71.1], [239_852, 39.1, 70.6], [243_877, 39.1, 69.7],
 ];
 
-/** Drempelinkomen 2027, derived from the minimum wage; it gives the € 140 maximum zorgtoeslag the cabinet names. */
+/** Drempelinkomen 2027, as published by Rijksoverheid on 16 December 2026. */
 const THRESHOLD_INCOME_2027 = 30_910;
 
-/** Checked 16 December 2026. Everything is final except the kindgebonden budget amounts. */
+/** Checked 16 December 2026. Everything is final. */
 const ALLOWANCES_2027: AllowanceParams = {
   // Belastingdienst, "Lagere vermogensgrenzen zorgtoeslag en kindgebonden budget vanaf 1 januari 2027".
   assetLimit: { single: 119_122, partner: 158_748 },
   // Standard premium: Staatscourant 2026, 41699. Norm and phase-out rates: Wet op de zorgtoeslag,
-  // art. 2 (version 1 January 2027). The drempelinkomen is not yet on an official page.
+  // art. 2 (version 1 January 2027). The drempelinkomen is on Rijksoverheid.
   zorgtoeslag: { standardPremium: 2_286, thresholdIncome: THRESHOLD_INCOME_2027, normRateSingle: 0.0193, normRatePartner: 0.04307, phaseOutRate: 0.1376 },
   kindgebondenBudget: {
     // Staatscourant 2026, 43045 (indexation per 1 January 2027, signed 1 December 2026), part X.
@@ -260,7 +260,7 @@ const TAX_2027: TaxYearParams = {
 };
 
 export const TAX_YEARS: readonly TaxYearParams[] = [TAX_2026, TAX_2027];
-export const DEFAULT_TAX_YEAR = 2026;
+export const DEFAULT_TAX_YEAR = 2027;
 
 /** Show unpublished years too, for checking provisional figures before they go live. */
 const previewUnpublished = process.env.NEXT_PUBLIC_PREVIEW_TAX_YEARS === "1";

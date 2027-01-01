@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, findCao } from "../../lib/caos";
+import { CAOS, caoClearPatch, caoFilledText, caoSalaryPatch, checkedOnText, findCao, oldPensionFiguresText } from "../../lib/caos";
 import { money } from "../../lib/format";
 import type { JobProfile } from "../../lib/job-model";
 
@@ -46,6 +46,7 @@ export function CaoSelect({ salary, onChange }: {
         {cao.fullTimeHours !== null && <> Voltijd is {cao.fullTimeHours.toLocaleString("nl-NL")} uur per week.</>}
         {cao.pension?.maxSalary && <> Pensioen wordt opgebouwd tot {money(cao.pension.maxSalary)} salaris per jaar.</>}
         {cao.note && <> {cao.note}</>}
+        {oldPensionFiguresText(cao) && <> {oldPensionFiguresText(cao)}</>}
         {" "}Gecontroleerd op {checkedOnText(cao)}: <a href={cao.sourceUrl} target="_blank" rel="noreferrer">cao</a>
         {cao.pension && <>, <a href={cao.pension.sourceUrl} target="_blank" rel="noreferrer">{cao.pension.fund}</a></>}.
         {" "}<Link href={`/cao/${cao.id}`}>Meer over de {cao.name.replace(/^Cao /, "cao ")}</Link>.</p>

@@ -15,7 +15,7 @@ import {
 } from "../lib/job-model.ts";
 import { calculateJobTotal, compareJobs } from "../lib/job-total.ts";
 import { activeChildren, careChangePatch, combinatiekortingAnnual, combinatiekortingFor, childcareHoursPerMonth, hasFormalChildcare, householdIncome, householdInput, toetsingsinkomenText } from "../lib/household.ts";
-import { taxYear } from "../lib/tax-years.ts";
+import { DEFAULT_TAX_YEAR, taxYear } from "../lib/tax-years.ts";
 
 const householdAllowances = (state: NettoplaatjeState, job: "current" | "next") => calculateJobTotal(state, job).allowances;
 import { calculateAllowances } from "../lib/toeslagen.ts";
@@ -151,7 +151,7 @@ test("comparing jobs: a lease car in the new job can cost toeslag", () => {
   assert.ok(comparison.next.allowances!.totalAllowancesMonthly < comparison.current.allowances!.totalAllowancesMonthly);
 });
 
-const prices = taxYear(2026).allowances.kinderopvangtoeslag.maxHourlyPrice;
+const prices = taxYear(DEFAULT_TAX_YEAR).allowances.kinderopvangtoeslag.maxHourlyPrice;
 
 test("switching to bso brings bso hours, weeks and maximum price", () => {
   const child = createDefaultState().personal.household.children.c1;
@@ -173,11 +173,11 @@ test("the toetsingsinkomen note mentions the partner only when there is one", ()
 });
 
 test("combinatiekorting: 11,45% of labour income above the threshold, up to the maximum", () => {
-  assert.equal(combinationCredit(6_239), 0);
-  near(combinationCredit(20_000), (20_000 - 6_239) * 0.1145);
-  assert.equal(combinationCredit(32_720), 3_032);
-  assert.equal(combinationCredit(60_000), 3_032);
-  assert.equal(combinationCredit(60_000, 68), 1_513, "lower at AOW age");
+  assert.equal(combinationCredit(6_239, 35, 2026), 0);
+  near(combinationCredit(20_000, 35, 2026), (20_000 - 6_239) * 0.1145);
+  assert.equal(combinationCredit(32_720, 35, 2026), 3_032);
+  assert.equal(combinationCredit(60_000, 35, 2026), 3_032);
+  assert.equal(combinationCredit(60_000, 68, 2026), 1_513, "lower at AOW age");
 });
 
 test("combinatiekorting: only with a child under 12, for the partner who earns the least", () => {

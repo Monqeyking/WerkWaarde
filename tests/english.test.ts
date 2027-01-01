@@ -31,13 +31,16 @@ test("salary pages show more net with the ruling above the norm and the same bel
   const figures = (slug: string) => enAmountFigures(EN_AMOUNT_PAGES.find((page) => page.slug === slug)!);
   const high = figures("100000-gross-per-year");
   assert.ok(high.ruling.netAnnual > high.without.netAnnual + 5_000);
-  // € 100.000 incl. holiday allowance: 30% of the wage is tax-free.
-  assert.ok(Math.abs(high.ruling.expatAllowanceAnnual - 30_000) < 1);
-  // € 3.000 a month is € 38.880 a year with holiday allowance: below the standard norm, above the young-master norm.
+  // € 100.000 incl. holiday allowance: 27% of the wage is tax-free.
+  assert.ok(Math.abs(high.ruling.expatAllowanceAnnual - 27_000) < 1);
+  // € 3.000 a month is € 38.880 a year with holiday allowance: below both salary norms.
   const low = figures("3000-gross-per-month");
   assert.equal(low.ruling.expatAllowanceAnnual, 0);
   assert.equal(low.ruling.netAnnual, low.without.netAnnual);
-  assert.ok(low.youngMaster.netAnnual > low.without.netAnnual);
+  assert.equal(low.youngMaster.netAnnual, low.without.netAnnual);
+  // € 60.000 a year is above both norms; the lower young-master norm leaves more room for the ruling.
+  const middle = figures("60000-gross-per-year");
+  assert.ok(middle.youngMaster.netAnnual > middle.ruling.netAnnual);
   // Without the ruling the English page agrees with the Dutch page for the same amount.
   const dutch = AMOUNT_PAGES.find((page) => page.slug === "60000-per-jaar")!;
   assert.equal(dutchAmountPath(EN_AMOUNT_PAGES.find((page) => page.slug === "60000-gross-per-year")!), amountPath(dutch));

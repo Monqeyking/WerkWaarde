@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Recent changes, newest first. Add a line when something users notice changes. */
 const UPDATES: ReadonlyArray<readonly [date: string, text: string]> = [
+  ["1 januari 2027", "De calculators en alle voorbeelden rekenen standaard met 2027. Ook de pensioenpremies zijn bijgewerkt voor de fondsen die hun cijfers voor 2027 hebben gepubliceerd. 2026 kun je nog kiezen."],
   ["16 december 2026", "Na de stemming in de Eerste Kamer kun je in de calculators kiezen voor 2027, met de definitieve tarieven en heffingskortingen van de Belastingdienst, de nieuwe bijtelling en de 27%-regeling met de nieuwe salarisnormen."],
   ["14 december 2026", "Bekijk hoe je mobiliteitsbudget verandert door belasting en vervoer, welk brutoloon bij je nettodoel past en wat een loonsverhoging doet met je pensioenpremie."],
   ["10 december 2026", "Nieuw overzicht: hoeveel pensioenpremie je bij elke cao betaalt, wat dat netto kost en wat je werkgever inlegt."],

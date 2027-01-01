@@ -252,7 +252,7 @@ export function amountContext(income: number, year = DEFAULT_TAX_YEAR, grossMont
     tips.push({ text: `Als alleenstaande krijg je bij dit inkomen geen zorgtoeslag meer: die stopt rond ${eur(t.zorgEndSingle)} per jaar. Met een toeslagpartner telt jullie samengetelde inkomen; die grens ligt rond ${eur(t.zorgEndPartner)}.` });
   }
   const kgb = allowances.kindgebondenBudget;
-  const kgbLink = { href: "/vragen/kindgebonden-budget-2026", link: "Hoeveel kindgebonden budget krijg je?" };
+  const kgbLink = { href: "/vragen/kindgebonden-budget", link: "Hoeveel kindgebonden budget krijg je?" };
   if (income < kgb.thresholdSingle) {
     tips.push({ text: `Heb je kinderen, dan krijg je bij dit inkomen het volledige kindgebonden budget. Dat wordt lager boven een toetsingsinkomen van ${eur(kgb.thresholdSingle)} als alleenstaande, of ${eur(kgb.thresholdPartner)} samen met een toeslagpartner.`, ...kgbLink });
   } else if (bracket !== top) {

@@ -46,7 +46,7 @@ export default function SpokePage({ active, kicker, title, intro, calculator, ho
       <div className="how-grid">
         {how.map(([heading, text], index) => <div className="how-card" key={heading}><span className={`how-icon ${colors[index % colors.length]}`}>{String(index + 1).padStart(2, "0")}</span><h3>{heading}</h3><p>{text}</p></div>)}
       </div>
-      <div className="disclaimer"><span className="disclaimer-icon">!</span><div><strong>Een indicatie, geen financieel advies.</strong>{disclaimer ?? <p>De uitkomst is een schatting op basis van je invoer en de tarieven van 2026. Toeslagen, persoonlijke aftrekposten, cao-regelingen en de exacte loonheffing per maand kunnen tot andere bedragen leiden. Lees meer in de <Link href="/uitleg">uitleg over de rekenmethode</Link>.</p>}</div></div>
+      <div className="disclaimer"><span className="disclaimer-icon">!</span><div><strong>Een indicatie, geen financieel advies.</strong>{disclaimer ?? <p>De uitkomst is een schatting op basis van je invoer en de tarieven van 2027. Toeslagen, persoonlijke aftrekposten, cao-regelingen en de exacte loonheffing per maand kunnen tot andere bedragen leiden. Lees meer in de <Link href="/uitleg">uitleg over de rekenmethode</Link>.</p>}</div></div>
 
       {extra}
 

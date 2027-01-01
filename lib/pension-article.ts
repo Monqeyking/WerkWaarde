@@ -69,6 +69,7 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
   const capped = rows.filter((row) => row.cao.pension!.maxSalary);
   const lowestCap = [...capped].sort((a, b) => a.cao.pension!.maxSalary! - b.cao.pension!.maxSalary!)[0];
   const highShare = rows.filter((row) => row.cao.pension!.employeeSharePct === shareHigh);
+  const lastYear = rows.filter((row) => row.cao.pension!.figuresYear);
   const netShare = (row: CaoPensionRow) => Math.round(row.netCostMonthly / row.ownMonthly * 100);
   const yearlyGap = Math.round((high.ownMonthly - low.ownMonthly) * 12);
 
@@ -78,7 +79,7 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
     seoTitle: `Pensioenpremie per cao in ${year}`,
     description: `Bij ${euro(gross)} bruto betaal je per cao ${euro(low.ownMonthly)} tot ${euro(high.ownMonthly)} pensioenpremie per maand. Zie per cao wat dat netto kost en wat je werkgever betaalt.`,
     published: "2026-12-10",
-    updated: "2026-12-14",
+    updated: "2027-01-01",
     intro: `Bij ${euro(gross)} bruto per maand betaal je in ${year} ${euro(low.ownMonthly)} tot ${euro(high.ownMonthly)} per maand aan pensioenpremie, afhankelijk van je cao. Omdat de premie van je loon afgaat voordat er belasting wordt berekend, kost hij je netto ongeveer de helft. Je werkgever legt daarnaast ${euro(employerLow.employerAnnual)} tot ${euro(employerHigh.employerAnnual)} per jaar in.`,
     sections: [
       {
@@ -120,7 +121,7 @@ export function pensionArticle(year = DEFAULT_TAX_YEAR): Article {
       {
         heading: `Premies voor ${year + 1}`,
         paragraphs: [
-          `Pensioenfondsen stellen hun premie voor het nieuwe jaar meestal in december vast. De bedragen hier gelden voor ${year}. Zodra de fondsen hun premies voor ${year + 1} publiceren, werken we de cao-pagina's en dit overzicht bij.`,
+          `Pensioenfondsen stellen hun premie voor het nieuwe jaar meestal in december vast. ${lastYear.length ? `De bedragen hier gelden voor ${year}, behalve bij de cao's ${names(lastYear)}. Die pensioenfondsen hadden hun premies voor ${year} bij onze laatste controle nog niet gepubliceerd, dus daar rekenen we met ${lastYear[0].cao.pension!.figuresYear}.` : `De bedragen hier gelden voor ${year}.`} Zodra de fondsen hun premies voor ${year + 1} publiceren, werken we de cao-pagina's en dit overzicht bij.`,
         ],
       },
     ],

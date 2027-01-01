@@ -17,6 +17,12 @@ import type { WorkPatternInputs } from "./work-costs.ts";
 export const MODEL_VERSION = 1;
 export const STORAGE_KEY = "nettoplaatje:v1";
 export const SHARE_PARAM = "p";
+/**
+ * Links store only values that differ from the defaults, so they are decoded against the
+ * defaults of the version that made them. Bump this and freeze the old defaults in
+ * LINK_DEFAULTS whenever a default changes; tests/share-version.test.ts guards it.
+ */
+export const SHARE_VERSION = 2;
 /** No calculator input is meaningful above this; caps absurd values from shared links. */
 export const MAX_INPUT = 10_000_000;
 /** Longer encodings are ignored instead of parsed. */
@@ -164,7 +170,7 @@ const defaultJob = (officeDaysPerWeek: number): JobProfile => ({
   salary: {
     grossMonthly: 4500, hoursPerWeek: 40, fullTimeHours: 0, holidayAllowancePct: 8, yearEndBonusPct: 0, annualBonus: 0,
     pensionMode: "monthly", pensionEmployeeMonthly: 0, pensionEmployerMonthly: 0,
-    pensionTotalRatePct: 20, pensionEmployeeSharePct: 33.33, pensionFranchise: 19172, pensionIncludesHoliday: true, pensionMaxSalary: 0, caoId: "",
+    pensionTotalRatePct: 20, pensionEmployeeSharePct: 33.33, pensionFranchise: 17932, pensionIncludesHoliday: true, pensionMaxSalary: 0, caoId: "",
     expatRuling: "none",
   },
   mobility: {
@@ -184,8 +190,8 @@ const defaultJob = (officeDaysPerWeek: number): JobProfile => ({
 
 const noneFilled = (): Record<SectionKey, boolean> => ({ salary: false, mobility: false, commute: false, benefits: false });
 
-/** An empty child slot: a toddler on a full dagopvang day, at the 2026 maximum hourly price. */
-const defaultChild = (): Child => ({ active: false, age: 2, care: "dagopvang", hoursPerDay: 11, hourlyPrice: 11.23, weeksPerYear: 52 });
+/** An empty child slot: a toddler on a full dagopvang day, at the 2027 maximum hourly price. */
+const defaultChild = (): Child => ({ active: false, age: 2, care: "dagopvang", hoursPerDay: 11, hourlyPrice: 11.6, weeksPerYear: 52 });
 
 export function createDefaultState(): NettoplaatjeState {
   return {
@@ -288,17 +294,34 @@ function fromBase64Url(encoded: string) {
   return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
 }
 
+/** Defaults of older link versions, frozen. Links without a version (`v`) are version 1. */
+const LINK_DEFAULTS: Record<number, () => NettoplaatjeState> = {
+  // Version 1: links made before the switch to 2027 (tax year 2026, 2026 childcare price and franchise).
+  1: () => {
+    const state = createDefaultState();
+    state.personal.taxYear = 2026;
+    for (const slot of CHILD_SLOTS) state.personal.household.children[slot].hourlyPrice = 11.23;
+    for (const key of JOB_KEYS) state.jobs[key].salary.pensionFranchise = 19172;
+    return state;
+  },
+  [SHARE_VERSION]: createDefaultState,
+};
+
 /** Compact, URL-safe encoding of the state (only values that differ from the defaults). */
 export function encodeState(state: NettoplaatjeState): string {
   const changes = diff(createDefaultState(), state) ?? {};
-  return toBase64Url(JSON.stringify(changes));
+  return toBase64Url(JSON.stringify({ v: SHARE_VERSION, ...changes }));
 }
 
 /** Decode a shared link. Returns null for anything that is not a valid encoding. */
 export function decodeState(encoded: string): NettoplaatjeState | null {
   if (encoded.length > MAX_SHARE_LENGTH) return null;
   try {
-    return sanitizeState(JSON.parse(fromBase64Url(encoded)));
+    const changes: unknown = JSON.parse(fromBase64Url(encoded));
+    const version = isPlainObject(changes) && changes.v !== undefined ? changes.v : 1;
+    const defaults = typeof version === "number" ? LINK_DEFAULTS[version] : undefined;
+    if (!defaults) return null;
+    return sanitizeState(overlay(defaults(), changes));
   } catch {
     return null;
   }
